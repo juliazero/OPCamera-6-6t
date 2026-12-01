@@ -1,0 +1,104 @@
+{
+  "name": "OxygenOS 11.1.2.2 OnePlus 6",
+  "url": "https://otafsg1.h2os.com/patch/amazone2/GLO/OnePlus6Oxygen/OnePlus6Oxygen_22.J.62_GLO_0620_2111252336/OnePlus6Oxygen_22.J.62_OTA_0620_all_2111252336_14afec75dd6fa.zip",
+  "zip_size": 2107631950,
+  "manifest_sha256": "9fd9466803f8c87029b48609b7ace41f6176925b297e7a7340b571d1177882dd",
+  "alternate_6t_apk_source": {
+    "name": "OxygenOS 11.1.2.2 OnePlus 6T",
+    "url": "https://otafsg1.h2os.com/patch/amazone2/GLO/OnePlus6TOxygen/OnePlus6TOxygen_34.J.62_GLO_0620_2111252336/OnePlus6TOxygen_34.J.62_OTA_0620_all_2111252336_339a2fa8335f21.zip",
+    "zip_size": 2197912110,
+    "manifest_sha256": "075061d9e7986c1a301145a5cb527bc6d9f2a5bf0f926f31d75dfaf23a608d50"
+  },
+  "files": [
+    {
+      "destination": "system/vendor/lib/camera/components/com.oneplus.node.eis.so",
+      "stock_path": "vendor/lib/camera/components/com.oneplus.node.eis.so",
+      "partition": "vendor",
+      "source_path": "/lib/camera/components/com.oneplus.node.eis.so",
+      "sha256": "a3ce3c46ea83bc46384909948a777639d7b1570573e42921ce91c9299541fe27",
+      "output_sha256": "7d3fbd9dc64c6fb9e89c1b407e5eec7e6ec12c95264995932353a5fdc5d8f37d",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_camera_components_com.oneplus.node.eis.so.json"
+        }
+      ],
+      "source": "rom"
+    },
+    {
+      "destination": "system/vendor/lib/hw/camera.qcom.so",
+      "stock_path": "vendor/lib/hw/camera.qcom.so",
+      "partition": "vendor",
+      "source_path": "/lib/hw/camera.qcom.so",
+      "sha256": "96f97f4dc3f3bb3301a15c19f935936864fc973e9a4475d381b8928c8461af0e",
+      "output_sha256": "894888cffa1d41372e8add3d18e7d977d20723cc0df90a3e12ca6bc9cb79ea30",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_hw_camera.qcom.so.json"
+        }
+      ],
+      "source": "rom"
+    },
+    {
+      "destination": "system/vendor/lib/hw/com.qti.chi.override.so",
+      "stock_path": "vendor/lib/hw/com.qti.chi.override.so",
+      "partition": "vendor",
+      "source_path": "/lib/hw/com.qti.chi.override.so",
+      "sha256": "15324426607b0dffb5d017f7151c9df1ad774d451826a80922feada3cee1d9fa",
+      "output_sha256": "9c3dba1adaf2045c3c7891508af8bfafeec6b0718c99b43280ef5e62a2e706fe",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_hw_com.qti.chi.override.so.json"
+        }
+      ],
+      "source": "rom"
+    },
+    {
+      "destination": "system/vendor/lib/lib_oneplus_facebeauty.so",
+      "stock_path": "vendor/lib/lib_oneplus_facebeauty.so",
+      "partition": "vendor",
+      "source_path": "/lib/lib_oneplus_facebeauty.so",
+      "sha256": "8cda23711271131f4a3a4b26f58ed87ca7553facc905741f818e8eee35f33d87",
+      "output_sha256": "55dee1768a38b9c07472ce6c4637b6dd50f03217efda41fd170b55f2230bd669",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_lib_oneplus_facebeauty.so.json"
+        }
+      ],
+      "source": "rom"
+    },
+    {
+      "destination": "system/vendor/lib/libhalide_hexagon_host.so",
+      "stock_path": "vendor/lib/libhalide_hexagon_host.so",
+      "partition": "vendor",
+      "source_path": "/lib/libhalide_hexagon_host.so",
+      "sha256": "bdca29b2e5f416d88863ea8634ea2f776a3e324aa52f653cd224013107f78eff",
+      "output_sha256": "1324ab3d9c06e1f238323412df7832ca8894e98a4cfde14c0f04acceff899575",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_libhalide_hexagon_host.so.json"
+        }
+      ],
+      "source": "stock"
+    },
+    {
+      "destination": "system/vendor/lib/libswregistrationalgo.so",
+      "stock_path": "vendor/lib/libswregistrationalgo.so",
+      "partition": "vendor",
+      "source_path": "/lib/libswregistrationalgo.so",
+      "sha256": "f744fdc5c541887519913352a3c8fceefa1393a774ccf57d362058eef00dcc7e",
+      "output_sha256": "46741bbd3e661018d7defa4ef43182f804e182ce1215331e7880bc67a7c63d25",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib_libswregistrationalgo.so.json"
+        }
+      ],
+      "source": "rom"
+    }
+  ]
+}

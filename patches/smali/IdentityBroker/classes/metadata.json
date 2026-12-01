@@ -1,0 +1,21 @@
+{
+  "output_sha256": "532244c8c9a13386e243729bcb4e4b1d1e68ccaa0687b9b6edcac72cc6e01374",
+  "files": [
+    {
+      "path": "IdentityBroker.smali",
+      "patch": "patches/smali/IdentityBroker/classes/IdentityBroker.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "d7b0e3062729ab055ac1976ad267f18d63d21e87f1d1ac51c550c391f96bcca7",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "WatermarkTransfer.smali",
+      "patch": "patches/smali/IdentityBroker/classes/WatermarkTransfer.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "d457530b1584dc055d0ebc6d495a360a58f1234772939b8035d15d279e19a341",
+      "new": true,
+      "remove": false
+    }
+  ]
+}

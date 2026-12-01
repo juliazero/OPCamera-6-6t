@@ -1,0 +1,28 @@
+{
+  "input_sha256": "bdca29b2e5f416d88863ea8634ea2f776a3e324aa52f653cd224013107f78eff",
+  "output_sha256": "1324ab3d9c06e1f238323412df7832ca8894e98a4cfde14c0f04acceff899575",
+  "edits": [
+    [
+      5226,
+      1,
+      "01"
+    ],
+    [
+      5228,
+      1,
+      "01"
+    ],
+    [
+      5232,
+      1,
+      "01"
+    ],
+    [
+      5306,
+      1,
+      "01"
+    ]
+  ],
+  "path": "vendor/lib/libhalide_hexagon_host.so",
+  "source": "stock"
+}

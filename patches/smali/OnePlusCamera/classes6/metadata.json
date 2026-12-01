@@ -1,0 +1,30 @@
+{
+  "input_sha256": "efb5b59e41828330153a028e54646ffe46d461f62f935ca1f596faccd110f853",
+  "output_sha256": "56de38a50790debe3cb62f27520526e4b0d892e492e95360ecca2e67b2967964",
+  "files": [
+    {
+      "path": "com/oneplus/gallery2/media/CameraRollMediaSet.smali",
+      "patch": "patches/smali/OnePlusCamera/classes6/com.oneplus.gallery2.media.CameraRollMediaSet.smali.patch",
+      "input_sha256": "b52255beb5f52cdf090d848bcead112bcc405ca356f963e365dca52f71a8f202",
+      "output_sha256": "64c140be76b127189ca44f1c8192b6977f17557f0472bbc12a12b64718fa5051",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/gallery2/media/GalleryDatabase.smali",
+      "patch": "patches/smali/OnePlusCamera/classes6/com.oneplus.gallery2.media.GalleryDatabase.smali.patch",
+      "input_sha256": "1e03d73446598b220b1ee9eb6f0667ac0d7b76b7f1c7e3429b47503d3ff1cf7b",
+      "output_sha256": "74de9d45260ce6d9247bad321af78a29d8e2e980ceb418d132c72755be561ae1",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/gallery2/media/MediaStoreMediaSource.smali",
+      "patch": "patches/smali/OnePlusCamera/classes6/com.oneplus.gallery2.media.MediaStoreMediaSource.smali.patch",
+      "input_sha256": "47804e17b041851288f003a946a87a80ab9933196b8707d335ed416e64d31452",
+      "output_sha256": "afd85aa9fc153f0e0fb5fa7530d9768c9f3cf9cc9b00c417fb0303dce6387be4",
+      "new": false,
+      "remove": false
+    }
+  ]
+}

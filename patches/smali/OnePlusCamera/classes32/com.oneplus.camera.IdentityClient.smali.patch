@@ -1,0 +1,215 @@
+--- a/com/oneplus/camera/IdentityClient.smali
++++ b/com/oneplus/camera/IdentityClient.smali
+@@ -0,0 +1,212 @@
++.class public final Lcom/oneplus/camera/IdentityClient;
++.super Ljava/lang/Object;
++
++
++# static fields
++.field private static final owners:Ljava/util/IdentityHashMap;
++
++.field private static socket:Landroid/net/LocalSocket;
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .registers 1
++
++    new-instance v0, Ljava/util/IdentityHashMap;
++
++    invoke-direct {v0}, Ljava/util/IdentityHashMap;-><init>()V
++
++    sput-object v0, Lcom/oneplus/camera/IdentityClient;->owners:Ljava/util/IdentityHashMap;
++
++    return-void
++.end method
++
++.method public static declared-synchronized acquire(Ljava/lang/Object;)V
++    .registers 3
++
++    sget-object v0, Lcom/oneplus/camera/IdentityClient;->owners:Ljava/util/IdentityHashMap;
++
++    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {v0, p0, v1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    const/4 v0, 0x1
++
++    invoke-static {v0}, Lcom/oneplus/camera/IdentityClient;->request(I)V
++
++    return-void
++.end method
++
++.method private static closeSocket()V
++    .registers 2
++
++    sget-object v0, Lcom/oneplus/camera/IdentityClient;->socket:Landroid/net/LocalSocket;
++
++    const/4 v1, 0x0
++
++    sput-object v1, Lcom/oneplus/camera/IdentityClient;->socket:Landroid/net/LocalSocket;
++
++    if-eqz v0, :cond_a
++
++    :try_start_7
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->close()V
++    :try_end_a
++    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_a} :catch_b
++
++    :cond_a
++    return-void
++
++    :catch_b
++    move-exception v0
++
++    return-void
++.end method
++
++.method public static declared-synchronized release(Ljava/lang/Object;)V
++    .registers 3
++
++    sget-object v0, Lcom/oneplus/camera/IdentityClient;->owners:Ljava/util/IdentityHashMap;
++
++    invoke-virtual {v0, p0}, Ljava/util/IdentityHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_12
++
++    invoke-virtual {v0}, Ljava/util/IdentityHashMap;->isEmpty()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_12
++
++    const/4 v0, 0x3
++
++    invoke-static {v0}, Lcom/oneplus/camera/IdentityClient;->request(I)V
++
++    :cond_12
++    return-void
++.end method
++
++.method private static declared-synchronized request(I)V
++    .registers 6
++
++    :try_start_0
++    const/4 v0, 0x1
++
++    if-ne p0, v0, :cond_41
++
++    invoke-static {}, Lcom/oneplus/camera/IdentityClient;->closeSocket()V
++
++    new-instance v0, Landroid/net/LocalSocket;
++
++    invoke-direct {v0}, Landroid/net/LocalSocket;-><init>()V
++
++    sput-object v0, Lcom/oneplus/camera/IdentityClient;->socket:Landroid/net/LocalSocket;
++
++    new-instance v1, Landroid/net/LocalSocketAddress;
++
++    const-string v2, "opcamera.fajita.identity.v5"
++
++    invoke-direct {v1, v2}, Landroid/net/LocalSocketAddress;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, v1}, Landroid/net/LocalSocket;->connect(Landroid/net/LocalSocketAddress;)V
++
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->getPeerCredentials()Landroid/net/Credentials;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/net/Credentials;->getUid()I
++
++    move-result v1
++
++    if-nez v1, :cond_5f
++
++    const/16 v1, 0x3e8
++
++    invoke-virtual {v0, v1}, Landroid/net/LocalSocket;->setSoTimeout(I)V
++
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->getOutputStream()Ljava/io/OutputStream;
++
++    move-result-object v1
++
++    const/4 v2, 0x1
++
++    invoke-virtual {v1, v2}, Ljava/io/OutputStream;->write(I)V
++
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->getInputStream()Ljava/io/InputStream;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/io/InputStream;->read()I
++
++    move-result v1
++
++    const/4 v2, 0x2
++
++    if-ne v1, v2, :cond_5f
++
++    const-string v1, "FajitaIdentity"
++
++    const-string v2, "Socket acknowledged OEM identity"
++
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++
++    :cond_41
++    sget-object v0, Lcom/oneplus/camera/IdentityClient;->socket:Landroid/net/LocalSocket;
++
++    if-eqz v0, :cond_66
++
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->getOutputStream()Ljava/io/OutputStream;
++
++    move-result-object v1
++
++    const/4 v2, 0x3
++
++    invoke-virtual {v1, v2}, Ljava/io/OutputStream;->write(I)V
++
++    invoke-virtual {v0}, Landroid/net/LocalSocket;->getInputStream()Ljava/io/InputStream;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/io/InputStream;->read()I
++
++    move-result v1
++
++    if-nez v1, :cond_5f
++
++    const-string v1, "FajitaIdentity"
++
++    const-string v2, "Socket acknowledged release"
++
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    goto :goto_66
++
++    :cond_5f
++    const-string v1, "FajitaIdentity"
++
++    const-string v2, "Socket rejected identity request"
++
++    invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_66
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_66} :catch_6a
++
++    :cond_66
++    :goto_66
++    invoke-static {}, Lcom/oneplus/camera/IdentityClient;->closeSocket()V
++
++    return-void
++
++    :catch_6a
++    move-exception v0
++
++    const-string v1, "FajitaIdentity"
++
++    const-string v2, "Socket unavailable"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    goto :goto_66
++.end method

@@ -1,0 +1,132 @@
+--- a/WatermarkTransfer.smali
++++ b/WatermarkTransfer.smali
+@@ -0,0 +1,129 @@
++.class final LWatermarkTransfer;
++.super Ljava/lang/Object;
++.method private static valid(Ljava/lang/String;)Z
++    .locals 1
++    const-string v0,"watermark(?:_for_rotated_picture)?_v[0-9]{1,6}_[0-9]{1,4}_[0-9]{1,4}_[0-9]{1,4}_(?:nv21a|png)"
++    invoke-virtual {p0,v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++    move-result v0
++    return v0
++.end method
++.method static handle(ILjava/io/InputStream;Ljava/io/OutputStream;)V
++    .locals 11
++    const/4 v10,0x0
++    const/4 v9,0x0
++    :try_start
++    const/4 v0,0x4
++    if-lt p0,v0,:reply
++    const/4 v0,0x6
++    if-gt p0,v0,:reply
++    new-instance v0,Ljava/io/File;
++    const-string v1,"/data/vendor/camera/watermark"
++    invoke-direct {v0,v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++    invoke-virtual {v0}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
++    move-result-object v2
++    invoke-virtual {v1,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2,:reply
++    invoke-static {v1}, Landroid/system/Os;->lstat(Ljava/lang/String;)Landroid/system/StructStat;
++    move-result-object v2
++    iget v3,v2,Landroid/system/StructStat;->st_uid:I
++    if-nez v3,:reply
++    iget v3,v2,Landroid/system/StructStat;->st_gid:I
++    const/16 v4,0x3ee
++    if-ne v3,v4,:reply
++    iget v3,v2,Landroid/system/StructStat;->st_mode:I
++    const v4,0xffff
++    and-int/2addr v3,v4
++    const v4,0x41e8
++    if-ne v3,v4,:reply
++    new-instance v1,Ljava/io/DataInputStream;
++    invoke-direct {v1,p1}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
++    invoke-virtual {v1}, Ljava/io/DataInputStream;->readUTF()Ljava/lang/String;
++    move-result-object v2
++    const/4 v3,0x6
++    if-ne p0,v3,:file
++    const-string v3,""
++    invoke-virtual {v3,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3,:reply
++    invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
++    move-result-object v3
++    if-eqz v3,:reply
++    array-length v4,v3
++    const/4 v5,0x0
++    :clean_loop
++    if-ge v5,v4,:ok
++    aget-object v6,v3,v5
++    invoke-virtual {v6}, Ljava/io/File;->getName()Ljava/lang/String;
++    move-result-object v7
++    invoke-static {v7}, LWatermarkTransfer;->valid(Ljava/lang/String;)Z
++    move-result v7
++    if-eqz v7,:next
++    invoke-virtual {v6}, Ljava/io/File;->delete()Z
++    move-result v7
++    if-eqz v7,:reply
++    :next
++    add-int/lit8 v5,v5,0x1
++    goto :clean_loop
++    :file
++    invoke-static {v2}, LWatermarkTransfer;->valid(Ljava/lang/String;)Z
++    move-result v3
++    if-eqz v3,:reply
++    new-instance v3,Ljava/io/File;
++    invoke-direct {v3,v0,v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    const/4 v4,0x5
++    if-ne p0,v4,:write
++    invoke-virtual {v3}, Ljava/io/File;->isFile()Z
++    move-result v10
++    goto :reply
++    :write
++    invoke-virtual {v1}, Ljava/io/DataInputStream;->readInt()I
++    move-result v4
++    if-lez v4,:reply
++    const v5,0x800000
++    if-gt v4,v5,:reply
++    new-array v5,v4,[B
++    invoke-virtual {v1,v5}, Ljava/io/DataInputStream;->readFully([B)V
++    const-string v1,".wm-"
++    const-string v2,".tmp"
++    invoke-static {v1,v2,v0}, Ljava/io/File;->createTempFile(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;
++    move-result-object v9
++    new-instance v0,Ljava/io/FileOutputStream;
++    invoke-direct {v0,v9}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
++    :write_start
++    invoke-virtual {v0,v5}, Ljava/io/FileOutputStream;->write([B)V
++    invoke-virtual {v0}, Ljava/io/FileOutputStream;->getFD()Ljava/io/FileDescriptor;
++    move-result-object v1
++    invoke-virtual {v1}, Ljava/io/FileDescriptor;->sync()V
++    :write_end
++    .catchall {:write_start .. :write_end} :write_error
++    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
++    invoke-virtual {v9}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
++    move-result-object v0
++    const/4 v1,0x0
++    const/16 v2,0x3ee
++    invoke-static {v0,v1,v2}, Landroid/system/Os;->chown(Ljava/lang/String;II)V
++    const/16 v1,0x1a0
++    invoke-static {v0,v1}, Landroid/system/Os;->chmod(Ljava/lang/String;I)V
++    invoke-virtual {v9,v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
++    move-result v10
++    goto :reply
++    :write_error
++    move-exception v1
++    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
++    throw v1
++    :ok
++    const/4 v10,0x1
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :error
++    goto :reply
++    :error
++    move-exception v0
++    const/4 v10,0x0
++    :reply
++    if-eqz v9,:send
++    invoke-virtual {v9}, Ljava/io/File;->delete()Z
++    :send
++    invoke-virtual {p2,v10}, Ljava/io/OutputStream;->write(I)V
++    return-void
++.end method

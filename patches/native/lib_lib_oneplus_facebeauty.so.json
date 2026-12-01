@@ -1,0 +1,13 @@
+{
+  "input_sha256": "8cda23711271131f4a3a4b26f58ed87ca7553facc905741f818e8eee35f33d87",
+  "output_sha256": "55dee1768a38b9c07472ce6c4637b6dd50f03217efda41fd170b55f2230bd669",
+  "edits": [
+    [
+      5690480,
+      1,
+      "07"
+    ]
+  ],
+  "path": "vendor/lib/lib_oneplus_facebeauty.so",
+  "source": "rom"
+}

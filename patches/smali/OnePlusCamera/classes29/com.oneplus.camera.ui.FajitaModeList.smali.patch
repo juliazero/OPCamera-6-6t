@@ -1,0 +1,140 @@
+--- a/com/oneplus/camera/ui/FajitaModeList.smali
++++ b/com/oneplus/camera/ui/FajitaModeList.smali
+@@ -0,0 +1,137 @@
++.class final Lcom/oneplus/camera/ui/FajitaModeList;
++.super Ljava/lang/Object;
++
++
++# direct methods
++.method private static add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++    .registers 5
++
++    invoke-interface {p0, p2}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->findCaptureMode(Ljava/lang/Class;)Lcom/oneplus/camera/capturemode/CaptureMode;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_17
++
++    sget-object v1, Lcom/oneplus/camera/capturemode/CaptureMode;->PROP_ID:Lcom/oneplus/base/PropertyKey;
++
++    invoke-interface {v0, v1}, Lcom/oneplus/camera/capturemode/CaptureMode;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_17
++
++    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_17
++
++    invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    :cond_17
++    return-void
++.end method
++
++.method static defaults(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;)V
++    .registers 3
++
++    if-eqz p0, :cond_2f
++
++    if-eqz p1, :cond_2f
++
++    invoke-virtual {p1}, Ljava/util/ArrayList;->clear()V
++
++    const-class v0, Lcom/oneplus/camera/timelapse/TimelapseCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/panorama/PanoramaCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/slowmotion/SlowMotionCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/capturemode/VideoCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/capturemode/PhotoCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/bokeh/BokehCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/night/NightCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    const-class v0, Lcom/oneplus/camera/manual/ManualCaptureMode;
++
++    invoke-static {p0, p1, v0}, Lcom/oneplus/camera/ui/FajitaModeList;->add(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;Ljava/lang/Class;)V
++
++    :cond_2f
++    return-void
++.end method
++
++.method static migrate(Landroid/content/SharedPreferences;)V
++    .registers 5
++
++    const-string v0, "FajitaModeDefaultsV1"
++
++    const/4 v1, 0x0
++
++    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v1
++
++    if-nez v1, :cond_32
++
++    const-string v1, "PreferredCaptureModeList"
++
++    const/4 v2, 0x0
++
++    invoke-interface {p0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v3
++
++    const-string v0, "Video,Photo,Bokeh,Night,"
++
++    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_24
++
++    const-string v0, "Video,Photo,Bokeh,Night"
++
++    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_29
++
++    :cond_24
++    const-string v2, "Time-lapse,Panorama,Slow-motion,Video,Photo,Bokeh,Night,Manual,"
++
++    invoke-interface {v3, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++
++    :cond_29
++    const-string v0, "FajitaModeDefaultsV1"
++
++    const/4 v1, 0x1
++
++    invoke-interface {v3, v0, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
++
++    invoke-interface {v3}, Landroid/content/SharedPreferences$Editor;->apply()V
++
++    :cond_32
++    return-void
++.end method

@@ -1,0 +1,185 @@
+--- a/com/oneplus/gallery2/media/MediaStoreMediaSource.smali
++++ b/com/oneplus/gallery2/media/MediaStoreMediaSource.smali
+@@ -14289,7 +14289,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_1d0
++    if-eqz v10, :cond_1d6
+ 
+     .line 2165
+     invoke-static {}, Lcom/oneplus/base/Device;->isHydrogenOS()Z
+@@ -14315,7 +14315,7 @@
+ 
+     move-result v10
+ 
+-    if-eqz v10, :cond_1c4
++    if-eqz v10, :cond_1ca
+ 
+     .line 2169
+     :cond_c4
+@@ -14324,7 +14324,7 @@
+     .line 2217
+     :cond_c7
+     :goto_c7
+-    if-eqz v2, :cond_1f0
++    if-eqz v2, :cond_1f6
+ 
+     .line 2219
+     invoke-virtual {p0}, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->getHandler()Landroid/os/Handler;
+@@ -14382,7 +14382,13 @@
+ 
+     move-result v10
+ 
+-    if-nez v10, :cond_11d
++    if-nez v10, :cond_123
++
++    invoke-static {}, Lcom/oneplus/gallery2/media/GalleryDatabase;->hasOemProvider()Z
++
++    move-result v10
++
++    if-eqz v10, :cond_115
+ 
+     .line 2225
+     iget-object v10, p0, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->m_ContentChangeCallbackHandles:Lcom/oneplus/base/HandleSet;
+@@ -14400,6 +14406,7 @@
+     invoke-virtual {v10, v11}, Lcom/oneplus/base/HandleSet;->addHandle(Lcom/oneplus/base/Handle;)Lcom/oneplus/base/HandleSet;
+ 
+     .line 2226
++    :cond_115
+     iget-object v10, p0, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->m_ContentChangeCallbackHandles:Lcom/oneplus/base/HandleSet;
+ 
+     new-instance v11, Lcom/oneplus/gallery2/media/MediaStoreMediaSource$24;
+@@ -14414,8 +14421,8 @@
+ 
+     .line 2259
+     .end local v5    # "handler":Landroid/os/Handler;
+-    :cond_11d
+-    :goto_11d
++    :cond_123
++    :goto_123
+     new-instance v4, Landroid/content/IntentFilter;
+ 
+     invoke-direct {v4}, Landroid/content/IntentFilter;-><init>()V
+@@ -14457,7 +14464,7 @@
+     invoke-virtual {v4, v10}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
+ 
+     .line 2269
+-    :try_start_145
++    :try_start_14b
+     const-string v10, "image/*"
+ 
+     invoke-virtual {v4, v10}, Landroid/content/IntentFilter;->addDataType(Ljava/lang/String;)V
+@@ -14466,11 +14473,11 @@
+     const-string v10, "video/*"
+ 
+     invoke-virtual {v4, v10}, Landroid/content/IntentFilter;->addDataType(Ljava/lang/String;)V
+-    :try_end_14f
+-    .catch Landroid/content/IntentFilter$MalformedMimeTypeException; {:try_start_145 .. :try_end_14f} :catch_1f9
++    :try_end_155
++    .catch Landroid/content/IntentFilter$MalformedMimeTypeException; {:try_start_14b .. :try_end_155} :catch_1ff
+ 
+     .line 2276
+-    :goto_14f
++    :goto_155
+     iget-object v10, p0, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->m_MediaIntentReceiver:Landroid/content/BroadcastReceiver;
+ 
+     invoke-virtual {v0, v10, v4}, Lcom/oneplus/base/BaseApplication;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+@@ -14499,7 +14506,7 @@
+ 
+     instance-of v10, v10, Lcom/oneplus/gallery2/GalleryApplication;
+ 
+-    if-eqz v10, :cond_198
++    if-eqz v10, :cond_19e
+ 
+     .line 2286
+     invoke-virtual {v0}, Lcom/oneplus/base/BaseApplication;->getResources()Landroid/content/res/Resources;
+@@ -14554,7 +14561,7 @@
+ 
+     .line 2295
+     .end local v8    # "res":Landroid/content/res/Resources;
+-    :cond_198
++    :cond_19e
+     sget-object v10, Lcom/oneplus/base/BaseApplication;->PROP_LOCALE:Lcom/oneplus/base/PropertyKey;
+ 
+     new-instance v11, Lcom/oneplus/gallery2/media/MediaStoreMediaSource$25;
+@@ -14564,7 +14571,7 @@
+     invoke-virtual {v0, v10, v11}, Lcom/oneplus/base/BaseApplication;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
+ 
+     .line 2303
+-    if-eqz v7, :cond_203
++    if-eqz v7, :cond_209
+ 
+     .line 2305
+     sget-object v10, Lcom/oneplus/net/NetworkManager;->PROP_IS_NETWORK_CONNECTED:Lcom/oneplus/base/PropertyKey;
+@@ -14576,7 +14583,7 @@
+     invoke-interface {v7, v10, v11}, Lcom/oneplus/net/NetworkManager;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
+ 
+     .line 2318
+-    :goto_1ae
++    :goto_1b4
+     new-instance v6, Landroid/content/Intent;
+ 
+     invoke-direct {v6}, Landroid/content/Intent;-><init>()V
+@@ -14604,7 +14611,7 @@
+     .line 2173
+     .end local v4    # "filter":Landroid/content/IntentFilter;
+     .end local v6    # "intent":Landroid/content/Intent;
+-    :cond_1c4
++    :cond_1ca
+     sget-object v10, Lcom/oneplus/gallery2/GalleryApplication;->PROP_IS_H2_PERMISSION_REQUESTED:Lcom/oneplus/base/PropertyKey;
+ 
+     new-instance v11, Lcom/oneplus/gallery2/media/MediaStoreMediaSource$21;
+@@ -14616,7 +14623,7 @@
+     goto/16 :goto_c7
+ 
+     .line 2186
+-    :cond_1d0
++    :cond_1d6
+     sget-object v10, Lcom/oneplus/base/BaseApplication;->PROP_IS_READ_STORAGE_PERM_GRANTED:Lcom/oneplus/base/PropertyKey;
+ 
+     new-instance v11, Lcom/oneplus/gallery2/media/MediaStoreMediaSource$22;
+@@ -14648,18 +14655,18 @@
+     goto/16 :goto_c7
+ 
+     .line 2256
+-    :cond_1f0
++    :cond_1f6
+     iget-object v10, p0, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->TAG:Ljava/lang/String;
+ 
+     const-string v11, "onInitialize() - No ContentObserver"
+ 
+     invoke-static {v10, v11}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto/16 :goto_11d
++    goto/16 :goto_123
+ 
+     .line 2272
+     .restart local v4    # "filter":Landroid/content/IntentFilter;
+-    :catch_1f9
++    :catch_1ff
+     move-exception v3
+ 
+     .line 2274
+@@ -14670,18 +14677,18 @@
+ 
+     invoke-static {v10, v11, v3}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+ 
+-    goto/16 :goto_14f
++    goto/16 :goto_155
+ 
+     .line 2315
+     .end local v3    # "ex":Landroid/content/IntentFilter$MalformedMimeTypeException;
+-    :cond_203
++    :cond_209
+     iget-object v10, p0, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->TAG:Ljava/lang/String;
+ 
+     const-string v11, "onInitialize() - No NetworkManager"
+ 
+     invoke-static {v10, v11}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_1ae
++    goto :goto_1b4
+ .end method
+ 
+ .method protected removeMedia(Lcom/oneplus/gallery2/media/Media;ZJ)Z

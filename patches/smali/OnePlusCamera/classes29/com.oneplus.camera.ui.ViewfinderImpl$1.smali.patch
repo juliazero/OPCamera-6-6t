@@ -1,0 +1,61 @@
+--- a/com/oneplus/camera/ui/ViewfinderImpl$1.smali
++++ b/com/oneplus/camera/ui/ViewfinderImpl$1.smali
+@@ -48,10 +48,19 @@
+     .line 382
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
+ 
++    invoke-static {v0, p1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->isCurrentDirectHolder(Lcom/oneplus/camera/ui/ViewfinderImpl;Landroid/view/SurfaceHolder;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_d
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
+     # invokes: Lcom/oneplus/camera/ui/ViewfinderImpl;->onDirectOutputSurfaceChanged(III)V
+     invoke-static {v0, p2, p3, p4}, Lcom/oneplus/camera/ui/ViewfinderImpl;->access$900(Lcom/oneplus/camera/ui/ViewfinderImpl;III)V
+ 
+     .line 383
++    :cond_d
+     return-void
+ .end method
+ 
+@@ -63,10 +72,19 @@
+     .line 376
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
+ 
++    invoke-static {v0, p1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->isCurrentDirectHolder(Lcom/oneplus/camera/ui/ViewfinderImpl;Landroid/view/SurfaceHolder;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_d
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
+     # invokes: Lcom/oneplus/camera/ui/ViewfinderImpl;->onDirectOutputSurfaceCreated()V
+     invoke-static {v0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->access$800(Lcom/oneplus/camera/ui/ViewfinderImpl;)V
+ 
+     .line 377
++    :cond_d
+     return-void
+ .end method
+ 
+@@ -78,9 +96,18 @@
+     .line 370
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
+ 
++    invoke-static {v0, p1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->isCurrentDirectHolder(Lcom/oneplus/camera/ui/ViewfinderImpl;Landroid/view/SurfaceHolder;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_d
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl$1;->this$0:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
+     # invokes: Lcom/oneplus/camera/ui/ViewfinderImpl;->onDirectOutputSurfaceDestroyed()V
+     invoke-static {v0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->access$700(Lcom/oneplus/camera/ui/ViewfinderImpl;)V
+ 
+     .line 371
++    :cond_d
+     return-void
+ .end method

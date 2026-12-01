@@ -1,0 +1,25 @@
+name: Build OPCamera
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/build-module
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: OPCamera-CI-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/OPCamera-v*-6-6T.zip
+          if-no-files-found: error
+          compression-level: 0

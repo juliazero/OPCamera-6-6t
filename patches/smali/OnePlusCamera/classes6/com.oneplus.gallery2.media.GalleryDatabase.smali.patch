@@ -1,0 +1,106 @@
+--- a/com/oneplus/gallery2/media/GalleryDatabase.smali
++++ b/com/oneplus/gallery2/media/GalleryDatabase.smali
+@@ -547,17 +547,26 @@
+ 
+     move-result v6
+ 
+-    if-nez v6, :cond_ea
++    invoke-static {}, Lcom/oneplus/gallery2/media/GalleryDatabase;->hasOemProvider()Z
++
++    move-result v7
++
++    if-nez v7, :cond_ee
++
++    const/4 v6, 0x0
++
++    :cond_ee
++    if-nez v6, :cond_f1
+ 
+     move v4, v5
+ 
+-    :cond_ea
++    :cond_f1
+     sput-boolean v4, Lcom/oneplus/gallery2/media/GalleryDatabase;->IS_SERVER_MODE:Z
+ 
+     .line 801
+     sget-boolean v4, Lcom/oneplus/gallery2/media/GalleryDatabase;->IS_SERVER_MODE:Z
+ 
+-    if-eqz v4, :cond_125
++    if-eqz v4, :cond_12c
+ 
+     .line 803
+     new-instance v4, Ljava/lang/StringBuilder;
+@@ -584,13 +593,13 @@
+     invoke-static {v3, v4}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 808
+-    :goto_108
++    :goto_10f
+     sput-object v3, Lcom/oneplus/gallery2/media/GalleryDatabase;->TAG:Ljava/lang/String;
+ 
+     .line 811
+     sget-boolean v4, Lcom/oneplus/gallery2/media/GalleryDatabase;->IS_SERVER_MODE:Z
+ 
+-    if-nez v4, :cond_124
++    if-nez v4, :cond_12b
+ 
+     .line 813
+     new-instance v2, Lcom/oneplus/gallery2/media/GalleryDatabase$1;
+@@ -620,16 +629,16 @@
+     .line 834
+     .end local v1    # "contentResolver":Landroid/content/ContentResolver;
+     .end local v2    # "observer":Landroid/database/ContentObserver;
+-    :cond_124
++    :cond_12b
+     return-void
+ 
+     .line 807
+-    :cond_125
++    :cond_12c
+     const-string v4, "Access database as client"
+ 
+     invoke-static {v3, v4}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_108
++    goto :goto_10f
+ .end method
+ 
+ .method private constructor <init>()V
+@@ -2966,6 +2975,37 @@
+     .catchall {:try_start_c .. :try_end_35} :catchall_33
+ 
+     throw v3
++.end method
++
++.method public static hasOemProvider()Z
++    .registers 3
++
++    invoke-static {}, Lcom/oneplus/base/BaseApplication;->current()Lcom/oneplus/base/BaseApplication;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    const-string v1, "oneplus.gallery"
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->resolveContentProvider(Ljava/lang/String;I)Landroid/content/pm/ProviderInfo;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_13
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_13
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method private static insert(Ljava/lang/String;Landroid/content/ContentValues;)J

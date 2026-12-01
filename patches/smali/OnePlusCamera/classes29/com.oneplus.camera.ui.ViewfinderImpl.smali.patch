@@ -1,0 +1,501 @@
+--- a/com/oneplus/camera/ui/ViewfinderImpl.smali
++++ b/com/oneplus/camera/ui/ViewfinderImpl.smali
+@@ -59,6 +59,8 @@
+ .field private m_ExternalOESTexture:Lcom/oneplus/gl/ExternalOESTexture;
+ 
+ .field private m_ExternalOESTextureShader:Lcom/oneplus/gl/TextureFragmentShader;
++
++.field private m_FajitaCameraCallback:Lcom/oneplus/base/PropertyChangedCallback;
+ 
+ .field private m_IsDirectOutputSurfaceCreated:Z
+ 
+@@ -169,6 +171,8 @@
+ 
+ .field private final m_RenderOpenGLFrameScheduler:Lcom/oneplus/base/UniqueCallbackScheduler;
+ 
++.field private m_RetiredSurfaces:Ljava/util/ArrayList;
++
+ .field private m_ScreenSize:Landroid/util/Size;
+ 
+ .field private final m_SwitchRenderingModeScheduler:Lcom/oneplus/base/UniqueCallbackScheduler;
+@@ -1997,6 +2001,23 @@
+     .end packed-switch
+ .end method
+ 
++.method static synthetic isCurrentDirectHolder(Lcom/oneplus/camera/ui/ViewfinderImpl;Landroid/view/SurfaceHolder;)Z
++    .registers 3
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceHolder:Landroid/view/SurfaceHolder;
++
++    if-ne v0, p1, :cond_6
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_6
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method private onDirectOutputSurfaceChanged(III)V
+     .registers 10
+     .param p1, "format"    # I
+@@ -3293,9 +3314,10 @@
+ 
+     aget v2, v2, v3
+ 
+-    packed-switch v2, :pswitch_data_9c
++    packed-switch v2, :pswitch_data_a2
+ 
+     .line 1142
++    :cond_85
+     :goto_85
+     iget-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_OpenGLThread:Lcom/oneplus/gl/GLThread;
+ 
+@@ -3312,12 +3334,18 @@
+ 
+     .line 1134
+     :pswitch_93
++    invoke-direct {p0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->recreateForSizeChange(Landroid/util/Size;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_85
++
+     invoke-direct {p0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->updateDirectOutputSurfaceSize(Landroid/util/Size;)V
+ 
+     goto :goto_85
+ 
+     .line 1137
+-    :pswitch_97
++    :pswitch_9d
+     invoke-direct {p0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->updateOpenGLOutputSurfaceTextureSize(Landroid/util/Size;)V
+ 
+     goto :goto_85
+@@ -3325,10 +3353,10 @@
+     .line 1131
+     nop
+ 
+-    :pswitch_data_9c
++    :pswitch_data_a2
+     .packed-switch 0x1
+         :pswitch_93
+-        :pswitch_97
++        :pswitch_9d
+     .end packed-switch
+ .end method
+ 
+@@ -3422,6 +3450,41 @@
+     goto :goto_2c
+ .end method
+ 
++.method private recreateForSizeChange(Landroid/util/Size;)Z
++    .registers 7
++
++    if-eqz p1, :cond_19
++
++    iget-boolean v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_IsDirectOutputSurfaceCreated:Z
++
++    if-eqz v0, :cond_19
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceView:Landroid/view/SurfaceView;
++
++    if-eqz v0, :cond_19
++
++    iget-object v1, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceSize:Landroid/util/Size;
++
++    if-eqz v1, :cond_19
++
++    invoke-virtual {v1, p1}, Landroid/util/Size;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_19
++
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->replaceDirectSurface()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_19
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method private recreateOutputSurface()V
+     .registers 3
+ 
+@@ -3544,6 +3607,54 @@
+     invoke-virtual {v0, p1}, Ljava/util/LinkedList;->add(Ljava/lang/Object;)Z
+ 
+     goto :goto_2
++.end method
++
++.method private releaseRetiredSurfaces()V
++    .registers 5
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RetiredSurfaces:Ljava/util/ArrayList;
++
++    if-eqz v0, :cond_27
++
++    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
++
++    move-result-object v1
++
++    :cond_8
++    :goto_8
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_22
++
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Landroid/view/SurfaceView;
++
++    invoke-virtual {v2}, Landroid/view/SurfaceView;->getParent()Landroid/view/ViewParent;
++
++    move-result-object v3
++
++    instance-of v0, v3, Landroid/view/ViewGroup;
++
++    if-eqz v0, :cond_8
++
++    check-cast v3, Landroid/view/ViewGroup;
++
++    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
++
++    goto :goto_8
++
++    :cond_22
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RetiredSurfaces:Ljava/util/ArrayList;
++
++    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
++
++    :cond_27
++    return-void
+ .end method
+ 
+ .method private removeDirectOutputSurfaceView()V
+@@ -4417,6 +4528,88 @@
+     invoke-virtual {v2, v3, v8, v9}, Lcom/oneplus/base/UniqueCallbackScheduler;->reschedule(Lcom/oneplus/base/HandlerObject;J)Z
+ 
+     goto/16 :goto_e
++.end method
++
++.method private replaceDirectSurface()Z
++    .registers 4
++
++    iget-boolean v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_IsDirectOutputSurfaceCreated:Z
++
++    if-eqz v0, :cond_4a
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceView:Landroid/view/SurfaceView;
++
++    if-eqz v0, :cond_4a
++
++    invoke-virtual {v0}, Landroid/view/SurfaceView;->getParent()Landroid/view/ViewParent;
++
++    move-result-object v1
++
++    instance-of v2, v1, Landroid/view/ViewGroup;
++
++    if-eqz v2, :cond_4a
++
++    check-cast v1, Landroid/view/ViewGroup;
++
++    iget-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RetiredSurfaces:Ljava/util/ArrayList;
++
++    if-nez v2, :cond_1d
++
++    new-instance v2, Ljava/util/ArrayList;
++
++    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RetiredSurfaces:Ljava/util/ArrayList;
++
++    :cond_1d
++    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    const/4 v2, 0x0
++
++    iput-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceView:Landroid/view/SurfaceView;
++
++    sget-object v0, Lcom/oneplus/camera/ui/ViewfinderImpl;->PROP_PREVIEW_RECEIVER:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {p0, v0, v2}, Lcom/oneplus/camera/ui/ViewfinderImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
++
++    const/4 v2, 0x0
++
++    iput-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceSize:Landroid/util/Size;
++
++    iput-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_DirectOutputSurfaceHolder:Landroid/view/SurfaceHolder;
++
++    iput-boolean v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_IsDirectOutputSurfaceCreated:Z
++
++    invoke-direct {p0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->createDirectOutputSurfaceView(Landroid/view/View;)V
++
++    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++
++    move-result-object v0
++
++    sget-object v1, Lcom/oneplus/camera/CameraActivity;->PROP_CAMERA_PREVIEW_SIZE:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {v0, v1}, Lcom/oneplus/camera/CameraActivity;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/util/Size;
++
++    invoke-direct {p0, v0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->updatePreviewBounds(Landroid/util/Size;)V
++
++    const-string v0, "FajitaPreview"
++
++    const-string v1, "Recreated direct surface"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_4a
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method private restartOpenGLPreviewFilters(Landroid/util/Size;)V
+@@ -7730,7 +7923,7 @@
+ 
+     aget v0, v0, v1
+ 
+-    packed-switch v0, :pswitch_data_42
++    packed-switch v0, :pswitch_data_44
+ 
+     .line 936
+     :goto_d
+@@ -7744,7 +7937,9 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_36
++    if-eqz v0, :cond_39
++
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->releaseRetiredSurfaces()V
+ 
+     .line 939
+     sget-object v0, Lcom/oneplus/camera/ui/ViewfinderImpl;->PROP_IS_CAMERA_PREVIEW_RECEIVED:Lcom/oneplus/base/PropertyKey;
+@@ -7758,11 +7953,11 @@
+     invoke-virtual {p0, v0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
+ 
+     .line 943
+-    :goto_23
++    :goto_26
+     return-void
+ 
+     .line 923
+-    :pswitch_24
++    :pswitch_27
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RemoveOpenGLOutputScheduler:Lcom/oneplus/base/UniqueCallbackScheduler;
+ 
+     invoke-virtual {v0}, Lcom/oneplus/base/UniqueCallbackScheduler;->cancel()Z
+@@ -7773,7 +7968,7 @@
+     goto :goto_d
+ 
+     .line 929
+-    :pswitch_2d
++    :pswitch_30
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_RemoveDirectOutputScheduler:Lcom/oneplus/base/UniqueCallbackScheduler;
+ 
+     invoke-virtual {v0}, Lcom/oneplus/base/UniqueCallbackScheduler;->cancel()Z
+@@ -7784,7 +7979,7 @@
+     goto :goto_d
+ 
+     .line 942
+-    :cond_36
++    :cond_39
+     sget-object v0, Lcom/oneplus/camera/ui/ViewfinderImpl;->PROP_IS_CAMERA_PREVIEW_RECEIVED:Lcom/oneplus/base/PropertyKey;
+ 
+     const/4 v1, 0x0
+@@ -7795,29 +7990,46 @@
+ 
+     invoke-virtual {p0, v0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
+ 
+-    goto :goto_23
++    goto :goto_26
+ 
+     .line 919
+-    nop
+-
+-    :pswitch_data_42
++    :pswitch_data_44
+     .packed-switch 0x1
+-        :pswitch_24
+-        :pswitch_2d
++        :pswitch_27
++        :pswitch_30
+     .end packed-switch
+ .end method
+ 
+ .method protected onDeinitialize()V
+-    .registers 3
++    .registers 4
+ 
+     .prologue
+     .line 676
++    iget-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_FajitaCameraCallback:Lcom/oneplus/base/PropertyChangedCallback;
++
++    if-eqz v2, :cond_10
++
++    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++
++    move-result-object v0
++
++    sget-object v1, Lcom/oneplus/camera/CameraActivity;->PROP_CAMERA:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {v0, v1, v2}, Lcom/oneplus/camera/CameraActivity;->removeCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
++
++    const/4 v2, 0x0
++
++    iput-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_FajitaCameraCallback:Lcom/oneplus/base/PropertyChangedCallback;
++
++    :cond_10
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->releaseRetiredSurfaces()V
++
+     invoke-super {p0}, Lcom/oneplus/camera/UIComponent;->onDeinitialize()V
+ 
+     .line 679
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_OpenGLThread:Lcom/oneplus/gl/GLThread;
+ 
+-    if-eqz v0, :cond_26
++    if-eqz v0, :cond_39
+ 
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_OpenGLThread:Lcom/oneplus/gl/GLThread;
+ 
+@@ -7833,7 +8045,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_26
++    if-eqz v0, :cond_39
+ 
+     .line 681
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_OpenGLThread:Lcom/oneplus/gl/GLThread;
+@@ -7850,7 +8062,76 @@
+     invoke-virtual {v0}, Lcom/oneplus/gl/GLThread;->release()V
+ 
+     .line 692
+-    :cond_26
++    :cond_39
++    return-void
++.end method
++
++.method final onFajitaCameraChanged(Lcom/oneplus/base/PropertyChangeEventArgs;)V
++    .registers 6
++
++    invoke-virtual {p1}, Lcom/oneplus/base/PropertyChangeEventArgs;->getOldValue()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/oneplus/camera/Camera;
++
++    invoke-virtual {p1}, Lcom/oneplus/base/PropertyChangeEventArgs;->getNewValue()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Lcom/oneplus/camera/Camera;
++
++    if-eqz v0, :cond_3f
++
++    if-eqz v1, :cond_3f
++
++    if-eq v0, v1, :cond_3f
++
++    sget-object v2, Lcom/oneplus/camera/Camera;->PROP_LENS_FACING:Lcom/oneplus/base/PropertyKey;
++
++    invoke-interface {v0, v2}, Lcom/oneplus/camera/Camera;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    invoke-interface {v1, v2}, Lcom/oneplus/camera/Camera;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-eq v0, v1, :cond_3f
++
++    iget-object v2, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_PreviewRenderingMode:Lcom/oneplus/camera/ui/Viewfinder$PreviewRenderingMode;
++
++    sget-object v3, Lcom/oneplus/camera/ui/Viewfinder$PreviewRenderingMode;->DIRECT:Lcom/oneplus/camera/ui/Viewfinder$PreviewRenderingMode;
++
++    if-ne v2, v3, :cond_3f
++
++    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++
++    move-result-object v0
++
++    sget-object v1, Lcom/oneplus/camera/CameraActivity;->PROP_CAMERA_PREVIEW_STATE:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {v0, v1}, Lcom/oneplus/camera/CameraActivity;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    sget-object v1, Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++
++    if-ne v0, v1, :cond_3f
++
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ViewfinderImpl;->replaceDirectSurface()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_3f
++
++    const-string v0, "FajitaPreview"
++
++    const-string v1, "Cleared previous lens buffer"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    :cond_3f
+     return-void
+ .end method
+ 
+@@ -7887,7 +8168,7 @@
+ 
+     .line 743
+     .local v1, "rootView":Landroid/view/View;
+-    if-eqz v1, :cond_67
++    if-eqz v1, :cond_73
+ 
+     .line 744
+     invoke-direct {p0, v1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->initializeUI(Landroid/view/View;)V
+@@ -7960,11 +8241,21 @@
+ 
+     invoke-virtual {v0, v2, v3}, Lcom/oneplus/camera/CameraActivity;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
+ 
++    new-instance v3, Lcom/oneplus/camera/ui/FajitaLensCallback;
++
++    invoke-direct {v3, p0}, Lcom/oneplus/camera/ui/FajitaLensCallback;-><init>(Lcom/oneplus/camera/ui/ViewfinderImpl;)V
++
++    iput-object v3, p0, Lcom/oneplus/camera/ui/ViewfinderImpl;->m_FajitaCameraCallback:Lcom/oneplus/base/PropertyChangedCallback;
++
++    sget-object v2, Lcom/oneplus/camera/CameraActivity;->PROP_CAMERA:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {v0, v2, v3}, Lcom/oneplus/camera/CameraActivity;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
++
+     .line 944
+     return-void
+ 
+     .line 747
+-    :cond_67
++    :cond_73
+     sget-object v2, Lcom/oneplus/camera/CameraActivity;->PROP_CONTENT_VIEW:Lcom/oneplus/base/PropertyKey;
+ 
+     new-instance v3, Lcom/oneplus/camera/ui/ViewfinderImpl$6;

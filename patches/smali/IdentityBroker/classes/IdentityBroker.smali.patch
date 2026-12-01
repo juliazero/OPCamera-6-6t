@@ -1,0 +1,247 @@
+--- a/IdentityBroker.smali
++++ b/IdentityBroker.smali
+@@ -0,0 +1,244 @@
++.class public final LIdentityBroker;
++.super Ljava/lang/Object;
++.field private static uid:I
++.field private static active:I
++.field private static marker:Ljava/io/File;
++.field private static apk:Ljava/lang/String;
++.field private static apkStat:Landroid/system/StructStat;
++.field private static provider:Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++.method private static alive(I)Z
++    .locals 3
++    if-lez p0,:no
++    :try_start
++    new-instance v0, Ljava/lang/StringBuilder;
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++    const-string v1, "/proc/"
++    invoke-virtual {v0,v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v0,p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v0
++    invoke-static {v0}, Landroid/system/Os;->stat(Ljava/lang/String;)Landroid/system/StructStat;
++    move-result-object v0
++    iget v1,v0,Landroid/system/StructStat;->st_uid:I
++    sget v2,LIdentityBroker;->uid:I
++    if-ne v1,v2,:no
++    const/4 v0,0x1
++    return v0
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :err
++    :err
++    move-exception v0
++    :no
++    const/4 v0,0x0
++    return v0
++.end method
++.method private static set(Ljava/lang/String;)Z
++    .locals 3
++    sget-object v0,LIdentityBroker;->provider:Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++    invoke-interface {v0,p0}, Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;->setPackageName(Ljava/lang/String;)Z
++    move-result v1
++    invoke-interface {v0}, Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;->getPackageName()Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {p0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1,:fail
++    sget-object v2,Ljava/lang/System;->out:Ljava/io/PrintStream;
++    invoke-virtual {v2,p0}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
++    const/4 v0,0x1
++    return v0
++    :fail
++    const/4 v0,0x0
++    return v0
++.end method
++.method private static checkApk()Z
++    .locals 6
++    :try_start
++    sget-object v0,LIdentityBroker;->apk:Ljava/lang/String;
++    invoke-static {v0}, Landroid/system/Os;->stat(Ljava/lang/String;)Landroid/system/StructStat;
++    move-result-object v0
++    sget-object v1,LIdentityBroker;->apkStat:Landroid/system/StructStat;
++    iget-wide v2,v0,Landroid/system/StructStat;->st_ino:J
++    iget-wide v4,v1,Landroid/system/StructStat;->st_ino:J
++    cmp-long v2,v2,v4
++    if-nez v2,:no
++    iget-wide v2,v0,Landroid/system/StructStat;->st_dev:J
++    iget-wide v4,v1,Landroid/system/StructStat;->st_dev:J
++    cmp-long v2,v2,v4
++    if-nez v2,:no
++    iget-wide v2,v0,Landroid/system/StructStat;->st_size:J
++    iget-wide v4,v1,Landroid/system/StructStat;->st_size:J
++    cmp-long v2,v2,v4
++    if-nez v2,:no
++    iget-wide v2,v0,Landroid/system/StructStat;->st_mtime:J
++    iget-wide v4,v1,Landroid/system/StructStat;->st_mtime:J
++    cmp-long v2,v2,v4
++    if-nez v2,:no
++    const/4 v0,0x1
++    return v0
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :err
++    :err
++    move-exception v0
++    :no
++    const/4 v0,0x0
++    return v0
++.end method
++.method private static refresh()V
++    .locals 1
++    invoke-static {}, Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;->getService()Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++    move-result-object v0
++    sput-object v0,LIdentityBroker;->provider:Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++    return-void
++.end method
++.method private static clear()V
++    .locals 3
++    sget-object v2,LIdentityBroker;->marker:Ljava/io/File;
++    invoke-virtual {v2}, Ljava/io/File;->exists()Z
++    move-result v0
++    if-eqz v0,:reset
++    invoke-static {}, LIdentityBroker;->refresh()V
++    sget-object v0,LIdentityBroker;->provider:Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++    invoke-interface {v0}, Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;->getPackageName()Ljava/lang/String;
++    move-result-object v0
++    const-string v1,"com.oneplus.camera"
++    invoke-virtual {v1,v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0,:delete
++    const-string v0,"0"
++    invoke-static {v0}, LIdentityBroker;->set(Ljava/lang/String;)Z
++    move-result v0
++    if-eqz v0,:fail
++    :delete
++    invoke-virtual {v2}, Ljava/io/File;->delete()Z
++    move-result v0
++    if-eqz v0,:fail
++    :reset
++    const/4 v0,0x0
++    sput v0,LIdentityBroker;->active:I
++    return-void
++    :fail
++    new-instance v0,Ljava/lang/IllegalStateException;
++    const-string v1,"Lease recovery failed"
++    invoke-direct {v0,v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++    throw v0
++.end method
++.method private static handle(Landroid/net/LocalSocket;)V
++    .locals 6
++    const/4 v5,0x0
++    :try_start
++    invoke-virtual {p0}, Landroid/net/LocalSocket;->getPeerCredentials()Landroid/net/Credentials;
++    move-result-object v0
++    invoke-virtual {v0}, Landroid/net/Credentials;->getUid()I
++    move-result v1
++    sget v2,LIdentityBroker;->uid:I
++    if-ne v1,v2,:close
++    invoke-virtual {v0}, Landroid/net/Credentials;->getPid()I
++    move-result v3
++    invoke-static {v3}, LIdentityBroker;->alive(I)Z
++    move-result v1
++    if-eqz v1,:close
++    invoke-static {}, LIdentityBroker;->checkApk()Z
++    move-result v1
++    if-eqz v1,:close
++    const/16 v1,0x1388
++    invoke-virtual {p0,v1}, Landroid/net/LocalSocket;->setSoTimeout(I)V
++    invoke-virtual {p0}, Landroid/net/LocalSocket;->getInputStream()Ljava/io/InputStream;
++    move-result-object v0
++    invoke-virtual {p0}, Landroid/net/LocalSocket;->getOutputStream()Ljava/io/OutputStream;
++    move-result-object v4
++    invoke-virtual {v0}, Ljava/io/InputStream;->read()I
++    move-result v1
++    const/4 v2,0x1
++    if-eq v1,v2,:identity
++    invoke-static {v1,v0,v4}, LWatermarkTransfer;->handle(ILjava/io/InputStream;Ljava/io/OutputStream;)V
++    goto :close
++    :identity
++    invoke-static {}, LIdentityBroker;->refresh()V
++    sget-object v1,LIdentityBroker;->provider:Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;
++    invoke-interface {v1}, Lvendor/oneplus/hardware/camera/V1_0/IOnePlusCameraProvider;->getPackageName()Ljava/lang/String;
++    move-result-object v1
++    const-string v2,"0"
++    invoke-virtual {v2,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1,:close
++    sget-object v1,LIdentityBroker;->marker:Ljava/io/File;
++    invoke-virtual {v1}, Ljava/io/File;->createNewFile()Z
++    move-result v1
++    if-eqz v1,:close
++    sput v3,LIdentityBroker;->active:I
++    const/4 v5,0x1
++    const-string v1,"com.oneplus.camera"
++    invoke-static {v1}, LIdentityBroker;->set(Ljava/lang/String;)Z
++    move-result v1
++    if-eqz v1,:close
++    const/4 v1,0x2
++    invoke-virtual {v4,v1}, Ljava/io/OutputStream;->write(I)V
++    invoke-virtual {v0}, Ljava/io/InputStream;->read()I
++    move-result v1
++    invoke-static {}, LIdentityBroker;->clear()V
++    sget v2,LIdentityBroker;->active:I
++    if-nez v2,:close
++    const/4 v5,0x0
++    const/4 v2,0x3
++    if-ne v1,v2,:close
++    const/4 v1,0x0
++    invoke-virtual {v4,v1}, Ljava/io/OutputStream;->write(I)V
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :error
++    goto :close
++    :error
++    move-exception v0
++    sget-object v1,Ljava/lang/System;->err:Ljava/io/PrintStream;
++    invoke-virtual {v0,v1}, Ljava/lang/Throwable;->printStackTrace(Ljava/io/PrintStream;)V
++    :close
++    if-eqz v5,:socket_close
++    invoke-static {}, LIdentityBroker;->clear()V
++    :socket_close
++    :close_start
++    invoke-virtual {p0}, Landroid/net/LocalSocket;->close()V
++    :close_end
++    .catch Ljava/lang/Exception; {:close_start .. :close_end} :close_error
++    return-void
++    :close_error
++    move-exception v0
++    return-void
++.end method
++.method public static main([Ljava/lang/String;)V
++    .locals 4
++    const/4 v0,0x0
++    aget-object v1,p0,v0
++    const/4 v0,0x1
++    aget-object v2,p0,v0
++    new-instance v0,Ljava/io/File;
++    invoke-direct {v0,v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++    sput-object v0,LIdentityBroker;->marker:Ljava/io/File;
++    const-string v0,"--recover"
++    invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0,:serve
++    invoke-static {}, LIdentityBroker;->clear()V
++    return-void
++    :serve
++    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++    move-result v1
++    sput v1,LIdentityBroker;->uid:I
++    const/4 v0,0x2
++    aget-object v1,p0,v0
++    sput-object v1,LIdentityBroker;->apk:Ljava/lang/String;
++    invoke-static {v1}, Landroid/system/Os;->stat(Ljava/lang/String;)Landroid/system/StructStat;
++    move-result-object v1
++    sput-object v1,LIdentityBroker;->apkStat:Landroid/system/StructStat;
++    invoke-static {}, LIdentityBroker;->clear()V
++    invoke-static {}, LIdentityBroker;->refresh()V
++    new-instance v0,Landroid/net/LocalServerSocket;
++    const-string v1,"opcamera.fajita.identity.v5"
++    invoke-direct {v0,v1}, Landroid/net/LocalServerSocket;-><init>(Ljava/lang/String;)V
++    sget-object v1,Ljava/lang/System;->out:Ljava/io/PrintStream;
++    const-string v2,"READY"
++    invoke-virtual {v1,v2}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
++    :loop
++    invoke-virtual {v0}, Landroid/net/LocalServerSocket;->accept()Landroid/net/LocalSocket;
++    move-result-object v1
++    invoke-static {v1}, LIdentityBroker;->handle(Landroid/net/LocalSocket;)V
++    goto :loop
++.end method

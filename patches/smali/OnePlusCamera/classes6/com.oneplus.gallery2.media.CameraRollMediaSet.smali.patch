@@ -1,0 +1,58 @@
+--- a/com/oneplus/gallery2/media/CameraRollMediaSet.smali
++++ b/com/oneplus/gallery2/media/CameraRollMediaSet.smali
+@@ -69,6 +69,55 @@
+     const/4 v0, 0x0
+ 
+     goto :goto_25
++.end method
++
++.method public constructor <init>(Lcom/oneplus/gallery2/media/MediaStoreMediaSource;Lcom/oneplus/gallery2/media/MediaType;Lcom/oneplus/gallery2/media/MediaStoreDirectoryManager;)V
++    .registers 7
++    .param p1, "source"    # Lcom/oneplus/gallery2/media/MediaStoreMediaSource;
++    .param p2, "targetMediaType"    # Lcom/oneplus/gallery2/media/MediaType;
++
++    .prologue
++    const/4 v1, 0x1
++
++    .line 31
++    move-object v0, p3
++
++    sget-object v2, Lcom/oneplus/gallery2/media/MediaStoreDirectoryManager$SystemDirectoryType;->CAMERA:Lcom/oneplus/gallery2/media/MediaStoreDirectoryManager$SystemDirectoryType;
++
++    invoke-virtual {v0, v2}, Lcom/oneplus/gallery2/media/MediaStoreDirectoryManager;->getSystemDirectoryPaths(Lcom/oneplus/gallery2/media/MediaStoreDirectoryManager$SystemDirectoryType;)Ljava/util/List;
++
++    move-result-object v0
++
++    invoke-direct {p0, p1, p2, v0, v1}, Lcom/oneplus/gallery2/media/SpecialDirMediaSet;-><init>(Lcom/oneplus/gallery2/media/MediaSource;Lcom/oneplus/gallery2/media/MediaType;Ljava/util/Collection;Z)V
++
++    .line 32
++    sget-object v0, Lcom/oneplus/gallery2/media/MediaSource;->PROP_IS_MEDIA_TABLE_READY:Lcom/oneplus/base/PropertyKey;
++
++    invoke-virtual {p1, v0}, Lcom/oneplus/gallery2/media/MediaStoreMediaSource;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Ljava/lang/Boolean;
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++
++    if-nez v0, :cond_1d
++
++    move v0, v1
++
++    :goto_1a
++    iput-boolean v0, p0, Lcom/oneplus/gallery2/media/CameraRollMediaSet;->m_IgnoreMediaCount:Z
++
++    .line 33
++    return-void
++
++    .line 32
++    :cond_1d
++    const/4 v0, 0x0
++
++    goto :goto_1a
+ .end method
+ 
+ 

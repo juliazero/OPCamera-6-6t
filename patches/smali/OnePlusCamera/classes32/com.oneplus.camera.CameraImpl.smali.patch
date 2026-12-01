@@ -1,0 +1,411 @@
+--- a/com/oneplus/camera/CameraImpl.smali
++++ b/com/oneplus/camera/CameraImpl.smali
+@@ -15290,7 +15290,7 @@
+     .line 3036
+     iget-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
+ 
+-    if-nez v0, :cond_19
++    if-nez v0, :cond_1c
+ 
+     .line 3037
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_Device:Landroid/hardware/camera2/CameraDevice;
+@@ -15314,10 +15314,12 @@
+     iput-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
+ 
+     .line 3047
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
++
+     return-void
+ 
+     .line 3039
+-    :cond_19
++    :cond_1c
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "closeInternal() - Release camera when device is evicted"
+@@ -20356,6 +20358,8 @@
+     .param p3, "disconnected"    # Z
+ 
+     .prologue
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
++
+     const/4 v6, 0x0
+ 
+     .line 4297
+@@ -20363,7 +20367,7 @@
+ 
+     sget-object v3, Lcom/oneplus/camera/Camera$State;->OPENING:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-ne v2, v3, :cond_81
++    if-ne v2, v3, :cond_84
+ 
+     .line 4299
+     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+@@ -20383,7 +20387,7 @@
+ 
+     cmp-long v2, v0, v2
+ 
+-    if-gez v2, :cond_3c
++    if-gez v2, :cond_3f
+ 
+     .line 4303
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -20411,28 +20415,28 @@
+     .line 4306
+     const-wide/16 v2, 0x64
+ 
+-    :try_start_32
++    :try_start_35
+     invoke-static {v2, v3}, Ljava/lang/Thread;->sleep(J)V
+-    :try_end_35
+-    .catch Ljava/lang/Throwable; {:try_start_32 .. :try_end_35} :catch_ee
++    :try_end_38
++    .catch Ljava/lang/Throwable; {:try_start_35 .. :try_end_38} :catch_f1
+ 
+     .line 4310
+-    :goto_35
++    :goto_38
+     invoke-direct {p0, v6}, Lcom/oneplus/camera/CameraImpl;->openInternal(I)Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_3c
++    if-eqz v2, :cond_3f
+ 
+     .line 4360
+     .end local v0    # "duration":J
+-    :cond_3b
+-    :goto_3b
++    :cond_3e
++    :goto_3e
+     return-void
+ 
+     .line 4313
+     .restart local v0    # "duration":J
+-    :cond_3c
++    :cond_3f
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v3, Ljava/lang/StringBuilder;
+@@ -20463,7 +20467,7 @@
+ 
+     .line 4347
+     .end local v0    # "duration":J
+-    :goto_5a
++    :goto_5d
+     sget-object v2, Lcom/oneplus/camera/CameraImpl;->PROP_PREVIEW_STATE:Lcom/oneplus/base/PropertyKey;
+ 
+     invoke-virtual {p0, v2}, Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
+@@ -20472,7 +20476,7 @@
+ 
+     sget-object v3, Lcom/oneplus/camera/OperationState;->STARTING:Lcom/oneplus/camera/OperationState;
+ 
+-    if-ne v2, v3, :cond_72
++    if-ne v2, v3, :cond_75
+ 
+     .line 4349
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -20489,7 +20493,7 @@
+     invoke-virtual {p0, v2, v3}, Lcom/oneplus/camera/CameraImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
+ 
+     .line 4355
+-    :cond_72
++    :cond_75
+     invoke-direct {p0, p2, p3}, Lcom/oneplus/camera/CameraImpl;->raiseCameraOpenFailed(IZ)V
+ 
+     .line 4358
+@@ -20497,17 +20501,17 @@
+ 
+     sget-object v3, Lcom/oneplus/camera/Camera$State;->OPENING:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-ne v2, v3, :cond_3b
++    if-ne v2, v3, :cond_3e
+ 
+     .line 4359
+     sget-object v2, Lcom/oneplus/camera/Camera$State;->CLOSED:Lcom/oneplus/camera/Camera$State;
+ 
+     invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
+ 
+-    goto :goto_3b
++    goto :goto_3e
+ 
+     .line 4317
+-    :cond_81
++    :cond_84
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v3, Ljava/lang/StringBuilder;
+@@ -20555,7 +20559,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_d0
++    if-eqz v2, :cond_d3
+ 
+     .line 4325
+     sget-object v2, Lcom/oneplus/camera/Camera$State;->UNAVAILABLE:Lcom/oneplus/camera/Camera$State;
+@@ -20563,8 +20567,8 @@
+     invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
+ 
+     .line 4333
+-    :cond_b8
+-    :goto_b8
++    :cond_bb
++    :goto_bb
+     sget-object v3, Lcom/oneplus/camera/CameraImpl$30;->$SwitchMap$com$oneplus$camera$OperationState:[I
+ 
+     sget-object v2, Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
+@@ -20581,23 +20585,23 @@
+ 
+     aget v2, v3, v2
+ 
+-    packed-switch v2, :pswitch_data_f2
++    packed-switch v2, :pswitch_data_f4
+ 
+     .line 4343
+-    :goto_cb
++    :goto_ce
+     const/4 v2, 0x1
+ 
+     invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->stopCaptureSession(Z)V
+ 
+-    goto :goto_5a
++    goto :goto_5d
+ 
+     .line 4326
+-    :cond_d0
++    :cond_d3
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
+ 
+     sget-object v3, Lcom/oneplus/camera/Camera$State;->CLOSING:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-ne v2, v3, :cond_b8
++    if-ne v2, v3, :cond_bb
+ 
+     .line 4328
+     sget-object v2, Lcom/oneplus/camera/CameraImpl;->EVENT_OPEN_CANCELLED:Lcom/oneplus/base/EventKey;
+@@ -20611,10 +20615,10 @@
+ 
+     invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
+ 
+-    goto :goto_b8
++    goto :goto_bb
+ 
+     .line 4337
+-    :pswitch_e3
++    :pswitch_e6
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     const-string v3, "onDeviceError() - Stop capture directly"
+@@ -20624,22 +20628,20 @@
+     .line 4338
+     invoke-direct {p0, v6}, Lcom/oneplus/camera/CameraImpl;->onCaptureCompleted(Z)V
+ 
+-    goto :goto_cb
++    goto :goto_ce
+ 
+     .line 4308
+     .restart local v0    # "duration":J
+-    :catch_ee
++    :catch_f1
+     move-exception v2
+ 
+-    goto/16 :goto_35
++    goto/16 :goto_38
+ 
+     .line 4333
+-    nop
+-
+-    :pswitch_data_f2
++    :pswitch_data_f4
+     .packed-switch 0x1
+-        :pswitch_e3
+-        :pswitch_e3
++        :pswitch_e6
++        :pswitch_e6
+     .end packed-switch
+ .end method
+ 
+@@ -20648,23 +20650,25 @@
+     .param p1, "camera"    # Landroid/hardware/camera2/CameraDevice;
+ 
+     .prologue
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
++
+     .line 4367
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
+ 
+     sget-object v1, Lcom/oneplus/camera/Camera$State;->OPENING:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-eq v0, v1, :cond_17
++    if-eq v0, v1, :cond_1a
+ 
+     .line 4369
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
+ 
+     sget-object v1, Lcom/oneplus/camera/Camera$State;->OPENED:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-ne v0, v1, :cond_64
++    if-ne v0, v1, :cond_67
+ 
+     iget-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsReopeningCameraInternal:Z
+ 
+-    if-eqz v0, :cond_64
++    if-eqz v0, :cond_67
+ 
+     .line 4370
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -20674,7 +20678,7 @@
+     invoke-static {v0, v1}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 4385
+-    :cond_17
++    :cond_1a
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+@@ -20731,14 +20735,14 @@
+ 
+     sget-object v1, Lcom/oneplus/camera/OperationState;->STARTING:Lcom/oneplus/camera/OperationState;
+ 
+-    if-ne v0, v1, :cond_63
++    if-ne v0, v1, :cond_66
+ 
+     .line 4399
+     invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->startCaptureSession()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_63
++    if-nez v0, :cond_66
+ 
+     .line 4401
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -20755,12 +20759,12 @@
+     invoke-virtual {p0, v0, v1}, Lcom/oneplus/camera/CameraImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
+ 
+     .line 4406
+-    :cond_63
+-    :goto_63
++    :cond_66
++    :goto_66
+     return-void
+ 
+     .line 4373
+-    :cond_64
++    :cond_67
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+@@ -20804,22 +20808,22 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_98
++    if-eqz v0, :cond_9b
+ 
+     .line 4377
+     sget-object v0, Lcom/oneplus/camera/Camera$State;->UNAVAILABLE:Lcom/oneplus/camera/Camera$State;
+ 
+     invoke-direct {p0, v0}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
+ 
+-    goto :goto_63
++    goto :goto_66
+ 
+     .line 4378
+-    :cond_98
++    :cond_9b
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
+ 
+     sget-object v1, Lcom/oneplus/camera/Camera$State;->CLOSING:Lcom/oneplus/camera/Camera$State;
+ 
+-    if-ne v0, v1, :cond_63
++    if-ne v0, v1, :cond_66
+ 
+     .line 4379
+     sget-object v0, Lcom/oneplus/camera/CameraImpl;->EVENT_OPEN_CANCELLED:Lcom/oneplus/base/EventKey;
+@@ -20833,7 +20837,7 @@
+ 
+     invoke-direct {p0, v0}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
+ 
+-    goto :goto_63
++    goto :goto_66
+ .end method
+ 
+ .method private onFirstPreviewFrameReceived()V
+@@ -25991,7 +25995,7 @@
+ 
+     invoke-virtual {p0, v2, v3}, Lcom/oneplus/camera/CameraImpl;->raise(Lcom/oneplus/base/EventKey;Lcom/oneplus/base/EventArgs;)V
+     :try_end_5e
+-    .catch Ljava/lang/Throwable; {:try_start_24 .. :try_end_5e} :catch_c4
++    .catch Ljava/lang/Throwable; {:try_start_24 .. :try_end_5e} :catch_ca
+ 
+     .line 5663
+     :goto_5e
+@@ -26037,7 +26041,7 @@
+     .line 5643
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_BokehCameraId:Ljava/lang/String;
+ 
+-    if-eqz v3, :cond_bc
++    if-eqz v3, :cond_c2
+ 
+     .line 5645
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -26102,7 +26106,11 @@
+ 
+     sget-object v6, Lcom/oneplus/camera/CameraImpl;->DEVICE_CALLBACK_HANDLER:Landroid/os/Handler;
+ 
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->acquire(Ljava/lang/Object;)V
++
+     invoke-virtual {v3, v4, v5, v6}, Landroid/hardware/camera2/CameraManager;->openCamera(Ljava/lang/String;Landroid/hardware/camera2/CameraDevice$StateCallback;Landroid/os/Handler;)V
++
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
+ 
+     move v1, v2
+ 
+@@ -26110,20 +26118,22 @@
+     goto :goto_5e
+ 
+     .line 5649
+-    :cond_bc
++    :cond_c2
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     const-string v4, "openInternal() - There is no bokeh camera to open"
+ 
+     invoke-static {v3, v4}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;)V
+-    :try_end_c3
+-    .catch Ljava/lang/Throwable; {:try_start_70 .. :try_end_c3} :catch_c4
++    :try_end_c9
++    .catch Ljava/lang/Throwable; {:try_start_70 .. :try_end_c9} :catch_ca
+ 
+     goto :goto_87
+ 
+     .line 5658
+-    :catch_c4
++    :catch_ca
+     move-exception v0
++
++    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
+ 
+     .line 5660
+     .local v0, "ex":Ljava/lang/Throwable;
+@@ -43651,7 +43661,9 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_1a
++    nop
++
++    nop
+ 
+     .line 9790
+     iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewSize:Landroid/util/Size;
+@@ -43670,7 +43682,6 @@
+     return-void
+ 
+     .line 9793
+-    :cond_1a
+     invoke-static {p1}, Lcom/oneplus/util/AspectRatio;->get(Landroid/util/Size;)Lcom/oneplus/util/AspectRatio;
+ 
+     move-result-object v0

@@ -1,0 +1,451 @@
+--- a/com/oneplus/camera/ui/CaptureBar.smali
++++ b/com/oneplus/camera/ui/CaptureBar.smali
+@@ -4217,6 +4217,8 @@
+ 
+     move-result-object v18
+ 
++    invoke-static/range {v18 .. v18}, Lcom/oneplus/camera/ui/FajitaModeList;->migrate(Landroid/content/SharedPreferences;)V
++
+     .line 1244
+     .local v18, "preference":Landroid/content/SharedPreferences;
+     const-string v26, "PreferredCaptureModeList"
+@@ -4241,7 +4243,7 @@
+ 
+     .line 1246
+     .local v16, "modeIdListToCreate":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/String;>;"
+-    if-nez v20, :cond_d0
++    if-nez v20, :cond_d3
+ 
+     .line 1248
+     move-object/from16 v0, p0
+@@ -4265,7 +4267,7 @@
+ 
+     move-result v26
+ 
+-    if-eqz v26, :cond_66
++    if-eqz v26, :cond_69
+ 
+     .line 1252
+     move-object/from16 v0, p0
+@@ -4282,7 +4284,7 @@
+     invoke-direct/range {p0 .. p0}, Lcom/oneplus/camera/ui/CaptureBar;->setupDefaultCaptureModeIdList()V
+ 
+     .line 1255
+-    :cond_66
++    :cond_69
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+@@ -4296,8 +4298,8 @@
+     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+ 
+     .line 1308
+-    :cond_73
+-    :goto_73
++    :cond_76
++    :goto_76
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_PreferredCaptureModeMap:Ljava/util/Map;
+@@ -4338,7 +4340,7 @@
+     const/4 v10, 0x0
+ 
+     .local v10, "i":I
+-    :goto_95
++    :goto_98
+     move/from16 v0, v22
+ 
+     if-ge v10, v0, :cond_1b
+@@ -4368,7 +4370,7 @@
+ 
+     .line 1317
+     .local v7, "captureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    if-nez v7, :cond_1a3
++    if-nez v7, :cond_1a6
+ 
+     .line 1319
+     move-object/from16 v0, p0
+@@ -4400,10 +4402,10 @@
+     invoke-static/range {v26 .. v27}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 1313
+-    :goto_cd
++    :goto_d0
+     add-int/lit8 v10, v10, 0x1
+ 
+-    goto :goto_95
++    goto :goto_98
+ 
+     .line 1259
+     .end local v7    # "captureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+@@ -4411,7 +4413,7 @@
+     .end local v15    # "modeId":Ljava/lang/String;
+     .end local v17    # "preTvID":I
+     .end local v22    # "size":I
+-    :cond_d0
++    :cond_d3
+     const-string v26, ","
+ 
+     move-object/from16 v0, v20
+@@ -4428,16 +4430,16 @@
+ 
+     .line 1260
+     .local v19, "preferredModeIdList":Ljava/util/List;, "Ljava/util/List<Ljava/lang/String;>;"
+-    if-eqz v19, :cond_e6
++    if-eqz v19, :cond_e9
+ 
+     invoke-interface/range {v19 .. v19}, Ljava/util/List;->isEmpty()Z
+ 
+     move-result v26
+ 
+-    if-eqz v26, :cond_104
++    if-eqz v26, :cond_107
+ 
+     .line 1262
+-    :cond_e6
++    :cond_e9
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+@@ -4448,13 +4450,13 @@
+ 
+     move-result v26
+ 
+-    if-eqz v26, :cond_f5
++    if-eqz v26, :cond_f8
+ 
+     .line 1263
+     invoke-direct/range {p0 .. p0}, Lcom/oneplus/camera/ui/CaptureBar;->setupDefaultCaptureModeIdList()V
+ 
+     .line 1264
+-    :cond_f5
++    :cond_f8
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+@@ -4467,10 +4469,10 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+ 
+-    goto/16 :goto_73
++    goto/16 :goto_76
+ 
+     .line 1269
+-    :cond_104
++    :cond_107
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchModeTextContainer:Landroid/widget/RelativeLayout;
+@@ -4489,7 +4491,7 @@
+ 
+     move/from16 v0, v26
+ 
+-    if-eq v8, v0, :cond_163
++    if-eq v8, v0, :cond_166
+ 
+     .line 1273
+     move-object/from16 v0, p0
+@@ -4518,12 +4520,12 @@
+ 
+     move-result-object v26
+ 
+-    :goto_12d
++    :goto_130
+     invoke-interface/range {v26 .. v26}, Ljava/util/Iterator;->hasNext()Z
+ 
+     move-result v27
+ 
+-    if-eqz v27, :cond_147
++    if-eqz v27, :cond_14a
+ 
+     invoke-interface/range {v26 .. v26}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+@@ -4545,22 +4547,22 @@
+ 
+     invoke-virtual {v5, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    goto :goto_12d
++    goto :goto_130
+ 
+     .line 1279
+     .end local v14    # "mode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    :cond_147
++    :cond_14a
+     invoke-interface/range {v19 .. v19}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object v26
+ 
+-    :cond_14b
+-    :goto_14b
++    :cond_14e
++    :goto_14e
+     invoke-interface/range {v26 .. v26}, Ljava/util/Iterator;->hasNext()Z
+ 
+     move-result v27
+ 
+-    if-eqz v27, :cond_73
++    if-eqz v27, :cond_76
+ 
+     invoke-interface/range {v26 .. v26}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+@@ -4574,20 +4576,20 @@
+ 
+     move-result v27
+ 
+-    if-eqz v27, :cond_14b
++    if-eqz v27, :cond_14e
+ 
+     .line 1282
+     move-object/from16 v0, v16
+ 
+     invoke-virtual {v0, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    goto :goto_14b
++    goto :goto_14e
+ 
+     .line 1287
+     .end local v4    # "allCaptureModes":Ljava/util/List;, "Ljava/util/List<Lcom/oneplus/camera/capturemode/CaptureMode;>;"
+     .end local v5    # "allCaptureModesId":Ljava/util/ArrayList;, "Ljava/util/ArrayList<Ljava/lang/String;>;"
+     .end local v11    # "id":Ljava/lang/String;
+-    :cond_163
++    :cond_166
+     const/4 v12, 0x1
+ 
+     .line 1288
+@@ -4595,8 +4597,8 @@
+     const/4 v10, 0x0
+ 
+     .restart local v10    # "i":I
+-    :goto_165
+-    if-ge v10, v8, :cond_188
++    :goto_168
++    if-ge v10, v8, :cond_18b
+ 
+     .line 1290
+     move-object/from16 v0, p0
+@@ -4631,15 +4633,15 @@
+ 
+     move-result v26
+ 
+-    if-nez v26, :cond_197
++    if-nez v26, :cond_19a
+ 
+     .line 1293
+     const/4 v12, 0x0
+ 
+     .line 1297
+     .end local v9    # "childView":Landroid/view/View;
+-    :cond_188
+-    if-eqz v12, :cond_19a
++    :cond_18b
++    if-eqz v12, :cond_19d
+ 
+     .line 1299
+     move-object/from16 v0, p0
+@@ -4656,21 +4658,21 @@
+ 
+     .line 1288
+     .restart local v9    # "childView":Landroid/view/View;
+-    :cond_197
++    :cond_19a
+     add-int/lit8 v10, v10, 0x1
+ 
+-    goto :goto_165
++    goto :goto_168
+ 
+     .line 1302
+     .end local v9    # "childView":Landroid/view/View;
+-    :cond_19a
++    :cond_19d
+     move-object/from16 v0, v16
+ 
+     move-object/from16 v1, v19
+ 
+     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
+ 
+-    goto/16 :goto_73
++    goto/16 :goto_76
+ 
+     .line 1322
+     .end local v8    # "childCount":I
+@@ -4680,7 +4682,7 @@
+     .restart local v15    # "modeId":Ljava/lang/String;
+     .restart local v17    # "preTvID":I
+     .restart local v22    # "size":I
+-    :cond_1a3
++    :cond_1a6
+     invoke-virtual {v6}, Lcom/oneplus/camera/CameraActivity;->getLayoutInflater()Landroid/view/LayoutInflater;
+ 
+     move-result-object v26
+@@ -4806,9 +4808,9 @@
+ 
+     .line 1331
+     .local v13, "lp":Landroid/widget/RelativeLayout$LayoutParams;
+-    if-eqz v13, :cond_227
+-
+-    if-eqz v17, :cond_227
++    if-eqz v13, :cond_22a
++
++    if-eqz v17, :cond_22a
+ 
+     .line 1333
+     const/16 v26, 0x11
+@@ -4820,7 +4822,7 @@
+     invoke-virtual {v13, v0, v1}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
+ 
+     .line 1335
+-    :cond_227
++    :cond_22a
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchModeTextContainer:Landroid/widget/RelativeLayout;
+@@ -4860,7 +4862,7 @@
+     .line 1338
+     move/from16 v17, v24
+ 
+-    goto/16 :goto_cd
++    goto/16 :goto_d0
+ .end method
+ 
+ .method private disableCaptureModeIndicators()V
+@@ -13198,132 +13200,15 @@
+ .end method
+ 
+ .method private setupDefaultCaptureModeIdList()V
+-    .registers 7
+-
+-    .prologue
+-    .line 4850
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
+-
+-    if-nez v4, :cond_c
+-
+-    .line 4852
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->TAG:Ljava/lang/String;
+-
+-    const-string v5, "setupDefaultCaptureModeIdList() - capture mode manager is null"
+-
+-    invoke-static {v4, v5}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 4877
+-    :cond_b
+-    :goto_b
++    .registers 3
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
++
++    iget-object v1, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
++
++    invoke-static {v0, v1}, Lcom/oneplus/camera/ui/FajitaModeList;->defaults(Lcom/oneplus/camera/capturemode/CaptureModeManager;Ljava/util/ArrayList;)V
++
+     return-void
+-
+-    .line 4855
+-    :cond_c
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+-
+-    invoke-virtual {v4}, Ljava/util/ArrayList;->clear()V
+-
+-    .line 4856
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
+-
+-    const-class v5, Lcom/oneplus/camera/capturemode/VideoCaptureMode;
+-
+-    invoke-interface {v4, v5}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->findCaptureMode(Ljava/lang/Class;)Lcom/oneplus/camera/capturemode/CaptureMode;
+-
+-    move-result-object v3
+-
+-    .line 4857
+-    .local v3, "videoCaptureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    if-eqz v3, :cond_26
+-
+-    .line 4859
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+-
+-    sget-object v5, Lcom/oneplus/camera/capturemode/CaptureMode;->PROP_ID:Lcom/oneplus/base/PropertyKey;
+-
+-    invoke-interface {v3, v5}, Lcom/oneplus/camera/capturemode/CaptureMode;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 4861
+-    :cond_26
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
+-
+-    const-class v5, Lcom/oneplus/camera/capturemode/PhotoCaptureMode;
+-
+-    invoke-interface {v4, v5}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->findCaptureMode(Ljava/lang/Class;)Lcom/oneplus/camera/capturemode/CaptureMode;
+-
+-    move-result-object v1
+-
+-    .line 4862
+-    .local v1, "photoCaptureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    if-eqz v1, :cond_3b
+-
+-    .line 4864
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+-
+-    sget-object v5, Lcom/oneplus/camera/capturemode/CaptureMode;->PROP_ID:Lcom/oneplus/base/PropertyKey;
+-
+-    invoke-interface {v1, v5}, Lcom/oneplus/camera/capturemode/CaptureMode;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 4867
+-    :cond_3b
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
+-
+-    const-class v5, Lcom/oneplus/camera/bokeh/BokehCaptureMode;
+-
+-    invoke-interface {v4, v5}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->findCaptureMode(Ljava/lang/Class;)Lcom/oneplus/camera/capturemode/CaptureMode;
+-
+-    move-result-object v2
+-
+-    .line 4868
+-    .local v2, "portraitCaptureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    if-eqz v2, :cond_50
+-
+-    .line 4870
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+-
+-    sget-object v5, Lcom/oneplus/camera/capturemode/CaptureMode;->PROP_ID:Lcom/oneplus/base/PropertyKey;
+-
+-    invoke-interface {v2, v5}, Lcom/oneplus/camera/capturemode/CaptureMode;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 4872
+-    :cond_50
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
+-
+-    const-class v5, Lcom/oneplus/camera/night/NightCaptureMode;
+-
+-    invoke-interface {v4, v5}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->findCaptureMode(Ljava/lang/Class;)Lcom/oneplus/camera/capturemode/CaptureMode;
+-
+-    move-result-object v0
+-
+-    .line 4873
+-    .local v0, "nightCaptureMode":Lcom/oneplus/camera/capturemode/CaptureMode;
+-    if-eqz v0, :cond_b
+-
+-    .line 4875
+-    iget-object v4, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_DefaultCaptureModeIDList:Ljava/util/ArrayList;
+-
+-    sget-object v5, Lcom/oneplus/camera/capturemode/CaptureMode;->PROP_ID:Lcom/oneplus/base/PropertyKey;
+-
+-    invoke-interface {v0, v5}, Lcom/oneplus/camera/capturemode/CaptureMode;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    goto :goto_b
+ .end method
+ 
+ .method private showCaptureBarActionIconLayout(Lcom/oneplus/camera/ui/CaptureBar$HideCaptureBarActionIconHandle;)V

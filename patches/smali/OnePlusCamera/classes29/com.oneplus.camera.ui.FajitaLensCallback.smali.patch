@@ -1,0 +1,36 @@
+--- a/com/oneplus/camera/ui/FajitaLensCallback.smali
++++ b/com/oneplus/camera/ui/FajitaLensCallback.smali
+@@ -0,0 +1,33 @@
++.class final Lcom/oneplus/camera/ui/FajitaLensCallback;
++.super Ljava/lang/Object;
++
++# interfaces
++.implements Lcom/oneplus/base/PropertyChangedCallback;
++
++
++# instance fields
++.field private final owner:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
++
++# direct methods
++.method constructor <init>(Lcom/oneplus/camera/ui/ViewfinderImpl;)V
++    .registers 2
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lcom/oneplus/camera/ui/FajitaLensCallback;->owner:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onPropertyChanged(Lcom/oneplus/base/PropertySource;Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangeEventArgs;)V
++    .registers 5
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/FajitaLensCallback;->owner:Lcom/oneplus/camera/ui/ViewfinderImpl;
++
++    invoke-virtual {v0, p3}, Lcom/oneplus/camera/ui/ViewfinderImpl;->onFajitaCameraChanged(Lcom/oneplus/base/PropertyChangeEventArgs;)V
++
++    return-void
++.end method

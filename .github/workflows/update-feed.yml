@@ -1,0 +1,50 @@
+name: Update module feed
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opcamera-update-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' || github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Sync latest published module assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name, .assets[].name')"
+          tag="${release%%$'\n'*}"
+          zip="OPCamera-${tag}-6-6T.zip"
+          if ! grep -Fxq "$zip" <<< "$release" && ! grep -Fxq 'CHANGELOG.md' <<< "$release"; then
+            echo "Latest release $tag has no module assets."
+            exit 0
+          fi
+          if ! grep -Fxq "$zip" <<< "$release" || ! grep -Fxq 'CHANGELOG.md' <<< "$release"; then
+            echo "::error::Release $tag is missing the module ZIP or changelog."
+            exit 1
+          fi
+          git pull --ff-only origin main
+          git fetch origin "refs/tags/$tag:refs/tags/$tag"
+          python -m scripts.release sync-feed "$tag"
+          if ! git diff --quiet -- module/update.json; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update OPCamera feed for $tag" -- module/update.json
+            git push origin HEAD:refs/heads/main
+          fi
