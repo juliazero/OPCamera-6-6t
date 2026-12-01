@@ -1,0 +1,77 @@
+--- a/com/oneplus/camera/OPPictureProcessService.smali
++++ b/com/oneplus/camera/OPPictureProcessService.smali
+@@ -107,6 +107,8 @@
+ 
+ .field private m_ThreadMonitorHandle:Lcom/oneplus/base/Handle;
+ 
++
++.field private static sFajitaJpegApiState:I
+ 
+ # direct methods
+ .method static constructor <clinit>()V
+@@ -1951,6 +1953,11 @@
+     .registers 10
+ 
+     .prologue
++    invoke-static {}, Lcom/oneplus/camera/OPPictureProcessService;->hasFajitaJpegApi()Z
++    move-result v0
++    if-nez v0, :fajita_jpeg_available
++    return-void
++    :fajita_jpeg_available
+     .line 894
+     sget-object v4, Lcom/oneplus/camera/OPPictureProcessService;->TAG:Ljava/lang/String;
+ 
+@@ -3150,6 +3157,11 @@
+     .registers 6
+ 
+     .prologue
++    invoke-static {}, Lcom/oneplus/camera/OPPictureProcessService;->hasFajitaJpegApi()Z
++    move-result v0
++    if-nez v0, :fajita_jpeg_available
++    return-void
++    :fajita_jpeg_available
+     .line 1085
+     :try_start_0
+     sget-object v2, Lcom/oneplus/camera/OPPictureProcessService;->TAG:Ljava/lang/String;
+@@ -6384,3 +6396,41 @@
+ 
+     goto :goto_28
+ .end method
++
++.method private static declared-synchronized hasFajitaJpegApi()Z
++    .locals 5
++    sget v0, Lcom/oneplus/camera/OPPictureProcessService;->sFajitaJpegApiState:I
++    if-nez v0, :known
++    :try_start
++    const-class v1, Landroid/hardware/Camera;
++    const-string v2, "openOPService"
++    const/4 v3, 0x0
++    new-array v4, v3, [Ljava/lang/Class;
++    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    const/4 v0, 0x1
++    new-array v4, v0, [Ljava/lang/Class;
++    const-class v2, Landroid/hardware/Camera$PictureCallback;
++    aput-object v2, v4, v3
++    const-string v2, "setOPJpegCallback"
++    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    :try_end
++    .catch Ljava/lang/NoSuchMethodException; {:try_start .. :try_end} :missing
++    .catch Ljava/lang/SecurityException; {:try_start .. :try_end} :missing
++    const/4 v0, 0x1
++    sput v0, Lcom/oneplus/camera/OPPictureProcessService;->sFajitaJpegApiState:I
++    return v0
++    :missing
++    move-exception v1
++    const/4 v0, -0x1
++    sput v0, Lcom/oneplus/camera/OPPictureProcessService;->sFajitaJpegApiState:I
++    const-string v1, "FajitaApiCompat"
++    const-string v2, "OEM JPEG service API unavailable; original saved image path retained"
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :known
++    if-lez v0, :no
++    const/4 v0, 0x1
++    return v0
++    :no
++    const/4 v0, 0x0
++    return v0
++.end method

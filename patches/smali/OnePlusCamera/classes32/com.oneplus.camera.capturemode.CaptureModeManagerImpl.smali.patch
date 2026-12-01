@@ -1,0 +1,25 @@
+--- a/com/oneplus/camera/capturemode/CaptureModeManagerImpl.smali
++++ b/com/oneplus/camera/capturemode/CaptureModeManagerImpl.smali
+@@ -1808,6 +1808,7 @@
+     const-string v10, "setCaptureMode() - Stop preview to change capture mode"
+ 
+     invoke-static {v6, v10}, Lcom/oneplus/base/Log;->v(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-virtual {v0},Lcom/oneplus/camera/CameraActivity;->noteFajitaModeChange()V
+ 
+     .line 428
+     invoke-virtual {v0, v8}, Lcom/oneplus/camera/CameraActivity;->stopCameraPreview(Z)V
+@@ -1928,6 +1929,14 @@
+     invoke-virtual {p0, v6, v1, p1}, Lcom/oneplus/camera/capturemode/CaptureModeManagerImpl;->notifyPropertyChanged(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;Ljava/lang/Object;)Z
+     :try_end_21c
+     .catchall {:try_start_1e8 .. :try_end_21c} :catchall_19f
++    const-class v6,Lcom/oneplus/camera/ui/Viewfinder;
++    invoke-virtual {v0,v6}, Lcom/oneplus/camera/CameraActivity;->findComponent(Ljava/lang/Class;)Lcom/oneplus/base/component/Component;
++    move-result-object v6
++    instance-of v10,v6,Lcom/oneplus/camera/ui/ViewfinderImpl;
++    if-eqz v10,:fajita_mode_ready
++    check-cast v6,Lcom/oneplus/camera/ui/ViewfinderImpl;
++    invoke-virtual {v6,v1,p1}, Lcom/oneplus/camera/ui/ViewfinderImpl;->onFajitaVideoSessionChanged(Lcom/oneplus/camera/capturemode/CaptureMode;Lcom/oneplus/camera/capturemode/CaptureMode;)V
++    :fajita_mode_ready
+ 
+     .line 489
+     iget-object v6, p0, Lcom/oneplus/camera/capturemode/CaptureModeManagerImpl;->TAG:Ljava/lang/String;

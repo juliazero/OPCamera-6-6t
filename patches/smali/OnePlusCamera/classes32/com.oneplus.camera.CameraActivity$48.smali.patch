@@ -1,0 +1,19 @@
+--- a/com/oneplus/camera/CameraActivity$48.smali
++++ b/com/oneplus/camera/CameraActivity$48.smali
+@@ -73,6 +73,16 @@
+     .registers 12
+ 
+     .prologue
++    iget-object v0,p0,Lcom/oneplus/camera/CameraActivity$48;->this$0:Lcom/oneplus/camera/CameraActivity;
++    iget v1,p0,Lcom/oneplus/camera/CameraActivity$48;->val$cameraPreviewSessionID:I
++    invoke-virtual {v0,v1},Lcom/oneplus/camera/CameraActivity;->isFajitaPreviewStartCurrent(I)Z
++    move-result v0
++    if-nez v0,:fajita_current
++    const-string v0,"FajitaPreview"
++    const-string v1,"Discard obsolete preview start"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    return-void
++    :fajita_current
+     const/16 v10, -0xa
+ 
+     const/16 v9, -0xb

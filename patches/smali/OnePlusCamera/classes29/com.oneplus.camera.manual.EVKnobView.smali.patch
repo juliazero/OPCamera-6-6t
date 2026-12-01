@@ -1,0 +1,20 @@
+--- a/com/oneplus/camera/manual/EVKnobView.smali
++++ b/com/oneplus/camera/manual/EVKnobView.smali
+@@ -279,7 +279,7 @@
+ 
+     move-object/from16 v0, v16
+ 
+-    invoke-virtual {v0, v2}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v0, v2}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v2
+ 
+@@ -303,7 +303,7 @@
+ 
+     move-object/from16 v0, v16
+ 
+-    invoke-virtual {v0, v2}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v0, v2}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v2
+ 

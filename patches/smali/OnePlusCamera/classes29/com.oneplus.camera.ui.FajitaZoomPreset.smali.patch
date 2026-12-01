@@ -1,0 +1,40 @@
+--- a/com/oneplus/camera/ui/FajitaZoomPreset.smali
++++ b/com/oneplus/camera/ui/FajitaZoomPreset.smali
+@@ -0,0 +1,37 @@
++
++.class final Lcom/oneplus/camera/ui/FajitaZoomPreset;
++.super Ljava/lang/Object;
++.implements Landroid/view/View$OnClickListener;
++.implements Landroid/view/View$OnLongClickListener;
++.implements Landroid/view/View$OnTouchListener;
++.field private final owner:Lcom/oneplus/camera/ui/ZoomBarImpl;
++.field private final preset:I
++.method constructor <init>(Lcom/oneplus/camera/ui/ZoomBarImpl;I)V
++    .locals 0
++    invoke-direct {p0},Ljava/lang/Object;-><init>()V
++    iput-object p1,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->owner:Lcom/oneplus/camera/ui/ZoomBarImpl;
++    iput p2,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->preset:I
++    return-void
++.end method
++.method public onClick(Landroid/view/View;)V
++    .locals 2
++    iget-object v0,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->owner:Lcom/oneplus/camera/ui/ZoomBarImpl;
++    iget v1,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->preset:I
++    invoke-virtual {v0,v1},Lcom/oneplus/camera/ui/ZoomBarImpl;->selectFajitaZoomPreset(I)V
++    return-void
++.end method
++.method public onLongClick(Landroid/view/View;)Z
++    .locals 1
++    iget-object v0,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->owner:Lcom/oneplus/camera/ui/ZoomBarImpl;
++    invoke-virtual {v0,p1},Lcom/oneplus/camera/ui/ZoomBarImpl;->longClickFajitaZoomPreset(Landroid/view/View;)Z
++    move-result v0
++    return v0
++.end method
++
++.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
++    .locals 1
++    iget-object v0,p0,Lcom/oneplus/camera/ui/FajitaZoomPreset;->owner:Lcom/oneplus/camera/ui/ZoomBarImpl;
++    invoke-virtual {v0,p1,p2},Lcom/oneplus/camera/ui/ZoomBarImpl;->onFajitaPresetTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
++    move-result v0
++    return v0
++.end method

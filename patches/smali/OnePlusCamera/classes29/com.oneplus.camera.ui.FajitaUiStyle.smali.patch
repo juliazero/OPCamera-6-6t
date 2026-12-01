@@ -1,0 +1,278 @@
+--- a/com/oneplus/camera/ui/FajitaUiStyle.smali
++++ b/com/oneplus/camera/ui/FajitaUiStyle.smali
+@@ -0,0 +1,275 @@
++.class final Lcom/oneplus/camera/ui/FajitaUiStyle;
++.super Ljava/lang/Object;
++
++
++# direct methods
++.method static handle(Landroid/widget/ImageView;)V
++    .registers 5
++
++    const/high16 v0, 0x42b40000    # 90.0f
++
++    invoke-static {p0, v0}, Lcom/oneplus/camera/ui/FajitaUiStyle;->scale(Landroid/view/View;F)F
++
++    move-result v0
++
++    float-to-int v0, v0
++
++    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
++
++    move-result-object v1
++
++    instance-of v2, v1, Landroid/view/View;
++
++    if-eqz v2, :cond_1c
++
++    check-cast v1, Landroid/view/View;
++
++    invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_1c
++
++    iput v0, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
++
++    invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    :cond_1c
++    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_27
++
++    iput v0, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
++
++    invoke-virtual {p0, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    :cond_27
++    return-void
++.end method
++
++.method static icon(Landroid/widget/ImageView;Z)V
++    .registers 4
++
++    if-eqz p1, :cond_6
++
++    const v0, -0xe8d7ce
++
++    goto :goto_9
++
++    :cond_6
++    const v0, -0x2a2a2b
++
++    :goto_9
++    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setColorFilter(I)V
++
++    return-void
++.end method
++
++.method static integrateHandle(Landroid/view/View;)V
++    .registers 5
++
++    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++
++    move-result-object v0
++
++    instance-of v1, v0, Landroid/view/ViewGroup$MarginLayoutParams;
++
++    if-eqz v1, :cond_19
++
++    check-cast v0, Landroid/view/ViewGroup$MarginLayoutParams;
++
++    const/high16 v1, 0x42600000    # 56.0f
++
++    invoke-static {p0, v1}, Lcom/oneplus/camera/ui/FajitaUiStyle;->scale(Landroid/view/View;F)F
++
++    move-result v1
++
++    float-to-int v1, v1
++
++    iget v2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
++
++    sub-int/2addr v2, v1
++
++    iput v2, v0, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
++
++    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    :cond_19
++    return-void
++.end method
++
++.method static label(Landroid/widget/TextView;Z)V
++    .registers 9
++
++    if-eqz p0, :cond_4a
++
++    invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
++
++    move-result v0
++
++    invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
++
++    move-result v1
++
++    invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
++
++    move-result v2
++
++    invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
++
++    move-result v3
++
++    if-eqz p1, :cond_3a
++
++    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
++
++    move-result-object v5
++
++    const v6, 0x106003b
++
++    invoke-virtual {v5, v6}, Landroid/content/Context;->getColor(I)I
++
++    move-result v6
++
++    invoke-virtual {v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    const/high16 v5, 0x41600000    # 14.0f
++
++    invoke-static {p0, v5}, Lcom/oneplus/camera/ui/FajitaUiStyle;->scale(Landroid/view/View;F)F
++
++    move-result v5
++
++    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++
++    invoke-virtual {p0, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    const v4, -0xebded6
++
++    invoke-virtual {p0, v4}, Landroid/widget/TextView;->setTextColor(I)V
++
++    goto :goto_47
++
++    :cond_3a
++    const/4 v4, 0x0
++
++    invoke-virtual {p0, v4}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
++
++    invoke-virtual {p0, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    const v4, -0x73000001
++
++    invoke-virtual {p0, v4}, Landroid/widget/TextView;->setTextColor(I)V
++
++    :goto_47
++    invoke-virtual {p0, v0, v1, v2, v3}, Landroid/view/View;->setPadding(IIII)V
++
++    :cond_4a
++    return-void
++.end method
++
++.method static panel(Landroid/view/View;)V
++    .registers 6
++
++    if-eqz p0, :cond_25
++
++    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
++
++    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++
++    const v1, -0xe8e8e9
++
++    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++
++    const/high16 v1, 0x42480000    # 50.0f
++
++    invoke-static {p0, v1}, Lcom/oneplus/camera/ui/FajitaUiStyle;->scale(Landroid/view/View;F)F
++
++    move-result v1
++
++    const/16 v2, 0x8
++
++    new-array v2, v2, [F
++
++    const/4 v3, 0x0
++
++    const/4 v4, 0x4
++
++    :cond_19
++    aput v1, v2, v3
++
++    add-int/lit8 v3, v3, 0x1
++
++    if-lt v3, v4, :cond_19
++
++    invoke-virtual {v0, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
++
++    invoke-virtual {p0, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    :cond_25
++    return-void
++.end method
++
++.method private static scale(Landroid/view/View;F)F
++    .registers 4
++
++    invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++
++    move-result-object v0
++
++    iget v0, v0, Landroid/util/DisplayMetrics;->widthPixels:I
++
++    int-to-float v0, v0
++
++    const v1, 0x44870000    # 1080.0f
++
++    div-float/2addr v0, v1
++
++    mul-float/2addr v0, p1
++
++    return v0
++.end method
++
++.method static title(Landroid/widget/TextView;)V
++    .registers 3
++
++    const/4 v0, 0x1
++
++    invoke-virtual {p0, v0}, Landroid/widget/TextView;->setAllCaps(Z)V
++
++    sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p0, v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
++
++    return-void
++.end method
++
++.method static alignModeBar(Landroid/view/View;)V
++    .locals 3
++    invoke-virtual {p0},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v0
++    instance-of v1,v0,Landroid/view/ViewGroup$MarginLayoutParams;
++    if-eqz v1,:done
++    check-cast v0,Landroid/view/ViewGroup$MarginLayoutParams;
++    const/high16 v1,0x41100000    # 9.0f
++    invoke-static {p0,v1},Lcom/oneplus/camera/ui/FajitaUiStyle;->scale(Landroid/view/View;F)F
++    move-result v1
++    float-to-int v1,v1
++    iget v2,v0,Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
++    add-int/2addr v2,v1
++    iput v2,v0,Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
++    invoke-virtual {p0,v0},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    :done
++    return-void
++.end method

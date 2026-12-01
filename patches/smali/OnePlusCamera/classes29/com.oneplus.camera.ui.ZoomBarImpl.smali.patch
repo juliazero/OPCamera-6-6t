@@ -1,0 +1,306 @@
+--- a/com/oneplus/camera/ui/ZoomBarImpl.smali
++++ b/com/oneplus/camera/ui/ZoomBarImpl.smali
+@@ -120,6 +120,8 @@
+ 
+ .field private m_IsZoomValueVisible:Z
+ 
++.field private m_FajitaZoomPair:Z
++
+ .field private m_IsZoomWheelVisible:Z
+ 
+ .field private final m_KnobViewChangedListener:Lcom/oneplus/camera/manual/KnobViewChangedListener;
+@@ -2079,6 +2081,7 @@
+     .param p1, "animate"    # Z
+ 
+     .prologue
++    invoke-direct {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->updateFajitaZoomClip()V
+     const/high16 v13, 0x40000000    # 2.0f
+ 
+     const/high16 v1, 0x3f800000    # 1.0f
+@@ -7324,6 +7327,7 @@
+     .registers 15
+ 
+     .prologue
++    invoke-direct {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->updateFajitaZoomClip()V
+     const/4 v13, 0x1
+ 
+     const/high16 v12, 0x40000000    # 2.0f
+@@ -9849,6 +9853,7 @@
+ 
+     .line 2610
+     :cond_29
++    invoke-direct {p0,p1}, Lcom/oneplus/camera/ui/ZoomBarImpl;->syncFajitaZoomPair(F)V
+     return-void
+ 
+     :cond_2a
+@@ -9951,6 +9956,7 @@
+     .param p1, "animation"    # Ljava/lang/Boolean;
+ 
+     .prologue
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ZoomBarImpl;->clearFajitaZoomPair()V
+     const/16 v8, 0x8
+ 
+     const/high16 v12, 0x3f800000    # 1.0f
+@@ -10292,6 +10298,9 @@
+     .line 2681
+     .end local v1    # "digitalZoom":F
+     :cond_128
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ZoomBarImpl;->setupFajitaZoomPair()Z
++    move-result v3
++    if-nez v3,:goto_b7
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueUnitaryContainer:Landroid/view/View;
+ 
+     invoke-virtual {v3, v5}, Landroid/view/View;->setVisibility(I)V
+@@ -13023,3 +13032,252 @@
+     .local v0, "handle":Lcom/oneplus/base/Handle;
+     return-object v0
+ .end method
++
++.method private clearFajitaZoomPair()V
++    .locals 5
++    iget-boolean v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_FajitaZoomPair:Z
++    if-eqz v0,:done
++    const/4 v0,0x0
++    iput-boolean v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_FajitaZoomPair:Z
++    iget-object v1,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueSwitcherContainer:Lcom/oneplus/camera/ui/ZoomSwitcher;
++    if-eqz v1,:done
++    const v2,0x7f08017b
++    invoke-virtual {v1,v2},Lcom/oneplus/camera/ui/ZoomSwitcher;->findViewById(I)Landroid/view/View;
++    move-result-object v2
++    const/4 v3,0x0
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
++    invoke-virtual {v2,v0},Landroid/view/View;->setClickable(Z)V
++    invoke-virtual {v2,v0},Landroid/view/View;->setLongClickable(Z)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
++    const v2,0x7f08024d
++    invoke-virtual {v1,v2},Lcom/oneplus/camera/ui/ZoomSwitcher;->findViewById(I)Landroid/view/View;
++    move-result-object v2
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
++    invoke-virtual {v2,v0},Landroid/view/View;->setClickable(Z)V
++    invoke-virtual {v2,v0},Landroid/view/View;->setLongClickable(Z)V
++    invoke-virtual {v2,v3},Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
++    const-string v2,"1"
++    const-string v3,"2"
++    invoke-virtual {v1,v0,v2,v3},Lcom/oneplus/camera/ui/ZoomSwitcher;->setTextEnabled(ZLjava/lang/String;Ljava/lang/String;)V
++    :done
++    return-void
++.end method
++.method private setupFajitaZoomPair()Z
++    .locals 7
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->getCamera()Lcom/oneplus/camera/Camera;
++    move-result-object v0
++    if-eqz v0,:no
++    sget-object v1,Lcom/oneplus/camera/Camera;->PROP_LENS_FACING:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v1},Lcom/oneplus/camera/Camera;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/Camera$LensFacing;->BACK:Lcom/oneplus/camera/Camera$LensFacing;
++    if-ne v0,v1,:no
++    iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
++    if-eqz v0,:no
++    sget-object v1,Lcom/oneplus/camera/capturemode/CaptureModeManager;->PROP_CAPTURE_MODE:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v1},Lcom/oneplus/camera/capturemode/CaptureModeManager;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    instance-of v1,v0,Lcom/oneplus/camera/capturemode/PhotoCaptureMode;
++    if-nez v1,:mode_ok
++    instance-of v1,v0,Lcom/oneplus/camera/capturemode/VideoCaptureMode;
++    if-eqz v1,:no
++    :mode_ok
++    iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomController:Lcom/oneplus/camera/ZoomController;
++    if-eqz v0,:no
++    sget-object v1,Lcom/oneplus/camera/ZoomController;->PROP_MAX_DIGITAL_ZOOM:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v1},Lcom/oneplus/camera/ZoomController;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v1
++    check-cast v1,Ljava/lang/Float;
++    if-eqz v1,:no
++    invoke-virtual {v1},Ljava/lang/Float;->floatValue()F
++    move-result v1
++    const/high16 v2,0x40000000
++    cmpg-float v1,v1,v2
++    if-ltz v1,:no
++    iget-object v1,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueSwitcherContainer:Lcom/oneplus/camera/ui/ZoomSwitcher;
++    if-eqz v1,:no
++    sget-object v3,Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
++    invoke-virtual {v1},Lcom/oneplus/camera/ui/ZoomSwitcher;->getLeftImageView()Landroid/widget/ImageView;
++    move-result-object v4
++    invoke-virtual {v4,v3},Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
++    invoke-virtual {v1},Lcom/oneplus/camera/ui/ZoomSwitcher;->getRightImageView()Landroid/widget/ImageView;
++    move-result-object v4
++    invoke-virtual {v4,v3},Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
++    const/4 v2,0x1
++    iput-boolean v2,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_FajitaZoomPair:Z
++    iget-object v3,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueUnitaryContainer:Landroid/view/View;
++    const/16 v4,0x8
++    invoke-virtual {v3,v4},Landroid/view/View;->setVisibility(I)V
++    const/4 v4,0x0
++    invoke-virtual {v1,v4},Lcom/oneplus/camera/ui/ZoomSwitcher;->setVisibility(I)V
++    const v3,0x7f08017b
++    invoke-virtual {v1,v3},Lcom/oneplus/camera/ui/ZoomSwitcher;->findViewById(I)Landroid/view/View;
++    move-result-object v3
++    new-instance v5,Lcom/oneplus/camera/ui/FajitaZoomPreset;
++    invoke-direct {v5,p0,v2},Lcom/oneplus/camera/ui/FajitaZoomPreset;-><init>(Lcom/oneplus/camera/ui/ZoomBarImpl;I)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
++    const-string v6,"1×"
++    invoke-virtual {v3,v6},Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
++    const v3,0x7f08024d
++    invoke-virtual {v1,v3},Lcom/oneplus/camera/ui/ZoomSwitcher;->findViewById(I)Landroid/view/View;
++    move-result-object v3
++    new-instance v5,Lcom/oneplus/camera/ui/FajitaZoomPreset;
++    const/4 v6,0x2
++    invoke-direct {v5,p0,v6},Lcom/oneplus/camera/ui/FajitaZoomPreset;-><init>(Lcom/oneplus/camera/ui/ZoomBarImpl;I)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
++    invoke-virtual {v3,v5},Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
++    const-string v6,"2×"
++    invoke-virtual {v3,v6},Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
++    sget-object v1,Lcom/oneplus/camera/ZoomController;->PROP_DIGITAL_ZOOM:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v1},Lcom/oneplus/camera/ZoomController;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0,Ljava/lang/Float;
++    invoke-virtual {v0},Ljava/lang/Float;->floatValue()F
++    move-result v0
++    invoke-direct {p0,v0},Lcom/oneplus/camera/ui/ZoomBarImpl;->syncFajitaZoomPair(F)V
++    return v2
++    :no
++    const/4 v0,0x0
++    return v0
++.end method
++.method private syncFajitaZoomPair(F)V
++    .locals 6
++    iget-boolean v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_FajitaZoomPair:Z
++    if-eqz v0,:done
++    iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueSwitcherContainer:Lcom/oneplus/camera/ui/ZoomSwitcher;
++    if-eqz v0,:done
++    invoke-direct {p0,p1},Lcom/oneplus/camera/ui/ZoomBarImpl;->convertDigitalZoomToText(F)Ljava/lang/String;
++    move-result-object v1
++    const-string v2,"1"
++    const-string v3,"2"
++    const/high16 v4,0x3fc00000
++    cmpg-float v4,p1,v4
++    const/4 v5,0x1
++    if-gez v4,:right
++    move-object v2,v1
++    goto :apply
++    :right
++    move-object v3,v1
++    const/4 v5,0x0
++    :apply
++    const/4 v4,0x1
++    invoke-virtual {v0,v4,v2,v3},Lcom/oneplus/camera/ui/ZoomSwitcher;->setTextEnabled(ZLjava/lang/String;Ljava/lang/String;)V
++    const/4 v4,0x0
++    invoke-virtual {v0,v5,v4,v4},Lcom/oneplus/camera/ui/ZoomSwitcher;->setClicked(ZZZ)V
++    :done
++    return-void
++.end method
++.method final selectFajitaZoomPreset(I)V
++    .locals 4
++    iget-boolean v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_FajitaZoomPair:Z
++    if-eqz v0,:done
++    invoke-direct {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->isZoomAdjustable()Z
++    move-result v0
++    if-eqz v0,:done
++    iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomController:Lcom/oneplus/camera/ZoomController;
++    if-eqz v0,:done
++    sget-object v2,Lcom/oneplus/camera/ZoomController;->PROP_DIGITAL_ZOOM:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v2},Lcom/oneplus/camera/ZoomController;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v1
++    check-cast v1,Ljava/lang/Float;
++    if-eqz v1,:select
++    invoke-virtual {v1},Ljava/lang/Float;->floatValue()F
++    move-result v1
++    const/high16 v3,0x3fc00000
++    cmpg-float v1,v1,v3
++    if-gez v1,:right
++    const/4 v1,0x1
++    goto :check_active
++    :right
++    const/4 v1,0x2
++    :check_active
++    if-ne p1,v1,:select
++    sget-object v2,Lcom/oneplus/camera/ZoomController;->PROP_IS_PINCH_ZOOM_ENABLED:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {v0,v2},Lcom/oneplus/camera/ZoomController;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v1
++    sget-object v3,Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++    invoke-virtual {v3,v1},Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1,:done
++    invoke-direct {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->showZoomWheel()V
++    goto :done
++    :select
++    int-to-float v1,p1
++    sget-object v2,Lcom/oneplus/camera/ZoomController;->PROP_DIGITAL_ZOOM:Lcom/oneplus/base/PropertyKey;
++    invoke-static {v1},Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++    move-result-object v3
++    invoke-interface {v0,v2,v3},Lcom/oneplus/camera/ZoomController;->set(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
++    :done
++    return-void
++.end method
++.method final longClickFajitaZoomPreset(Landroid/view/View;)Z
++    .locals 1
++    invoke-direct {p0,p1},Lcom/oneplus/camera/ui/ZoomBarImpl;->onZoomValueContainerLongClicked(Landroid/view/View;)Z
++    move-result v0
++    return v0
++.end method
++
++.method private updateFajitaZoomClip()V
++    .locals 8
++    iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomWheelContainer:Landroid/widget/RelativeLayout;
++    if-eqz v0,:done
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v2
++    invoke-static {v2,v0},Lcom/oneplus/camera/ui/FajitaDialLayout;->alignWheel(Landroid/app/Activity;Landroid/view/View;)V
++    invoke-virtual {v0},Landroid/view/View;->getParent()Landroid/view/ViewParent;
++    move-result-object v1
++    instance-of v2,v1,Landroid/widget/RelativeLayout;
++    if-eqz v2,:done
++    check-cast v1,Landroid/widget/RelativeLayout;
++    iget-object v2,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomKnobValueContainer:Landroid/view/View;
++    if-eqz v2,:done
++    invoke-virtual {v2},Landroid/view/View;->getParent()Landroid/view/ViewParent;
++    move-result-object v2
++    if-ne v1,v2,:done
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/ZoomBarImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v2
++    const v3,0x7f0800c6
++    invoke-virtual {v2,v3},Landroid/app/Activity;->findViewById(I)Landroid/view/View;
++    move-result-object v2
++    if-eqz v2,:done
++    const/4 v3,0x2
++    new-array v4,v3,[I
++    new-array v5,v3,[I
++    invoke-virtual {v1,v4},Landroid/view/View;->getLocationOnScreen([I)V
++    invoke-virtual {v2,v5},Landroid/view/View;->getLocationOnScreen([I)V
++    const/4 v3,0x1
++    aget v5,v5,v3
++    aget v4,v4,v3
++    sub-int/2addr v5,v4
++    invoke-virtual {v1},Landroid/view/View;->getHeight()I
++    move-result v4
++    invoke-virtual {v1},Landroid/view/View;->getWidth()I
++    move-result v6
++    if-lez v5,:clear
++    if-lez v6,:clear
++    if-ge v5,v4,:clear
++    new-instance v7,Landroid/graphics/Rect;
++    const/4 v3,0x0
++    invoke-direct {v7,v3,v3,v6,v5},Landroid/graphics/Rect;-><init>(IIII)V
++    invoke-virtual {v1,v7},Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
++    :done
++    return-void
++    :clear
++    const/4 v3,0x0
++    invoke-virtual {v1,v3},Landroid/view/View;->setClipBounds(Landroid/graphics/Rect;)V
++    return-void
++.end method
++
++.method final onFajitaPresetTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
++    .locals 1
++    invoke-direct {p0,p1,p2},Lcom/oneplus/camera/ui/ZoomBarImpl;->onUltraWideValueTextTouched(Landroid/view/View;Landroid/view/MotionEvent;)Z
++    move-result v0
++    return v0
++.end method

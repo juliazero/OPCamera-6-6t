@@ -1,0 +1,20 @@
+--- a/com/oneplus/camera/night/NightUI.smali
++++ b/com/oneplus/camera/night/NightUI.smali
+@@ -584,7 +584,7 @@
+ 
+     aget v23, v23, v24
+ 
+-    invoke-virtual/range {v22 .. v23}, Lcom/oneplus/camera/CameraActivity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
++    invoke-static/range {v22 .. v23}, Lcom/oneplus/camera/drawable/FajitaNightRingDrawable;->create(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object v22
+ 
+@@ -696,7 +696,7 @@
+ 
+     move-object/from16 v0, v20
+ 
+-    invoke-virtual {v0, v5}, Lcom/oneplus/camera/CameraActivity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v0, v5}, Lcom/oneplus/camera/drawable/FajitaNightRingDrawable;->create(Landroid/content/Context;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object v4
+ 

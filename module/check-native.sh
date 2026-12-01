@@ -3,9 +3,14 @@
 D=${0%/*}
 mode=$1
 [ "$mode" = input ] || [ "$mode" = output ] || exit 1
+[ -s "$D/native-hashes.txt" ] || exit 1
 while read -r path original patched source; do
   [ -n "$path" ] || continue
   case "$path" in vendor/lib/*) ;; *) exit 1;; esac
+  staged="$D/system/$path"
+  [ -f "$staged" ] || { echo "Missing staged $path"; exit 1; }
+  staged_sum=$(sha256sum "$staged") || exit 1
+  [ "${staged_sum%% *}" = "$patched" ] || { echo "Staged checksum mismatch: $path"; exit 1; }
   if [ "$mode" = input ] && [ "$source" = stock ] && [ ! -e "/$path" ]; then continue; fi
   sum=$(sha256sum "/$path" 2>/dev/null) || { echo "Missing $path"; exit 1; }
   sum=${sum%% *}

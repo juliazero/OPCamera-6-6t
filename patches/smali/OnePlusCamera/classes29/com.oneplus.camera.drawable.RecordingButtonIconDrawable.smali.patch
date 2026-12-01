@@ -1,0 +1,13 @@
+--- a/com/oneplus/camera/drawable/RecordingButtonIconDrawable.smali
++++ b/com/oneplus/camera/drawable/RecordingButtonIconDrawable.smali
+@@ -285,6 +285,10 @@
+ 
+     int-to-float v1, v1
+ 
++    const v2, 0x3f570a3d    # 0.84f
++
++    mul-float/2addr v1, v2
++
+     iput v1, p0, Lcom/oneplus/camera/drawable/RecordingButtonIconDrawable;->m_OriginalRadius:F
+ 
+     .line 101

@@ -449,3 +449,337 @@
  .end method
  
  .method private showCaptureBarActionIconLayout(Lcom/oneplus/camera/ui/CaptureBar$HideCaptureBarActionIconHandle;)V
+@@ -19300,7 +19185,7 @@
+ 
+     move-result v21
+ 
+-    if-eqz v21, :cond_bb
++    if-eqz v21, :cond_c0
+ 
+     invoke-virtual/range {p0 .. p0}, Lcom/oneplus/camera/ui/CaptureBar;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
+ 
+@@ -19310,7 +19195,7 @@
+ 
+     move-result v21
+ 
+-    if-nez v21, :cond_bb
++    if-nez v21, :cond_c0
+ 
+     .line 6277
+     move-object/from16 v0, p0
+@@ -19319,7 +19204,7 @@
+ 
+     move/from16 v21, v0
+ 
+-    if-nez v21, :cond_b8
++    if-nez v21, :cond_bd
+ 
+     const/16 v18, 0x1
+ 
+@@ -19357,7 +19242,7 @@
+ 
+     move-result v21
+ 
+-    if-eqz v21, :cond_159
++    if-eqz v21, :cond_163
+ 
+     .line 6286
+     move-object/from16 v0, p0
+@@ -19379,7 +19264,7 @@
+ 
+     move-result v21
+ 
+-    if-eqz v21, :cond_da
++    if-eqz v21, :cond_e4
+ 
+     invoke-interface/range {v23 .. v23}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+@@ -19419,25 +19304,29 @@
+ 
+     move-result v21
+ 
+-    if-eqz v21, :cond_d3
++    if-eqz v21, :cond_d8
+ 
+     .line 6290
+     const v21, 0x7f1000e7
+ 
+     invoke-virtual/range {v20 .. v21}, Landroid/widget/TextView;->setTextAppearance(I)V
++
++    const/16 v21, 0x1
++
++    invoke-static/range {v20 .. v21}, Lcom/oneplus/camera/ui/FajitaUiStyle;->label(Landroid/widget/TextView;Z)V
+ 
+     goto :goto_87
+ 
+     .line 6277
+     .end local v9    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Ljava/lang/String;Landroid/widget/TextView;>;"
+     .end local v20    # "tv":Landroid/widget/TextView;
+-    :cond_b8
++    :cond_bd
+     const/16 v18, 0x0
+ 
+     goto :goto_5a
+ 
+     .line 6281
+-    :cond_bb
++    :cond_c0
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchModeIndicatorContainer:Lcom/oneplus/camera/widget/FadingEdgeRelativeLayout;
+@@ -19465,17 +19354,21 @@
+     .line 6292
+     .restart local v9    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Ljava/lang/String;Landroid/widget/TextView;>;"
+     .restart local v20    # "tv":Landroid/widget/TextView;
+-    :cond_d3
++    :cond_d8
+     const v21, 0x7f1000e6
+ 
+     invoke-virtual/range {v20 .. v21}, Landroid/widget/TextView;->setTextAppearance(I)V
++
++    const/16 v21, 0x0
++
++    invoke-static/range {v20 .. v21}, Lcom/oneplus/camera/ui/FajitaUiStyle;->label(Landroid/widget/TextView;Z)V
+ 
+     goto :goto_87
+ 
+     .line 6296
+     .end local v9    # "entry":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Ljava/lang/String;Landroid/widget/TextView;>;"
+     .end local v20    # "tv":Landroid/widget/TextView;
+-    :cond_da
++    :cond_e4
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->TAG:Ljava/lang/String;
+@@ -19567,7 +19460,7 @@
+ 
+     move/from16 v0, v21
+ 
+-    if-gt v12, v0, :cond_15a
++    if-gt v12, v0, :cond_164
+ 
+     .line 6305
+     move-object/from16 v0, p0
+@@ -19616,8 +19509,8 @@
+     .end local v12    # "newModeIndex":I
+     .end local v16    # "size":Lcom/oneplus/base/ScreenSize;
+     .end local v19    # "textMarginSide":I
+-    :cond_159
+-    :goto_159
++    :cond_163
++    :goto_163
+     return-void
+ 
+     .line 6308
+@@ -19626,7 +19519,7 @@
+     .restart local v12    # "newModeIndex":I
+     .restart local v16    # "size":Lcom/oneplus/base/ScreenSize;
+     .restart local v19    # "textMarginSide":I
+-    :cond_15a
++    :cond_164
+     const/16 v17, 0x0
+ 
+     .line 6309
+@@ -19667,7 +19560,7 @@
+ 
+     cmpl-float v21, v15, v21
+ 
+-    if-nez v21, :cond_18b
++    if-nez v21, :cond_195
+ 
+     .line 6312
+     move-object/from16 v0, p0
+@@ -19680,10 +19573,10 @@
+ 
+     invoke-static/range {v21 .. v22}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_159
++    goto :goto_163
+ 
+     .line 6316
+-    :cond_18b
++    :cond_195
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_PreferredCaptureModeIDList:Ljava/util/ArrayList;
+@@ -19700,14 +19593,14 @@
+ 
+     move/from16 v1, v22
+ 
+-    if-le v0, v1, :cond_1f7
++    if-le v0, v1, :cond_201
+ 
+     .line 6318
+     move v10, v12
+ 
+     .local v10, "i":I
+-    :goto_19e
+-    if-lez v10, :cond_1f5
++    :goto_1a8
++    if-lez v10, :cond_1ff
+ 
+     .line 6320
+     move-object/from16 v0, p0
+@@ -19803,19 +19696,19 @@
+     .line 6318
+     add-int/lit8 v10, v10, -0x1
+ 
+-    goto :goto_19e
++    goto :goto_1a8
+ 
+     .line 6326
+     .end local v7    # "curID":Ljava/lang/String;
+     .end local v8    # "curWidth":I
+     .end local v13    # "preID":Ljava/lang/String;
+     .end local v14    # "preWidth":I
+-    :cond_1f5
++    :cond_1ff
+     mul-int/lit8 v17, v17, -0x1
+ 
+     .line 6329
+     .end local v10    # "i":I
+-    :cond_1f7
++    :cond_201
+     invoke-static {}, Lcom/oneplus/camera/CameraApplication;->current()Lcom/oneplus/camera/CameraApplication;
+ 
+     move-result-object v21
+@@ -19832,14 +19725,14 @@
+ 
+     move-result v21
+ 
+-    if-eqz v21, :cond_20b
++    if-eqz v21, :cond_215
+ 
+     .line 6330
+     mul-int/lit8 v17, v17, -0x1
+ 
+     .line 6332
+-    :cond_20b
+-    if-eqz p3, :cond_250
++    :cond_215
++    if-eqz p3, :cond_25a
+ 
+     .line 6334
+     move-object/from16 v0, p0
+@@ -19907,10 +19800,10 @@
+ 
+     invoke-virtual/range {v21 .. v21}, Landroid/view/ViewPropertyAnimator;->start()V
+ 
+-    goto/16 :goto_159
++    goto/16 :goto_163
+ 
+     .line 6339
+-    :cond_250
++    :cond_25a
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchModeIndicatorBar:Landroid/view/View;
+@@ -19962,7 +19855,7 @@
+ 
+     invoke-virtual/range {v21 .. v22}, Landroid/widget/RelativeLayout;->setTranslationX(F)V
+ 
+-    goto/16 :goto_159
++    goto/16 :goto_163
+ .end method
+ 
+ .method private updateModeIndicator(Z)V
+@@ -23281,6 +23174,8 @@
+ 
+     check-cast v6, Landroid/widget/LinearLayout;
+ 
++    invoke-static {v6},Lcom/oneplus/camera/ui/FajitaActionGroup;->replace(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
++    move-result-object v6
+     iput-object v6, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_ActionButtonGroup:Landroid/widget/LinearLayout;
+ 
+     .line 2239
+@@ -23326,6 +23221,7 @@
+     check-cast v6, Lcom/oneplus/camera/widget/FadingEdgeRelativeLayout;
+ 
+     iput-object v6, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchModeIndicatorContainer:Lcom/oneplus/camera/widget/FadingEdgeRelativeLayout;
++    invoke-static {v6},Lcom/oneplus/camera/ui/FajitaUiStyle;->alignModeBar(Landroid/view/View;)V
+ 
+     .line 2265
+     iget-object v6, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureBar:Landroid/view/View;
+@@ -23512,6 +23408,7 @@
+     check-cast v6, Landroid/widget/ImageButton;
+ 
+     iput-object v6, p0, Lcom/oneplus/camera/ui/CaptureBar;->m_SwitchCameraButton:Landroid/widget/ImageButton;
++    invoke-static {v6},Lcom/oneplus/camera/ui/CaptureBar;->styleFajitaSwitchRipple(Landroid/widget/ImageButton;)V
+ 
+     .line 2312
+     invoke-virtual {v0}, Lcom/oneplus/camera/CameraActivity;->isBusinessCardMode()Z
+@@ -24650,6 +24547,7 @@
+ 
+     .line 3101
+     :cond_613
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/CaptureBar;->addFajitaSettingsButton()V
+     invoke-direct {p0}, Lcom/oneplus/camera/ui/CaptureBar;->createPreferredCaptureModeLayout()V
+ 
+     .line 3102
+@@ -25624,3 +25522,66 @@
+     .line 5120
+     return-void
+ .end method
++
++.method private addFajitaSettingsButton()V
++    .locals 5
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/CaptureBar;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v0
++    new-instance v1,Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;
++    const v2,0x7f080060
++    const/4 v3,0x0
++    invoke-direct {v1,p0,v0,v2,v3},Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;-><init>(Lcom/oneplus/camera/ui/CaptureBar;Lcom/oneplus/camera/CameraActivity;ILjava/lang/Object;)V
++    iget-object v2,v1,Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;->iconImageButton:Landroid/widget/ImageView;
++    const v3,0x7f070064
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setImageResource(I)V
++    const/16 v3,0xff
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setImageAlpha(I)V
++    const/high16 v3,0x3f000000    # 0.5
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setScaleX(F)V
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setScaleY(F)V
++    const v3,0x7f0f0038
++    invoke-virtual {v0,v3},Landroid/content/Context;->getString(I)Ljava/lang/String;
++    move-result-object v3
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
++    new-instance v3,Lcom/oneplus/camera/ui/FajitaSettingsClick;
++    invoke-direct {v3,v0},Lcom/oneplus/camera/ui/FajitaSettingsClick;-><init>(Lcom/oneplus/camera/CameraActivity;)V
++    invoke-virtual {v2,v3},Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    iget-object v1,v1,Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;->buttonContainer:Landroid/view/View;
++    const/4 v2,0x0
++    invoke-virtual {v1,v2},Landroid/view/View;->setVisibility(I)V
++    const/4 v2,-0x1
++    invoke-direct {p0,v1,v2},Lcom/oneplus/camera/ui/CaptureBar;->addViewToActionGroup(Landroid/view/View;I)V
++    return-void
++.end method
++
++.method final isFajitaModeTransitionActive()Z
++    .locals 1
++    iget-object v0,p0,Lcom/oneplus/camera/ui/CaptureBar;->m_CaptureModeBottomSheet:Lcom/oneplus/camera/ui/CaptureModeBottomSheet;
++    if-eqz v0,:inactive
++    invoke-virtual {v0},Lcom/oneplus/camera/ui/CaptureModeBottomSheet;->isFajitaModeTransitionActive()Z
++    move-result v0
++    return v0
++    :inactive
++    const/4 v0,0x0
++    return v0
++.end method
++
++
++
++.method private static styleFajitaSwitchRipple(Landroid/widget/ImageButton;)V
++    .locals 5
++    if-eqz p0,:done
++    invoke-virtual {p0},Landroid/widget/ImageButton;->getPaddingLeft()I
++    move-result v0
++    invoke-virtual {p0},Landroid/widget/ImageButton;->getPaddingTop()I
++    move-result v1
++    invoke-virtual {p0},Landroid/widget/ImageButton;->getPaddingRight()I
++    move-result v2
++    invoke-virtual {p0},Landroid/widget/ImageButton;->getPaddingBottom()I
++    move-result v3
++    const/4 v4,0x0
++    invoke-virtual {p0,v4},Landroid/widget/ImageButton;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    invoke-virtual {p0,v0,v1,v2,v3},Landroid/widget/ImageButton;->setPadding(IIII)V
++    :done
++    return-void
++.end method

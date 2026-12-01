@@ -1,0 +1,198 @@
+--- a/com/oneplus/camera/ui/FajitaActionGroup.smali
++++ b/com/oneplus/camera/ui/FajitaActionGroup.smali
+@@ -0,0 +1,195 @@
++
++.class final Lcom/oneplus/camera/ui/FajitaActionGroup;
++.super Landroid/widget/LinearLayout;
++.method public constructor <init>(Landroid/content/Context;)V
++    .locals 0
++    invoke-direct {p0,p1},Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    return-void
++.end method
++.method public static replace(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
++    .locals 8
++    if-eqz p0,:keep
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getChildCount()I
++    move-result v0
++    if-nez v0,:keep
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
++    move-result-object v0
++    instance-of v1,v0,Landroid/view/ViewGroup;
++    if-eqz v1,:keep
++    check-cast v0,Landroid/view/ViewGroup;
++    invoke-virtual {v0,p0},Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
++    move-result v1
++    if-ltz v1,:keep
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
++    move-result-object v2
++    new-instance v3,Lcom/oneplus/camera/ui/FajitaActionGroup;
++    invoke-direct {v3,v2},Lcom/oneplus/camera/ui/FajitaActionGroup;-><init>(Landroid/content/Context;)V
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getId()I
++    move-result v2
++    invoke-virtual {v3,v2},Lcom/oneplus/camera/ui/FajitaActionGroup;->setId(I)V
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v2
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getPaddingLeft()I
++    move-result v4
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getPaddingTop()I
++    move-result v5
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getPaddingRight()I
++    move-result v6
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getPaddingBottom()I
++    move-result v7
++    invoke-virtual {v3,v4,v5,v6,v7},Lcom/oneplus/camera/ui/FajitaActionGroup;->setPadding(IIII)V
++    const/4 v4,0x0
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/ui/FajitaActionGroup;->setOrientation(I)V
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/ui/FajitaActionGroup;->setClipChildren(Z)V
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/ui/FajitaActionGroup;->setClipToPadding(Z)V
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getGravity()I
++    move-result v4
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/ui/FajitaActionGroup;->setGravity(I)V
++    invoke-virtual {p0},Landroid/widget/LinearLayout;->getVisibility()I
++    move-result v4
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/ui/FajitaActionGroup;->setVisibility(I)V
++    invoke-virtual {v0,v1},Landroid/view/ViewGroup;->removeViewAt(I)V
++    invoke-virtual {v0,v3,v1,v2},Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
++    return-object v3
++    :keep
++    return-object p0
++.end method
++.method private visibleCount()I
++    .locals 5
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildCount()I
++    move-result v0
++    const/4 v1,0x0
++    const/4 v2,0x0
++    :loop
++    if-ge v1,v0,:done
++    invoke-virtual {p0,v1},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildAt(I)Landroid/view/View;
++    move-result-object v3
++    invoke-virtual {v3},Landroid/view/View;->getVisibility()I
++    move-result v3
++    const/16 v4,0x8
++    if-eq v3,v4,:next
++    add-int/lit8 v2,v2,0x1
++    :next
++    add-int/lit8 v1,v1,0x1
++    goto :loop
++    :done
++    return v2
++.end method
++.method protected onMeasure(II)V
++    .locals 10
++    invoke-super {p0,p1,p2},Landroid/widget/LinearLayout;->onMeasure(II)V
++    invoke-direct {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->visibleCount()I
++    move-result v0
++    if-lez v0,:done
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getMeasuredWidth()I
++    move-result v1
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getPaddingLeft()I
++    move-result v2
++    sub-int/2addr v1,v2
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getPaddingRight()I
++    move-result v2
++    sub-int/2addr v1,v2
++    if-lez v1,:done
++    const/4 v2,0x5
++    invoke-static {v2,v0},Ljava/lang/Math;->max(II)I
++    move-result v2
++    div-int v3,v1,v2
++    const/4 v2,0x1
++    if-le v0,v2,:width_ready
++    div-int/lit8 v2,v1,0x5
++    sub-int v2,v1,v2
++    add-int/lit8 v0,v0,-0x1
++    div-int/2addr v2,v0
++    invoke-static {v3,v2},Ljava/lang/Math;->min(II)I
++    move-result v3
++    :width_ready
++    const/high16 v4,0x40000000
++    invoke-static {v3,v4},Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
++    move-result v3
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildCount()I
++    move-result v5
++    const/4 v6,0x0
++    :loop
++    if-ge v6,v5,:done
++    invoke-virtual {p0,v6},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildAt(I)Landroid/view/View;
++    move-result-object v7
++    invoke-virtual {v7},Landroid/view/View;->getVisibility()I
++    move-result v8
++    const/16 v9,0x8
++    if-eq v8,v9,:next
++    invoke-virtual {v7},Landroid/view/View;->getMeasuredHeight()I
++    move-result v8
++    invoke-static {v8,v4},Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
++    move-result v8
++    invoke-virtual {v7,v3,v8},Landroid/view/View;->measure(II)V
++    :next
++    add-int/lit8 v6,v6,0x1
++    goto :loop
++    :done
++    return-void
++.end method
++.method protected onLayout(ZIIII)V
++    .locals 10
++    invoke-direct/range {p0 .. p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->visibleCount()I
++    move-result v0
++    if-lez v0,:done
++    sub-int v1,p4,p2
++    # p4 = right, p2 = left; p5 = bottom, p3 = top
++    sub-int v2,p5,p3
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getPaddingLeft()I
++    move-result v3
++    sub-int/2addr v1,v3
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getPaddingRight()I
++    move-result v4
++    sub-int/2addr v1,v4
++    div-int/lit8 v4,v1,0xa
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildCount()I
++    move-result v5
++    const/4 v6,0x0
++    const/4 v7,0x0
++    :loop
++    if-ge v6,v5,:done
++    invoke-virtual {p0,v6},Lcom/oneplus/camera/ui/FajitaActionGroup;->getChildAt(I)Landroid/view/View;
++    move-result-object v8
++    invoke-virtual {v8},Landroid/view/View;->getVisibility()I
++    move-result v9
++    const/16 p1,0x8
++    if-eq v9,p1,:next
++    const/4 v9,0x1
++    if-ne v0,v9,:multiple
++    const p1,0x7f080060
++    invoke-virtual {v8,p1},Landroid/view/View;->findViewById(I)Landroid/view/View;
++    move-result-object p1
++    if-eqz p1,:single_center
++    sub-int v9,v1,v4
++    goto :center
++    :single_center
++    div-int/lit8 v9,v1,0x2
++    goto :center
++    :multiple
++    mul-int/lit8 v9,v4,0x2
++    sub-int v9,v1,v9
++    mul-int/2addr v9,v7
++    add-int/lit8 p1,v0,-0x1
++    div-int/2addr v9,p1
++    add-int/2addr v9,v4
++    :center
++    add-int/2addr v9,v3
++    invoke-virtual {v8},Landroid/view/View;->getMeasuredWidth()I
++    move-result p1
++    div-int/lit8 p2,p1,0x2
++    sub-int/2addr v9,p2
++    add-int/2addr p1,v9
++    invoke-virtual {v8},Landroid/view/View;->getMeasuredHeight()I
++    move-result p2
++    sub-int p3,v2,p2
++    div-int/lit8 p3,p3,0x2
++    add-int/2addr p2,p3
++    invoke-virtual {v8,v9,p3,p1,p2},Landroid/view/View;->layout(IIII)V
++    add-int/lit8 v7,v7,0x1
++    :next
++    add-int/lit8 v6,v6,0x1
++    goto :loop
++    :done
++    return-void
++.end method

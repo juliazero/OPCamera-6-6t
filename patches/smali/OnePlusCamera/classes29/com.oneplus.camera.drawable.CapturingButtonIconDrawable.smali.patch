@@ -1,0 +1,36 @@
+--- a/com/oneplus/camera/drawable/CapturingButtonIconDrawable.smali
++++ b/com/oneplus/camera/drawable/CapturingButtonIconDrawable.smali
+@@ -97,6 +97,22 @@
+     .line 80
+     check-cast p1, Lcom/oneplus/base/BaseActivity;
+ 
++    const v0, 0x106003c
++
++    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
++
++    move-result v0
++
++    iput v0, p0, Lcom/oneplus/camera/drawable/CapturingButtonIconDrawable;->m_NormalColor:I
++
++    const v0, 0x106003d
++
++    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
++
++    move-result v0
++
++    iput v0, p0, Lcom/oneplus/camera/drawable/CapturingButtonIconDrawable;->m_PressedColor:I
++
+     .end local p1    # "context":Landroid/content/Context;
+     const v0, 0x7f0300af
+ 
+@@ -105,6 +121,10 @@
+     move-result v0
+ 
+     int-to-float v0, v0
++
++    const v1, 0x3f570a3d    # 0.84f
++
++    mul-float/2addr v0, v1
+ 
+     iput v0, p0, Lcom/oneplus/camera/drawable/CapturingButtonIconDrawable;->m_OriginalRadius:F
+ 

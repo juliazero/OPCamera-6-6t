@@ -1,0 +1,20 @@
+--- a/com/oneplus/camera/manual/ISOKnobView.smali
++++ b/com/oneplus/camera/manual/ISOKnobView.smali
+@@ -282,7 +282,7 @@
+     .local v12, "autoDrawable":Lcom/oneplus/drawable/ShadowTextDrawable;
+     const v2, 0x7f0f0134
+ 
+-    invoke-virtual {v15, v2}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v15, v2}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v2
+ 
+@@ -302,7 +302,7 @@
+     .local v13, "autoDrawableSelected":Lcom/oneplus/drawable/ShadowTextDrawable;
+     const v2, 0x7f0f0134
+ 
+-    invoke-virtual {v15, v2}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v15, v2}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v2
+ 

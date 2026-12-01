@@ -1,0 +1,32 @@
+--- a/com/oneplus/camera/ui/KeyEventArgs.smali
++++ b/com/oneplus/camera/ui/KeyEventArgs.smali
+@@ -114,6 +114,29 @@
+     .registers 7
+ 
+     .prologue
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x1d
++    if-lt v0, v1, :fajita_legacy
++    :fajita_public_start
++    iget-object v0, p0, Lcom/oneplus/camera/ui/KeyEventArgs;->m_KeyEvent:Landroid/view/KeyEvent;
++    invoke-virtual {v0}, Landroid/view/KeyEvent;->getDevice()Landroid/view/InputDevice;
++    move-result-object v0
++    if-eqz v0, :fajita_no_device
++    invoke-virtual {v0}, Landroid/view/InputDevice;->isExternal()Z
++    move-result v0
++    iput-boolean v0, p0, Lcom/oneplus/camera/ui/KeyEventArgs;->m_IsExternal:Z
++    const-string v1, "FajitaApiCompat"
++    const-string v2, "InputDevice.isExternal public API"
++    invoke-static {v1, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    return v0
++    :fajita_no_device
++    const/4 v0, 0x0
++    return v0
++    :fajita_public_end
++    .catch Ljava/lang/LinkageError; {:fajita_public_start .. :fajita_public_end} :fajita_public_failed
++    :fajita_public_failed
++    move-exception v0
++    :fajita_legacy
+     const/4 v3, 0x0
+ 
+     .line 48

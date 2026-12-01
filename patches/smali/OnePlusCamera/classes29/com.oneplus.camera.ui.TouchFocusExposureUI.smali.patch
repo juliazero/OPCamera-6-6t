@@ -1,0 +1,23 @@
+--- a/com/oneplus/camera/ui/TouchFocusExposureUI.smali
++++ b/com/oneplus/camera/ui/TouchFocusExposureUI.smali
+@@ -642,6 +642,20 @@
+     .param p1, "e"    # Landroid/view/MotionEvent;
+ 
+     .prologue
++    const-class v0,Lcom/oneplus/camera/manual/ManualModeUI;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/ui/TouchFocusExposureUI;->findComponent(Ljava/lang/Class;)Lcom/oneplus/base/component/Component;
++    move-result-object v0
++    check-cast v0,Lcom/oneplus/camera/manual/ManualModeUI;
++    if-eqz v0,:fajita_normal_focus
++    invoke-virtual {v0,p1},Lcom/oneplus/camera/manual/ManualModeUI;->closeFajitaKnobOnPreviewTap(Landroid/view/MotionEvent;)Z
++    move-result v0
++    if-eqz v0,:fajita_normal_focus
++    const-string v0,"FajitaProTap"
++    const-string v1,"Skipped AF/AE for dial dismissal"
++    invoke-static {v0,v1},Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :fajita_normal_focus
+     .line 428
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/TouchFocusExposureUI;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
+ 

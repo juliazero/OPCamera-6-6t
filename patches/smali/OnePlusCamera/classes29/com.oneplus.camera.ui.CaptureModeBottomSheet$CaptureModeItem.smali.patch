@@ -1,0 +1,78 @@
+--- a/com/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem.smali
++++ b/com/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem.smali
+@@ -65,7 +65,11 @@
+     .local v2, "itemSize":I
+     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+ 
+-    invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++    mul-int/lit8 v5, v2, 0x5d
++
++    div-int/lit8 v5, v5, 0x64
++
++    invoke-direct {v3, v2, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+ 
+     .line 1135
+     .local v3, "layoutParams":Landroid/widget/LinearLayout$LayoutParams;
+@@ -98,7 +102,7 @@
+     iput-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->itemView:Landroid/view/View;
+ 
+     .line 1140
+-    if-eqz p2, :cond_5e
++    if-eqz p2, :cond_62
+ 
+     .line 1142
+     new-instance v5, Ljava/lang/StringBuilder;
+@@ -150,7 +154,7 @@
+     .line 1146
+     .end local v0    # "id":I
+     .end local v1    # "idName":Ljava/lang/String;
+-    :cond_5e
++    :cond_62
+     iget-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->itemView:Landroid/view/View;
+ 
+     invoke-virtual {v5, v3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+@@ -178,7 +182,7 @@
+     iput-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->iconImageView:Landroid/widget/ImageView;
+ 
+     .line 1165
+-    if-eqz p2, :cond_87
++    if-eqz p2, :cond_8b
+ 
+     .line 1166
+     iget-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->iconImageView:Landroid/widget/ImageView;
+@@ -192,7 +196,7 @@
+     invoke-virtual {v5, v6}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+ 
+     .line 1168
+-    :cond_87
++    :cond_8b
+     iget-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->itemView:Landroid/view/View;
+ 
+     const v6, 0x7f0800e3
+@@ -206,7 +210,7 @@
+     iput-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->titleTextView:Landroid/widget/TextView;
+ 
+     .line 1169
+-    if-eqz p2, :cond_9f
++    if-eqz p2, :cond_a3
+ 
+     .line 1170
+     iget-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->titleTextView:Landroid/widget/TextView;
+@@ -218,6 +222,16 @@
+     invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+ 
+     .line 1171
+-    :cond_9f
++    :cond_a3
++    iget-object v5, p0, Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->titleTextView:Landroid/widget/TextView;
++
++    invoke-static {v5}, Lcom/oneplus/camera/ui/FajitaUiStyle;->title(Landroid/widget/TextView;)V
++    if-nez p2,:fajita_done
++    iget-object v5,p0,Lcom/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem;->iconImageView:Landroid/widget/ImageView;
++    const v6,0x7f070181
++    invoke-virtual {v5,v6},Landroid/widget/ImageView;->setBackgroundResource(I)V
++    const/4 v6,0x0
++    invoke-static {v5,v6},Lcom/oneplus/camera/ui/FajitaUiStyle;->icon(Landroid/widget/ImageView;Z)V
++    :fajita_done
+     return-void
+ .end method

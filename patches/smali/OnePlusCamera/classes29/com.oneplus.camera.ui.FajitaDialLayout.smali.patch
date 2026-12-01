@@ -1,0 +1,77 @@
+--- a/com/oneplus/camera/ui/FajitaDialLayout.smali
++++ b/com/oneplus/camera/ui/FajitaDialLayout.smali
+@@ -0,0 +1,74 @@
++.class public final Lcom/oneplus/camera/ui/FajitaDialLayout;
++.super Ljava/lang/Object;
++
++.method public static panelMargin(Landroid/app/Activity;Landroid/view/View;I)I
++    .locals 7
++    if-eqz p0,:fallback
++    if-eqz p1,:fallback
++    const v0,0x7f0800c6
++    invoke-virtual {p0,v0},Landroid/app/Activity;->findViewById(I)Landroid/view/View;
++    move-result-object v0
++    if-eqz v0,:fallback
++    invoke-virtual {v0},Landroid/view/View;->getHeight()I
++    move-result v1
++    if-lez v1,:fallback
++    invoke-virtual {p1},Landroid/view/View;->getHeight()I
++    move-result v1
++    if-lez v1,:fallback
++    const/4 v2,0x2
++    new-array v3,v2,[I
++    new-array v4,v2,[I
++    invoke-virtual {p1,v3},Landroid/view/View;->getLocationOnScreen([I)V
++    invoke-virtual {v0,v4},Landroid/view/View;->getLocationOnScreen([I)V
++    const/4 v2,0x1
++    aget v3,v3,v2
++    aget v4,v4,v2
++    sub-int/2addr v4,v3
++    if-lez v4,:fallback
++    if-ge v4,v1,:fallback
++    sub-int v5,v1,v4
++    invoke-virtual {p1},Landroid/view/View;->getPaddingBottom()I
++    move-result v6
++    sub-int/2addr v5,v6
++    if-ltz v5,:fallback
++    return v5
++    :fallback
++    return p2
++.end method
++
++.method public static alignWheel(Landroid/app/Activity;Landroid/view/View;)V
++    .locals 5
++    if-eqz p1,:done
++    invoke-virtual {p1},Landroid/view/View;->getParent()Landroid/view/ViewParent;
++    move-result-object v0
++    instance-of v1,v0,Landroid/widget/RelativeLayout;
++    if-eqz v1,:done
++    check-cast v0,Landroid/widget/RelativeLayout;
++    invoke-virtual {p1},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v1
++    instance-of v2,v1,Landroid/widget/RelativeLayout$LayoutParams;
++    if-eqz v2,:done
++    check-cast v1,Landroid/widget/RelativeLayout$LayoutParams;
++    iget v2,v1,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    invoke-static {p0,v0,v2},Lcom/oneplus/camera/ui/FajitaDialLayout;->panelMargin(Landroid/app/Activity;Landroid/view/View;I)I
++    move-result v3
++    if-eq v2,v3,:anchor
++    iput v3,v1,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    invoke-virtual {p1,v1},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    :anchor
++    const v4,0x7f0802fb
++    invoke-virtual {v0,v4},Landroid/view/View;->findViewById(I)Landroid/view/View;
++    move-result-object v0
++    if-eqz v0,:done
++    invoke-virtual {v0},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v1
++    instance-of v2,v1,Landroid/widget/RelativeLayout$LayoutParams;
++    if-eqz v2,:done
++    check-cast v1,Landroid/widget/RelativeLayout$LayoutParams;
++    iget v2,v1,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    if-eq v2,v3,:done
++    iput v3,v1,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    invoke-virtual {v0,v1},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    :done
++    return-void
++.end method

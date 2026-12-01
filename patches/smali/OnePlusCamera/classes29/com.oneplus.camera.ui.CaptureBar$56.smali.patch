@@ -1,0 +1,13 @@
+--- a/com/oneplus/camera/ui/CaptureBar$56.smali
++++ b/com/oneplus/camera/ui/CaptureBar$56.smali
+@@ -83,6 +83,10 @@
+ 
+     .line 2948
+     :pswitch_1e
++    iget-object v0,p0,Lcom/oneplus/camera/ui/CaptureBar$56;->this$0:Lcom/oneplus/camera/ui/CaptureBar;
++    invoke-virtual {v0},Lcom/oneplus/camera/ui/CaptureBar;->isFajitaModeTransitionActive()Z
++    move-result v0
++    if-nez v0,:cond_b
+     iget-object v0, p0, Lcom/oneplus/camera/ui/CaptureBar$56;->this$0:Lcom/oneplus/camera/ui/CaptureBar;
+ 
+     # getter for: Lcom/oneplus/camera/ui/CaptureBar;->m_PreviewCoverHideActionIconHandle:Lcom/oneplus/camera/ui/CaptureBar$HideCaptureBarActionIconHandle;

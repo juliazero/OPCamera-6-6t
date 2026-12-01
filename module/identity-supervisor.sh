@@ -24,7 +24,7 @@ stop() {
 }
 trap stop TERM INT HUP
 . "$D/check-device.sh" || exit 1
-while [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ]; do
+while [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ] && [ ! -e "$D/skip_mount" ]; do
   if ! recover; then log -t FajitaIdentitySupervisor 'Recovery pending'; sleep 2; continue; fi
   [ "$(getprop sys.boot_completed)" = 1 ] || { sleep 2; continue; }
   p=$(pm path --user 0 com.oneplus.camera 2>&1)
@@ -42,11 +42,16 @@ while [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ]; do
   log -t FajitaIdentitySupervisor "Verified APK and UID $uid"
   app_process /system/bin --nice-name=fajita-identity-worker IdentityBroker "$uid" "$MARK" "$apk" 3>&- >/dev/null 2>&1 &
   worker=$!
-  sleep 1
-  if kill -0 "$worker" 2>/dev/null; then
+  i=0
+  while kill -0 "$worker" 2>/dev/null && [ "$i" -lt 10 ]; do
+    grep -q ' @opcamera.fajita.identity.v5$' /proc/net/unix && break
+    sleep 1
+    i=$((i+1))
+  done
+  if kill -0 "$worker" 2>/dev/null && grep -q ' @opcamera.fajita.identity.v5$' /proc/net/unix; then
     tmp="$D/.module.prop.status.$$"
     sed 's|^description=.*|description=[OK] Working|' "$D/module.prop" > "$tmp" && chmod 0644 "$tmp" && mv -f "$tmp" "$D/module.prop"
-    printf '%s\n' 'Broker process started' >> "$D/status.log"
+    printf '%s\n' 'Broker listening on verified socket' >> "$D/status.log"
   fi
   wait "$worker"
   code=$?

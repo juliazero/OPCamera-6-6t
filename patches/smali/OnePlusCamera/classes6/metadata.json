@@ -1,7 +1,15 @@
 {
   "input_sha256": "efb5b59e41828330153a028e54646ffe46d461f62f935ca1f596faccd110f853",
-  "output_sha256": "56de38a50790debe3cb62f27520526e4b0d892e492e95360ecca2e67b2967964",
+  "output_sha256": "8ae0a100a3ea6114356f648e636a897fe8cf13b84194506a5e679053d36314fd",
   "files": [
+    {
+      "path": "com/oneplus/gallery2/GalleryActivity.smali",
+      "patch": "patches/smali/OnePlusCamera/classes6/com.oneplus.gallery2.GalleryActivity.smali.patch",
+      "input_sha256": "8558465a108b351f330b585e18adebda6cc5ec9d011146e2b481463d01e82455",
+      "output_sha256": "e2e741d8039e8d1987e43ad6e81e3793bc2d8d1e15b9f4cae911029703f72447",
+      "new": false,
+      "remove": false
+    },
     {
       "path": "com/oneplus/gallery2/media/CameraRollMediaSet.smali",
       "patch": "patches/smali/OnePlusCamera/classes6/com.oneplus.gallery2.media.CameraRollMediaSet.smali.patch",

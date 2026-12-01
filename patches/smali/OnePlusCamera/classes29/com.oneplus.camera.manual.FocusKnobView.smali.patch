@@ -1,0 +1,38 @@
+--- a/com/oneplus/camera/manual/FocusKnobView.smali
++++ b/com/oneplus/camera/manual/FocusKnobView.smali
+@@ -126,7 +126,7 @@
+     :goto_20
+     iget-object v0, p0, Lcom/oneplus/camera/manual/FocusKnobView;->m_AutoDrawable:Lcom/oneplus/drawable/ShadowTextDrawable;
+ 
+-    invoke-virtual {p1, v4}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {p1, v4}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -135,7 +135,7 @@
+     .line 73
+     iget-object v0, p0, Lcom/oneplus/camera/manual/FocusKnobView;->m_AutoDrawableSelected:Lcom/oneplus/drawable/ShadowTextDrawable;
+ 
+-    invoke-virtual {p1, v4}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {p1, v4}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -339,7 +339,7 @@
+ 
+     const v4, 0x7f0f0134
+ 
+-    invoke-virtual {v14, v4}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v14, v4}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v4
+ 
+@@ -370,7 +370,7 @@
+ 
+     const v4, 0x7f0f0134
+ 
+-    invoke-virtual {v14, v4}, Lcom/oneplus/camera/CameraActivity;->getString(I)Ljava/lang/String;
++    invoke-static {v14, v4}, Lcom/oneplus/camera/manual/FajitaAutoLabel;->getString(Landroid/content/Context;I)Ljava/lang/String;
+ 
+     move-result-object v4
+ 

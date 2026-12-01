@@ -1,0 +1,26 @@
+--- a/com/oneplus/camera/manual/FajitaAutoLabel.smali
++++ b/com/oneplus/camera/manual/FajitaAutoLabel.smali
+@@ -0,0 +1,23 @@
++.class final Lcom/oneplus/camera/manual/FajitaAutoLabel;
++.super Ljava/lang/Object;
++.method static shorten(Ljava/lang/String;)Ljava/lang/String;
++    .locals 1
++    const-string v0,"Automatycznie"
++    invoke-virtual {v0,p0},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0,:keep
++    const-string p0,"Auto"
++    :keep
++    return-object p0
++.end method
++.method static getString(Landroid/content/Context;I)Ljava/lang/String;
++    .locals 1
++    invoke-virtual {p0,p1},Landroid/content/Context;->getString(I)Ljava/lang/String;
++    move-result-object v0
++    const p0,0x7f0f0134
++    if-ne p1,p0,:done
++    invoke-static {v0},Lcom/oneplus/camera/manual/FajitaAutoLabel;->shorten(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    :done
++    return-object v0
++.end method

@@ -3,7 +3,7 @@
 Build and install OxygenOS Camera 3.14.40 on Android 17 custom ROMs.
 Tested on OnePlus 6T running LineageOS 24 with Magisk. OnePlus 6 is
 supported by the installer but still needs hardware validation. KernelSU
-and APatch have not been tested for this port.
+and APatch installation paths are implemented, but not yet tested on hardware.
 
 ## Build
 
@@ -34,22 +34,33 @@ for future APK updates. An existing installation requires its original signing k
 
 ## Install
 
-Install the module ZIP through Magisk and reboot. The installer checks
-supported devices, SDK 37, Snapdragon 845, camera library hashes and the
-32-bit libui ABI. The module status in the manager reports startup checks.
-If it fails, see `status.log` in the module directory.
+Install the module ZIP through your root manager and reboot. APatch and
+KernelSU require an enabled vendor-capable mounting metamodule. The installer
+prints a reminder without assuming a specific metamodule layout. Unlike the
+8T / 9R module, this port does not mount ODM files, so it does not need the
+Magisk ODM OverlayFS fallback. The installer checks the supported device,
+SDK 37, Snapdragon 845, native library hashes and the 32-bit libui ABI.
+Startup checks verify the effective mounted files, APK and broker socket.
+If the module reports an error, see `status.log` in its directory.
 
 When upgrading from the development module `fajita_hal_ab`, installation
 disables the old module and any queued update. Reboot to activate
 `opcamera_6_6t`. Disable the new module before re-enabling the old one.
 An APK signed with a different certificate cannot be upgraded in place.
+The camera remains a user-installed app because this port uses a restricted
+identity broker. Disabling or removing the module stops the broker after
+reboot; uninstall the camera app separately if it is no longer needed.
+A conflicting system camera app is not removed automatically.
 
 The module supplies camera-specific native fixes and an authenticated OEM
 identity broker. The ROM retains its framework, cameraserver, system ABI
 libraries, kernel drivers and device-specific calibration. SELinux remains
 Enforcing. The original APK and all six native patch preimages match the
-OnePlus 6 and 6T donor libraries. Full installation and reboot testing of
-this new module packaging is pending.
+OnePlus 6 and 6T donor libraries. The installer was tested on OnePlus 6T
+with Magisk; the rebuilt APK, six
+native libraries and broker reproduce the verified UI41 payload. AAC
+192 kb/s is enabled only for the exact verified ROM media profile.
+APatch and KernelSU still require physical testing.
 
 ## GitHub releases
 
@@ -69,7 +80,7 @@ the full changelog and a short description for that version. Review the
 draft and click **Publish release** as the latest release. Turn off **Create draft** to
 build a signed Actions artifact without changing `main`.
 
-Magisk checks the `updateJson` URL in the installed
+Magisk, APatch and KernelSU check the `updateJson` URL in the installed
 module. It points to [`module/update.json`](module/update.json) in this
 repository. Publishing a release as latest regenerates this feed from
 the tagged `module.prop` and the release assets.

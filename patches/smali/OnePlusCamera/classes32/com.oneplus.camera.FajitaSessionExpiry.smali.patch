@@ -1,0 +1,23 @@
+--- a/com/oneplus/camera/FajitaSessionExpiry.smali
++++ b/com/oneplus/camera/FajitaSessionExpiry.smali
+@@ -0,0 +1,20 @@
++
++.class final Lcom/oneplus/camera/FajitaSessionExpiry;
++.super Ljava/lang/Object;
++.implements Ljava/lang/Runnable;
++.field private final owner:Lcom/oneplus/camera/CameraImpl;
++.field private final session:Landroid/hardware/camera2/CameraCaptureSession;
++.method constructor <init>(Lcom/oneplus/camera/CameraImpl;Landroid/hardware/camera2/CameraCaptureSession;)V
++    .locals 0
++    invoke-direct {p0},Ljava/lang/Object;-><init>()V
++    iput-object p1,p0,Lcom/oneplus/camera/FajitaSessionExpiry;->owner:Lcom/oneplus/camera/CameraImpl;
++    iput-object p2,p0,Lcom/oneplus/camera/FajitaSessionExpiry;->session:Landroid/hardware/camera2/CameraCaptureSession;
++    return-void
++.end method
++.method public run()V
++    .locals 2
++    iget-object v0,p0,Lcom/oneplus/camera/FajitaSessionExpiry;->owner:Lcom/oneplus/camera/CameraImpl;
++    iget-object v1,p0,Lcom/oneplus/camera/FajitaSessionExpiry;->session:Landroid/hardware/camera2/CameraCaptureSession;
++    invoke-virtual {v0,v1},Lcom/oneplus/camera/CameraImpl;->expireFajitaReplacement(Landroid/hardware/camera2/CameraCaptureSession;)V
++    return-void
++.end method

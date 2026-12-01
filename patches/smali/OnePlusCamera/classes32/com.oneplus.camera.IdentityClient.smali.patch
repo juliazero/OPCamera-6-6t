@@ -1,6 +1,6 @@
 --- a/com/oneplus/camera/IdentityClient.smali
 +++ b/com/oneplus/camera/IdentityClient.smali
-@@ -0,0 +1,212 @@
+@@ -0,0 +1,228 @@
 +.class public final Lcom/oneplus/camera/IdentityClient;
 +.super Ljava/lang/Object;
 +
@@ -25,19 +25,33 @@
 +.end method
 +
 +.method public static declared-synchronized acquire(Ljava/lang/Object;)V
-+    .registers 3
-+
-+    sget-object v0, Lcom/oneplus/camera/IdentityClient;->owners:Ljava/util/IdentityHashMap;
-+
-+    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-+
-+    invoke-virtual {v0, p0, v1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    const/4 v0, 0x1
-+
-+    invoke-static {v0}, Lcom/oneplus/camera/IdentityClient;->request(I)V
-+
++    .locals 5
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v0
++    const-wide/16 v2,1800
++    add-long/2addr v0,v2
++    :retry
++    const/4 v2,0x1
++    invoke-static {v2},Lcom/oneplus/camera/IdentityClient;->request(I)Z
++    move-result v2
++    if-nez v2,:success
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    cmp-long v4,v2,v0
++    if-gez v4,:failed
++    const-wide/16 v2,100
++    invoke-static {v2,v3},Landroid/os/SystemClock;->sleep(J)V
++    goto :retry
++    :success
++    sget-object v0,Lcom/oneplus/camera/IdentityClient;->owners:Ljava/util/IdentityHashMap;
++    sget-object v1,Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++    invoke-virtual {v0,p0,v1},Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +    return-void
++    :failed
++    new-instance v0,Ljava/lang/IllegalStateException;
++    const-string v1,"OEM camera identity not acknowledged; refusing incompatible HAL open"
++    invoke-direct {v0,v1},Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++    throw v0
 +.end method
 +
 +.method private static closeSocket()V
@@ -84,13 +98,13 @@
 +
 +    const/4 v0, 0x3
 +
-+    invoke-static {v0}, Lcom/oneplus/camera/IdentityClient;->request(I)V
++    invoke-static {v0}, Lcom/oneplus/camera/IdentityClient;->request(I)Z
 +
 +    :cond_12
 +    return-void
 +.end method
 +
-+.method private static declared-synchronized request(I)V
++.method private static declared-synchronized request(I)Z
 +    .registers 6
 +
 +    :try_start_0
@@ -154,7 +168,8 @@
 +
 +    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    return-void
++    const/4 v0,0x1
++    return v0
 +
 +    :cond_41
 +    sget-object v0, Lcom/oneplus/camera/IdentityClient;->socket:Landroid/net/LocalSocket;
@@ -200,7 +215,8 @@
 +    :goto_66
 +    invoke-static {}, Lcom/oneplus/camera/IdentityClient;->closeSocket()V
 +
-+    return-void
++    const/4 v0,0x0
++    return v0
 +
 +    :catch_6a
 +    move-exception v0

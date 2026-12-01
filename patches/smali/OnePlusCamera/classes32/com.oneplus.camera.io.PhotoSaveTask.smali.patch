@@ -1,0 +1,39 @@
+--- a/com/oneplus/camera/io/PhotoSaveTask.smali
++++ b/com/oneplus/camera/io/PhotoSaveTask.smali
+@@ -1027,6 +1027,36 @@
+ 
+     .line 324
+     :cond_6
++    const-string v8, "ro.product.manufacturer"
++    invoke-virtual {v8, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v8
++    if-eqz v8, :fajita_model
++    sget-object v7, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;
++    if-eqz v7, :fajita_legacy
++    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
++    move-result v8
++    if-nez v8, :fajita_legacy
++    const-string v8, "unknown"
++    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v8
++    if-nez v8, :fajita_legacy
++    return-object v7
++    :fajita_model
++    const-string v8, "ro.product.model"
++    invoke-virtual {v8, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v8
++    if-eqz v8, :fajita_legacy
++    sget-object v7, Landroid/os/Build;->MODEL:Ljava/lang/String;
++    if-eqz v7, :fajita_legacy
++    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
++    move-result v8
++    if-nez v8, :fajita_legacy
++    const-string v8, "unknown"
++    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v8
++    if-nez v8, :fajita_legacy
++    return-object v7
++    :fajita_legacy
+     const-string v7, ""
+ 
+     .line 326

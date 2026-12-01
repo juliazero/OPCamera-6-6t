@@ -1,0 +1,14 @@
+--- a/com/oneplus/camera/ui/CaptureBar$ButtonItem.smali
++++ b/com/oneplus/camera/ui/CaptureBar$ButtonItem.smali
+@@ -85,6 +85,11 @@
+     iget-object v0, p0, Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;->iconImageButton:Landroid/widget/ImageView;
+ 
+     invoke-virtual {v0, p3}, Landroid/widget/ImageView;->setId(I)V
++    const v1,0x3f5c28f6    # 0.86
++    invoke-virtual {v0,v1},Landroid/widget/ImageView;->setScaleX(F)V
++    invoke-virtual {v0,v1},Landroid/widget/ImageView;->setScaleY(F)V
++    const/16 v1,0xd7
++    invoke-virtual {v0,v1},Landroid/widget/ImageView;->setImageAlpha(I)V
+ 
+     .line 681
+     iget-object v0, p0, Lcom/oneplus/camera/ui/CaptureBar$ButtonItem;->iconImageButton:Landroid/widget/ImageView;

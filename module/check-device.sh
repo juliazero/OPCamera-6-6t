@@ -1,7 +1,14 @@
 #!/system/bin/sh
-case "$(getprop ro.product.device)" in
-  OnePlus6|OnePlus6T|enchilada|fajita) ;;
-  *) return 1;;
-esac
 [ "$(getprop ro.board.platform)" = sdm845 ] || return 1
 [ "$(getprop ro.build.version.sdk)" = 37 ] || return 1
+DEVICES="$(getprop ro.product.device) $(getprop ro.product.vendor.device) $(getprop ro.product.system.device) $(getprop ro.product.odm.device) $(getprop ro.build.product)"
+MODEL="$(getprop ro.product.model)"
+case "$MODEL" in
+  A6000|A6003|"ONEPLUS A6000"|"ONEPLUS A6003") device=enchilada ;;
+  A6010|A6013|"ONEPLUS A6010"|"ONEPLUS A6013") device=fajita ;;
+  *) case " $DEVICES " in
+    *" enchilada "*|*" OnePlus6 "*) device=enchilada ;;
+    *" fajita "*|*" OnePlus6T "*) device=fajita ;;
+    *) return 1 ;;
+  esac ;;
+esac

@@ -1,0 +1,12 @@
+--- a/com/oneplus/camera/CameraThread.smali
++++ b/com/oneplus/camera/CameraThread.smali
+@@ -10389,6 +10389,9 @@
+     move-object/from16 v1, v17
+ 
+     invoke-virtual {v0, v1}, Landroid/media/MediaRecorder;->setProfile(Landroid/media/CamcorderProfile;)V
++    move-object/from16 v0, p2
++    const v1, 0x2ee00
++    invoke-virtual {v0, v1}, Landroid/media/MediaRecorder;->setAudioEncodingBitRate(I)V
+ 
+     .line 3564
+     :cond_d9

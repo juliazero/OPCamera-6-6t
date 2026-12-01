@@ -1,0 +1,13 @@
+--- a/com/oneplus/camera/ui/CaptureBar$43.smali
++++ b/com/oneplus/camera/ui/CaptureBar$43.smali
+@@ -91,9 +91,7 @@
+     const/4 v3, 0x1
+ 
+     # invokes: Lcom/oneplus/camera/ui/CaptureBar;->hideCaptureBarActionIconLayout(Ljava/lang/String;Z)Lcom/oneplus/camera/ui/CaptureBar$HideCaptureBarActionIconHandle;
+-    invoke-static {v1, v2, v3}, Lcom/oneplus/camera/ui/CaptureBar;->access$7900(Lcom/oneplus/camera/ui/CaptureBar;Ljava/lang/String;Z)Lcom/oneplus/camera/ui/CaptureBar$HideCaptureBarActionIconHandle;
+-
+-    move-result-object v1
++    const/4 v1,0x0
+ 
+     # setter for: Lcom/oneplus/camera/ui/CaptureBar;->m_SimpleUIModeHideActionIconsHandle:Lcom/oneplus/base/Handle;
+     invoke-static {v0, v1}, Lcom/oneplus/camera/ui/CaptureBar;->access$7802(Lcom/oneplus/camera/ui/CaptureBar;Lcom/oneplus/base/Handle;)Lcom/oneplus/base/Handle;

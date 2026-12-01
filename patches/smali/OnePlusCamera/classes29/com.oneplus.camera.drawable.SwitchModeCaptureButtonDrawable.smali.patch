@@ -1,0 +1,131 @@
+--- a/com/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable.smali
++++ b/com/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable.smali
+@@ -303,56 +303,50 @@
+     .local v8, "centerY":F
+     iget-boolean v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_IsBackground:Z
+ 
+-    if-eqz v0, :cond_3b
+-
+-    .line 76
+-    iget-object v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_Paint:Landroid/graphics/Paint;
+-
+-    iget v1, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_OutterColor:I
+-
+-    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
+-
+-    .line 77
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    sub-float v0, v7, v0
+-
+-    iget v1, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_OuterWidth:F
+-
+-    sub-float v1, v0, v1
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    sub-float v0, v8, v0
+-
+-    iget v2, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_OuterWidth:F
+-
+-    sub-float v2, v0, v2
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    add-float/2addr v0, v7
+-
+-    iget v3, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_OuterWidth:F
+-
+-    add-float/2addr v3, v0
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    add-float/2addr v0, v8
+-
+-    iget v4, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_OuterWidth:F
+-
+-    add-float/2addr v4, v0
++    if-eqz v0, :cond_3f
+ 
+     iget-object v5, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_Paint:Landroid/graphics/Paint;
+ 
+-    move-object v0, p1
+-
+-    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawOval(FFFFLandroid/graphics/Paint;)V
++    const/4 v0, -0x1
++
++    invoke-virtual {v5, v0}, Landroid/graphics/Paint;->setColor(I)V
++
++    sget-object v0, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v5, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++
++    invoke-virtual {v6}, Landroid/graphics/Rect;->width()I
++
++    move-result v0
++
++    invoke-virtual {v6}, Landroid/graphics/Rect;->height()I
++
++    move-result v1
++
++    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
++
++    move-result v0
++
++    int-to-float v0, v0
++
++    const v1, 0x3d23d70a    # 0.04f
++
++    mul-float v2, v0, v1
++
++    invoke-virtual {v5, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
++
++    const v1, 0x3ef5c28f    # 0.48f
++
++    mul-float v3, v0, v1
++
++    invoke-virtual {p1, v7, v8, v3, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
++
++    sget-object v0, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
++
++    invoke-virtual {v5, v0}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+ 
+     .line 82
+-    :cond_3b
++    :cond_3f
+     iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_Color:I
+ 
+     const v1, 0xffffff
+@@ -371,28 +365,15 @@
+ 
+     invoke-virtual {v0, v9}, Landroid/graphics/Paint;->setColor(I)V
+ 
+-    .line 84
+     iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+ 
+-    sub-float v1, v7, v0
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    sub-float v2, v8, v0
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    add-float v3, v7, v0
+-
+-    iget v0, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_CurrentRadius:F
+-
+-    add-float v4, v8, v0
++    const v1, 0x3f570a3d    # 0.84f
++
++    mul-float/2addr v0, v1
+ 
+     iget-object v5, p0, Lcom/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable;->m_Paint:Landroid/graphics/Paint;
+ 
+-    move-object v0, p1
+-
+-    invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawOval(FFFFLandroid/graphics/Paint;)V
++    invoke-virtual {p1, v7, v8, v0, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+ 
+     .line 85
+     return-void

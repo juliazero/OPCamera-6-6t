@@ -10,6 +10,14 @@
       "META-INF/MANIFEST.MF"
     ],
     "patches": {
+      "resources.arsc": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/color-theme.json"
+      },
+      "classes20.dex": {
+        "kind": "smali",
+        "path": "patches/smali/OnePlusCamera/classes20/metadata.json"
+      },
       "classes22.dex": {
         "kind": "smali",
         "path": "patches/smali/OnePlusCamera/classes22/metadata.json"
@@ -26,9 +34,169 @@
         "kind": "smali",
         "path": "patches/smali/OnePlusCamera/classes6/metadata.json"
       },
-      "resources.arsc": {
+      "res/drawable/capture_button_panorama.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/color-theme.json"
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_panorama.xml.json"
+      },
+      "res/drawable/capture_button_panorama_capturing.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_panorama_capturing.xml.json"
+      },
+      "res/drawable/capture_button_photo.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo.xml.json"
+      },
+      "res/drawable/capture_button_photo_pressed.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_pressed.xml.json"
+      },
+      "res/drawable/capture_button_photo_small.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_small.xml.json"
+      },
+      "res/drawable/capture_button_photo_small_pressed.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_small_pressed.xml.json"
+      },
+      "res/drawable/capture_button_pure_background.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_pure_background.xml.json"
+      },
+      "res/drawable/capture_button_video.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_video.xml.json"
+      },
+      "res/drawable/capture_button_video_background.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_video_background.xml.json"
+      },
+      "res/drawable/capture_button_video_snapshot.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_button_video_snapshot.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_bokeh.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_bokeh_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_manual.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_manual_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_night.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_night.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_night_mode_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_night_mode_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_panorama.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_panorama_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_photo.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_photo_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_slow_motion.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_slow_motion_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_timelapse.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_timelapse_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse_selected.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_video.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_video.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_video_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_video_selected.xml.json"
+      },
+      "res/drawable/capture_modes_panel_item_icon_background.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background.xml.json"
+      },
+      "res/drawable/capture_modes_panel_item_icon_background_unselected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background_unselected.xml.json"
+      },
+      "res/drawable/manual_icon_awb.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_awb.xml.json"
+      },
+      "res/drawable/manual_icon_awb_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_awb_selected.xml.json"
+      },
+      "res/drawable/manual_icon_ev.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_ev.xml.json"
+      },
+      "res/drawable/manual_icon_ev_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_ev_selected.xml.json"
+      },
+      "res/drawable/manual_icon_exposure.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_exposure.xml.json"
+      },
+      "res/drawable/manual_icon_exposure_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_exposure_selected.xml.json"
+      },
+      "res/drawable/manual_icon_focus.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_focus.xml.json"
+      },
+      "res/drawable/manual_icon_focus_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_focus_selected.xml.json"
+      },
+      "res/drawable/manual_icon_iso.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_iso.xml.json"
+      },
+      "res/drawable/manual_icon_iso_selected.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_manual_icon_iso_selected.xml.json"
+      },
+      "res/drawable/zoom_value_icon_multiple.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_zoom_value_icon_multiple.xml.json"
+      },
+      "res/drawable/zoom_value_icon_single.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_drawable_zoom_value_icon_single.xml.json"
+      },
+      "res/layout/layout_capture_modes_bottom_sheet.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/res_layout_layout_capture_modes_bottom_sheet.xml.json"
       }
     },
     "add": {},
@@ -1476,7 +1644,7 @@
       "res/raw/shutter_night_start.ogg": "d59483950eca80c0d9fba63d3af365f97d64947db0d8afefbebe76ee1fb0fb12",
       "res/raw/shutter_night_stop.ogg": "ded528560843fe72268900465f87133a1096fcbb682c1d62a14c36846ad81031",
       "res/raw/shutter_photo.ogg": "c4adcb53bc604156f087447c4b4b1a60bcd0bed9eb08f53b799be8982be3ce0a",
-      "resources.arsc": "fd4d691c14dfe68f7f74500f37d30480b9cab12ce58f9e9f2f940d6caf17fe16",
+      "resources.arsc": "8053956aa9043d73155178a909013a733cf856cbf58ddf9e4ba4deb0b204216b",
       "AndroidManifest.xml": "c371927faf26bc425fa188a5d224450cf93d2b8ed08782ca5cdd917b837465c3",
       "META-INF/OPMainCamera_release.kotlin_module": "a1ab4699a917dd629f48611c6aa613e8704e22c49487e4f66b8700149a944349",
       "META-INF/OnePlusBaseLib_release.kotlin_module": "5f4b7cdaa1cf2f903e6f3ba44916781b680f88786368f215d12705f586a613aa",
@@ -1604,7 +1772,7 @@
       "classes18.dex": "7f681e1d0a097cf8fd9b27e5f4101f63cee9d12365fac9252f93a54520369b90",
       "classes19.dex": "f76f335080b6d1370900dae9324adcdfaeae1d26cdc26a670cfcace35ff163f6",
       "classes2.dex": "5a667aef0c4a5556884393d907a660b00383491b012da2ac316f1f439fa251b5",
-      "classes20.dex": "828309f7029e44e2a81a280e85a912615fa311b43a1d873ba8eecf26093d2123",
+      "classes20.dex": "f046651e09d69bd48b248072ff86b0e62575698e8e1da3d36535b5cb901f57f3",
       "classes21.dex": "9312cfe8ae86e8f87af61360a2bd6292ff823a21288253eb31ffa3947806937b",
       "classes22.dex": "d8b19ee28a3e767bb990bfe5091287af05ce6f6f7de5a8beea01a888b5725194",
       "classes23.dex": "808c6fd3537e90b4f60eed380772216462188ec23c48b14ea7b1ee1c6d05b13b",
@@ -1613,11 +1781,11 @@
       "classes26.dex": "fa8c294ad4964c2a47c89bcf515d042554990903eeccc903eddf473227fbe307",
       "classes27.dex": "18884e64fe6aeed378db7817e3d5ca79b3c9aaf2627079ee9bf6de1637d71a76",
       "classes28.dex": "bf03b5315d636bd68c87b2334de9b009376ddcbb65b032b69fdace775e9fe2bc",
-      "classes29.dex": "ace0b7b76965e5a10becb45e8493a7e8df1fd48fc1b6ba057d13fac127d73e16",
+      "classes29.dex": "26854a5ea531f67c3116e855f619c435710de1c3ac755f3a29d9cf05534405e2",
       "classes3.dex": "a05a9d6e159b218ef82414574800b98ea511d44a608b54ae22a7fd36d82ef006",
       "classes30.dex": "4923c5cbdad32f85e4a113d272f3df7b829c0e34c5fc3105a514a64a2d33cde5",
       "classes31.dex": "83cb91413d276cbda0471adbc52b28ab7f0740d9c25c461d98a729fa5189eaf6",
-      "classes32.dex": "8ec706e67a763565420a45aa2c5518eb5c0bc92ce424bbf78ee5002e052166de",
+      "classes32.dex": "0624a29a1ad554a859aca79ab124db43652145b9943d533ff5813f3bd2b3311b",
       "classes33.dex": "06e9a2b10853e6c3edeaefc72340aabe374c76ecb066949686bba7a28fe9c2e1",
       "classes34.dex": "d435b9b9f74f4c9f25fe7b06ad48942b569ef2f3d72ba15919cdbe34d88e2c1f",
       "classes35.dex": "941260f768972aff62c182bd7b74688b6500fc5df08bfb379e800530f0515c1c",
@@ -1638,7 +1806,7 @@
       "classes49.dex": "ab672abee8a3d4c6b5a082123e56d89e5d31b83f4cf4927271add3053f0cf62c",
       "classes5.dex": "e261b1a28414d9a4a59440418567ed88f2f3386763cc6a70479a2a83204d60d9",
       "classes50.dex": "c6e57dfc46ca4c3e8163f0ed31eaef7c63cf0c10bda87af50e85e2184789e22b",
-      "classes6.dex": "56de38a50790debe3cb62f27520526e4b0d892e492e95360ecca2e67b2967964",
+      "classes6.dex": "8ae0a100a3ea6114356f648e636a897fe8cf13b84194506a5e679053d36314fd",
       "classes7.dex": "2068ffb70e27318710609fc3e780d231a02e542632b48f186e6410e0adc3adc8",
       "classes8.dex": "7b4be032fb3bd0570e5efe62ac24e43eb3a017650b48b946bee42366e4ed3359",
       "classes9.dex": "a1f69f018844b7814eeea9682fcafdc12f7e16ee4a03df5b1e43530735be91c6",
@@ -2716,39 +2884,39 @@
       "res/drawable/camera_gallery_processing_bar.xml": "06fd752708dcde1e3ea0642f83b00eca6fd239214d00f2c23ca1fe5ffd379b5e",
       "res/drawable/camera_wizard_simple_modes_switch_ok_bg.xml": "6b555209ee34cfff705579ac0f41897057da3db972fc625554d8d3a11eff6729",
       "res/drawable/capture_button_background.xml": "3046b2f5a48499f13a68ea50e06c06551d27c7073f29eece1041aa103b05515b",
-      "res/drawable/capture_button_panorama.xml": "910a2f6fc3a2061abe393280445f2a4717771a3aa93f1ff83a3b0404575897a3",
-      "res/drawable/capture_button_panorama_capturing.xml": "6f4a649a8e949e880d717657e3d638ac3a0618f72b91f67929b28380a58a0fa3",
-      "res/drawable/capture_button_photo.xml": "9e160666068c53262c0301dba024d47fee5e635dd50096f861ec4663c248d41a",
-      "res/drawable/capture_button_photo_pressed.xml": "99f8bc690eed333e24d55a07a3b945b5b19b09f84739a9b41e85c18b17d061d8",
-      "res/drawable/capture_button_photo_small.xml": "ec9f0b461f8da1855dd0ebe7e903a5f06abd793b405b4e71a75d1e55d2bf9e52",
-      "res/drawable/capture_button_photo_small_pressed.xml": "1dfdebd0059379c8c7093f1e01e05032af17a01ad9ec519586b63af07d86811b",
-      "res/drawable/capture_button_pure_background.xml": "1d6a94234661041829586a989232ea369208b96833d7c9730aaabf1f375b3c55",
+      "res/drawable/capture_button_panorama.xml": "2d649319572916c91a78a9774e779a6cb464763d02eed248cdd9f6d72da8a1d0",
+      "res/drawable/capture_button_panorama_capturing.xml": "2dd7d34d8aa4dafd9c24fde8f24a034d8c24bdbbaaff6f3b104dfc2b5558b361",
+      "res/drawable/capture_button_photo.xml": "2d649319572916c91a78a9774e779a6cb464763d02eed248cdd9f6d72da8a1d0",
+      "res/drawable/capture_button_photo_pressed.xml": "8d11f22661599de9386e74f00972c959b5eefb13075acf131fd47a6154fc6d87",
+      "res/drawable/capture_button_photo_small.xml": "2d649319572916c91a78a9774e779a6cb464763d02eed248cdd9f6d72da8a1d0",
+      "res/drawable/capture_button_photo_small_pressed.xml": "8d11f22661599de9386e74f00972c959b5eefb13075acf131fd47a6154fc6d87",
+      "res/drawable/capture_button_pure_background.xml": "5c3cab19705681e478c64ba4cb832bba592416567fe5e55a5e326714ff49b2ae",
       "res/drawable/capture_button_small_background.xml": "c2f9aa0259accde87bf6744d1b72f46b3463fb717a84a46686cd9a5627a4aae3",
-      "res/drawable/capture_button_video.xml": "910a2f6fc3a2061abe393280445f2a4717771a3aa93f1ff83a3b0404575897a3",
-      "res/drawable/capture_button_video_background.xml": "1d231e0d8b036a500d019a20e661f2de563924401ceb0ecb0ffb356482b3c391",
-      "res/drawable/capture_button_video_snapshot.xml": "910a2f6fc3a2061abe393280445f2a4717771a3aa93f1ff83a3b0404575897a3",
-      "res/drawable/capture_mode_panel_icon_bokeh.xml": "382bd4da142e9c0f69d26f4fa8c8b7f6095355d1467644590cf3fdf3762afcd6",
-      "res/drawable/capture_mode_panel_icon_bokeh_selected.xml": "68c44e37c73a240f331ed25d5159a52f7de09fa292de408a1659dc8e53438a7d",
+      "res/drawable/capture_button_video.xml": "5c3cab19705681e478c64ba4cb832bba592416567fe5e55a5e326714ff49b2ae",
+      "res/drawable/capture_button_video_background.xml": "abab8571d8846ac39c26b4c09672529bec3ff26294b71ff0076e190d733c92a8",
+      "res/drawable/capture_button_video_snapshot.xml": "2d649319572916c91a78a9774e779a6cb464763d02eed248cdd9f6d72da8a1d0",
+      "res/drawable/capture_mode_panel_icon_bokeh.xml": "7dbf8f7fdcb370a3c45169f6362ce8e5deda67739c9f9915b0d3a74b13e62328",
+      "res/drawable/capture_mode_panel_icon_bokeh_selected.xml": "7dbf8f7fdcb370a3c45169f6362ce8e5deda67739c9f9915b0d3a74b13e62328",
       "res/drawable/capture_mode_panel_icon_google_lens.xml": "f53e2b114eaddb2802abe90e838ca2ffce537a8aa4f855aecf9523f20bfcb6a9",
-      "res/drawable/capture_mode_panel_icon_manual.xml": "0a53ee2be0448f6d53f568e142f3d1577b146e8e904b04ccbd7ca22c0110b8aa",
-      "res/drawable/capture_mode_panel_icon_manual_selected.xml": "4f5186832fce1deb017e4fb55afb8725cbd49e0dbb78d412a9c23671dda9c42e",
-      "res/drawable/capture_mode_panel_icon_night.xml": "ffc7d719a577e42efc5bb37a09c093536f909e25efec992eb94a4f6319506785",
-      "res/drawable/capture_mode_panel_icon_night_mode_selected.xml": "061726a07f7805cbf9172b6b7c95dda6ee92fdb037b4c164eaa379cb6f686cf8",
-      "res/drawable/capture_mode_panel_icon_panorama.xml": "2f38c5cc03829be01d8828703b5fea0a1857476f1ae51c78f09a5173cb09bd48",
-      "res/drawable/capture_mode_panel_icon_panorama_selected.xml": "0b37c39d19a2ec68272708406cb2a39461da7f2ee0e98cc64993ca7b235e59b5",
-      "res/drawable/capture_mode_panel_icon_photo.xml": "56f256fadb124acc5e1367987f9171dfe61121b3f2ecaff5043e8a6aa8b34c93",
-      "res/drawable/capture_mode_panel_icon_photo_selected.xml": "779ee88bae50f368a9573cd144915779f3f233fefaf37b2221782256bd10f422",
-      "res/drawable/capture_mode_panel_icon_slow_motion.xml": "5452df310be85b2df140fc1e8c9e226c1a6b6cfe16aa846f6fd99b46efbd042a",
-      "res/drawable/capture_mode_panel_icon_slow_motion_selected.xml": "dea7d5b2ae9a3c4d3e0cc6e9dd2c8d8118d7f025be35b3d2ebcdb0bc2d9dcf85",
-      "res/drawable/capture_mode_panel_icon_timelapse.xml": "5c2d984b36dc5f3f23bd935d4083d36c7f3d47364b9aedf252ced4f54c45cd85",
-      "res/drawable/capture_mode_panel_icon_timelapse_selected.xml": "5a02369a11ab77d04269f6baec6b0452ebed9da01d85f3a1854b201a4cbfe7ae",
-      "res/drawable/capture_mode_panel_icon_video.xml": "86703da5f19181e68c52bccf81651aea9445b1ba14729fe27aa8ca9757b6cd09",
-      "res/drawable/capture_mode_panel_icon_video_selected.xml": "ff15db61aa8cce24ca23090f36219814c6cbe43986a47fcc1d9fecf92f9caeb1",
+      "res/drawable/capture_mode_panel_icon_manual.xml": "9a425764bc632cfdf2900543811e5c03047e1d41db76d0b9fcd9cd66691af75e",
+      "res/drawable/capture_mode_panel_icon_manual_selected.xml": "9a425764bc632cfdf2900543811e5c03047e1d41db76d0b9fcd9cd66691af75e",
+      "res/drawable/capture_mode_panel_icon_night.xml": "65a83889017ba7a063f8df561736d13a48152244174364052c0784fe95a3c209",
+      "res/drawable/capture_mode_panel_icon_night_mode_selected.xml": "65a83889017ba7a063f8df561736d13a48152244174364052c0784fe95a3c209",
+      "res/drawable/capture_mode_panel_icon_panorama.xml": "3145922fd98e6eb769b15d6660fe15862c58a74d35450ea45ba4c7b5cfad2b2a",
+      "res/drawable/capture_mode_panel_icon_panorama_selected.xml": "3145922fd98e6eb769b15d6660fe15862c58a74d35450ea45ba4c7b5cfad2b2a",
+      "res/drawable/capture_mode_panel_icon_photo.xml": "88f250026bcacbc1b551af039dfc869441ce89469c5dc024414a8384912d9f35",
+      "res/drawable/capture_mode_panel_icon_photo_selected.xml": "88f250026bcacbc1b551af039dfc869441ce89469c5dc024414a8384912d9f35",
+      "res/drawable/capture_mode_panel_icon_slow_motion.xml": "0c52b924b5d1ac99cb846da8302cadb933c5172b99ee8f2b61d514a148d99438",
+      "res/drawable/capture_mode_panel_icon_slow_motion_selected.xml": "0c52b924b5d1ac99cb846da8302cadb933c5172b99ee8f2b61d514a148d99438",
+      "res/drawable/capture_mode_panel_icon_timelapse.xml": "6041fc0dd553e3b6714ccb8ced18c804776a345c187ecfce8ad9db42d80ba803",
+      "res/drawable/capture_mode_panel_icon_timelapse_selected.xml": "6041fc0dd553e3b6714ccb8ced18c804776a345c187ecfce8ad9db42d80ba803",
+      "res/drawable/capture_mode_panel_icon_video.xml": "02ed72df3e3b134d92cd723171c13f69d1f26cb007cba5c2a049af0016e81f5a",
+      "res/drawable/capture_mode_panel_icon_video_selected.xml": "02ed72df3e3b134d92cd723171c13f69d1f26cb007cba5c2a049af0016e81f5a",
       "res/drawable/capture_modes_bottom_sheet_indicator.xml": "e516d7345ed50db977e92b79d1cda3765798a936c34b80ce8d2978c45ac339bc",
       "res/drawable/capture_modes_panel_collapse.xml": "f46ecebeec7526fd15d67614db2064b20b22c22df69ad23172dd54738a7b8868",
       "res/drawable/capture_modes_panel_expand.xml": "d92f1789cc3aaa2b76a9f589e020fc1b915ebaa934ad668e78c00fa8c9f9bb44",
-      "res/drawable/capture_modes_panel_item_icon_background.xml": "94cf73f549f5025d2f915607f6a7be78556975070f0fb65465ee6bd6e6f3a10d",
-      "res/drawable/capture_modes_panel_item_icon_background_unselected.xml": "1b171d0e43b24683c9e3f1414f37089ff1369125bfc40b2db02cc74418a723c6",
+      "res/drawable/capture_modes_panel_item_icon_background.xml": "16f34a68cd3e262a1b4b4142a0611c0ce11836987d836fee770f762799f632b3",
+      "res/drawable/capture_modes_panel_item_icon_background_unselected.xml": "93baaec702fbd994001923e9aa33c0003a86a98ccaa7e326cc08bad1be37374b",
       "res/drawable/capture_modes_switch_mode_bokeh.xml": "3e24a7df63533a28869d24cb56c50a3d7e27bfe1aff54d2557ce57595baaa377",
       "res/drawable/capture_modes_switch_mode_manual.xml": "39aeaef0536ed00e2f937b36829a0aae5e3fbb821d1cfe7f1df7d8e764cab05a",
       "res/drawable/capture_modes_switch_mode_nigh.xml": "9ec86f8d7cba92df4d0c8183d6577977d0b0b0d1da5bcf293c401b5ff6991032",
@@ -2854,22 +3022,22 @@
       "res/drawable/manual_control_icon_focus.xml": "9012d582b3e82fc3da37a184e34942aabdbd82b08c1538f5070ab01fedea9e38",
       "res/drawable/manual_control_icon_iso.xml": "83b3b018e48bc76dd607cda5a85e5554e6ce9a1b9cfefc32113e4889c971c2d5",
       "res/drawable/manual_float_indicator_background.xml": "8bfd062536e72db29629729b96e13ff98c765a7dfcc87415df4aacaa8f4bc0ae",
-      "res/drawable/manual_icon_awb.xml": "366019e7ab5bdfe9c950f31aa47f88d40fd9440607c791511c02771c20342c81",
+      "res/drawable/manual_icon_awb.xml": "82dc92e487b8ab59c9adb1bfb194de1e9730b5d22a743fe249c71a2c1fb251e0",
       "res/drawable/manual_icon_awb_cloudy.xml": "a53937a782ff5e595511221ff52214487558edbaa1d068dae7e19fbd3fec103b",
       "res/drawable/manual_icon_awb_daylight.xml": "ece25561c14e4d10c50d881873092cce6963233884a92d3b0220289464549216",
       "res/drawable/manual_icon_awb_fluorescent.xml": "09d9ad994e243d79a8ee929a3ac71a3170d538f262001089530497406056641e",
       "res/drawable/manual_icon_awb_incandescent.xml": "fc2c4b30ba0ae4aa3acd53e5eb78306fd06fe50cef9cca48221b7c8607187380",
-      "res/drawable/manual_icon_awb_selected.xml": "f473eac5f239713504e203568ecc245d87e605478407e0c4734781057b7b5b06",
-      "res/drawable/manual_icon_ev.xml": "d38b4c52a34d6bcf1ce6f56d0cb63c919cffe57ccc229895e358797b9848dacd",
-      "res/drawable/manual_icon_ev_selected.xml": "315bd0b529b1ee4a2b2b524b144e61f9f293e6181cc7d227811da0f23648e45f",
-      "res/drawable/manual_icon_exposure.xml": "b5d00c304c6a0e332470bdb433fc0d5391b96a66a1650a8bcdb0b113718913cb",
-      "res/drawable/manual_icon_exposure_selected.xml": "7e036187014872c1297e920953578ba59d2da6be59b7d3d2209f5543ca78fd5c",
-      "res/drawable/manual_icon_focus.xml": "2bba261b023a0a3357d03e41ae199f46117081ac0485e9439f33791f60942141",
+      "res/drawable/manual_icon_awb_selected.xml": "69197701e9597cabcc75afec4ba07dd291dba43f66487eee4f1848311c71b3e1",
+      "res/drawable/manual_icon_ev.xml": "de73a3431147765caba34d172a29646633a4ad1377ce236c7562ff9b46bb7753",
+      "res/drawable/manual_icon_ev_selected.xml": "dc837406f83e60add796edffdf131812436031c8ea8d9bb4e691b5ea44005ce9",
+      "res/drawable/manual_icon_exposure.xml": "38490183d339e1285513c7ca97345e458dbbc310b1a6f85226be06a592854045",
+      "res/drawable/manual_icon_exposure_selected.xml": "2e21aed76e3789e26fe4812397746727e8a0ecb3a9150ade239c5e0b223ddcd1",
+      "res/drawable/manual_icon_focus.xml": "9873460717331df120bfec4311b49af954169c5610bd2b244572f6d3a5ab0a17",
       "res/drawable/manual_icon_focus_far.xml": "d40ffca292c2ba120b2ee8a394325480cb48dea83f1570e26a78ce56c496299c",
       "res/drawable/manual_icon_focus_near.xml": "997f5a6ae9d3519756b57cb7567e1e3aab91e0b3150b0ef93c200e78ca53cba6",
-      "res/drawable/manual_icon_focus_selected.xml": "1e730a0dc61a1ecf02abcee8f362b1050491eaf77f1067a78cc0152e8e5126f3",
-      "res/drawable/manual_icon_iso.xml": "4e7da628d8e2d23aa420cb738b563b5bac684e0d2608e308cf55757da79b36b0",
-      "res/drawable/manual_icon_iso_selected.xml": "9dd506f85c55a0b6f5c61ca9cd8473a9deff9e6c439f102b20294aca6a906696",
+      "res/drawable/manual_icon_focus_selected.xml": "fed22d97a4840e66cd9139b8fda79c8b40ae8955811876e1fd3589d34a086d63",
+      "res/drawable/manual_icon_iso.xml": "4ba6cd454d685051c81f9cf2d193cfca9ac8c82d7a49dd9c21653bcd54b698fb",
+      "res/drawable/manual_icon_iso_selected.xml": "ceba93c2c056c593d8354268e02854c6583beb7f37e0da3153aeb0f7e55bbc5d",
       "res/drawable/manual_mode_custom_1.xml": "6c80607593ddbd7d43ff269364f4afd73e69a540fe5dc445cbb82323defd201c",
       "res/drawable/manual_mode_custom_2.xml": "20f6c971c91fd55801195178e0f05892f9d9fa569eed1697dec20b877370dc11",
       "res/drawable/manual_mode_custom_none.xml": "4a65c81aa01dc5167d9dbc64cf8bbd5883e9af9d15219dd43f43e5b88fede364",
@@ -3140,8 +3308,8 @@
       "res/drawable/zoom_indicator_open.xml": "9a81d322fdc100bb475e7cc538803892913f696ac5b156c0ff45779d1ed4f201",
       "res/drawable/zoom_indicator_wide_close.xml": "7bac2468e309fb580b879d62714265f88ec274e7e0d374d686b64857d5da8739",
       "res/drawable/zoom_indicator_wide_open.xml": "aa9598a4d2fb269bfe9ecd58becb6816a38a1c563d556c77ea72197598c4e948",
-      "res/drawable/zoom_value_icon_multiple.xml": "f3ec1debeaf6ffb3ee1652e13c64f576337cb6c1dac76602e9449e1b0e434adb",
-      "res/drawable/zoom_value_icon_single.xml": "38038d2e37a42e5390cc08d053c780697a44d36f8575af01c5ffd6ff4527211e",
+      "res/drawable/zoom_value_icon_multiple.xml": "c13e8ee2ef18fb8d906d5c954588212ce01dcc85cfc511975d32ceaa9d0796a0",
+      "res/drawable/zoom_value_icon_single.xml": "7141d8cfdf30d0a4755b507fbc2b943cfb02953315075afecdfedc6bec02abd7",
       "res/drawable/zoom_value_switcher_container_background.xml": "c4d20cb25f0c362aaeb397a82ff0c4cb42d1c84dafdfd2a5a832be32e3dce992",
       "res/interpolator/accelerate_quad.xml": "d1fe11d73e9778397348af46e3aad27fa874b8dc1f73e6ba80c29186ece08518",
       "res/interpolator/decelerate_quad.xml": "41ace021dceffe43ae7f099cfd165df93a6c5ee7cf71c92f73fe77c0a826dc5f",
@@ -3231,7 +3399,7 @@
       "res/layout/layout_capture_bar.xml": "174e19dccdc79cdc69667172088c85516f7733760a28c30d62ee7e2bac7f0bac",
       "res/layout/layout_capture_bar_action_item.xml": "7cb1c53590d5070650d525e26bf48ea4042a1a3a8717ddc243e04867e2ea49de",
       "res/layout/layout_capture_bar_mode_item.xml": "fa0505fcf65d176bf35e66cbcfdd02d573e3274adef8c6f6841cf2fbd980daca",
-      "res/layout/layout_capture_modes_bottom_sheet.xml": "1cd3e9327d91c64840c9637d29a1959eb25f89346fca0a845e69edec0df5c82d",
+      "res/layout/layout_capture_modes_bottom_sheet.xml": "cc570e5acd6efcab5cc7296a8004983887775b6391a66582511f5ff53e32bd26",
       "res/layout/layout_capture_modes_bottom_sheet_item.xml": "cebe791a4450e3d66a3ce30fda372b791dfe2f4ec59df6c5f64ec07abe336240",
       "res/layout/layout_capture_modes_panel.xml": "c35bb6277c47d6700e6f2d9d9a293508f030cad554c7a3ebb35b17c0d8404596",
       "res/layout/layout_capture_modes_panel_item.xml": "9ea1fd22fff0de3c1eb435bf260f78ba959388892d62c4876b12da67b871270e",

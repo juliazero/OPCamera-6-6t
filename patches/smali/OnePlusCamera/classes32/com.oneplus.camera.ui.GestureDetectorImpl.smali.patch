@@ -1,0 +1,21 @@
+--- a/com/oneplus/camera/ui/GestureDetectorImpl.smali
++++ b/com/oneplus/camera/ui/GestureDetectorImpl.smali
+@@ -410,6 +410,18 @@
+     .param p1, "e"    # Landroid/view/MotionEvent;
+ 
+     .prologue
++    invoke-virtual {p0},Lcom/oneplus/camera/ui/GestureDetectorImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v3
++    const-class v4,Lcom/oneplus/camera/manual/ManualModeUI;
++    invoke-virtual {v3,v4},Lcom/oneplus/camera/CameraActivity;->findComponent(Ljava/lang/Class;)Lcom/oneplus/base/component/Component;
++    move-result-object v3
++    check-cast v3,Lcom/oneplus/camera/manual/ManualModeUI;
++    if-eqz v3,:fajita_normal_tap
++    invoke-virtual {v3,p1},Lcom/oneplus/camera/manual/ManualModeUI;->closeFajitaKnobOnPreviewTap(Landroid/view/MotionEvent;)Z
++    move-result v3
++    if-eqz v3,:fajita_normal_tap
++    return-void
++    :fajita_normal_tap
+     .line 370
+     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
+ 

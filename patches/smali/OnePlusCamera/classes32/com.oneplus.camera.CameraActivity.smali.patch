@@ -1,0 +1,107 @@
+--- a/com/oneplus/camera/CameraActivity.smali
++++ b/com/oneplus/camera/CameraActivity.smali
+@@ -1134,11 +1134,13 @@
+ 
+ .field private m_CameraPreviewFrameCUDHandle:Lcom/oneplus/base/Handle;
+ 
+-.field private m_CameraPreviewSessionID:I
++.field private volatile m_CameraPreviewSessionID:I
+ 
+ .field private m_CameraPreviewStartCUDHandle:Lcom/oneplus/base/Handle;
+ 
+-.field private m_CameraPreviewState:Lcom/oneplus/camera/OperationState;
++.field private volatile m_CameraPreviewState:Lcom/oneplus/camera/OperationState;
++
++.field private m_FajitaLastPreviewPost:J
+ 
+ .field private m_CameraSoundHandle:Lcom/oneplus/base/Handle;
+ 
+@@ -7305,6 +7307,12 @@
+     .registers 13
+ 
+     .prologue
++    invoke-static {p0}, Lcom/oneplus/camera/FajitaApiCompat;->hasCameraDisplayService(Landroid/content/Context;)Z
++    move-result v0
++    if-nez v0, :fajita_hbm_oem
++    const/4 v0, 0x0
++    return v0
++    :fajita_hbm_oem
+     .line 3302
+     const/4 v6, 0x0
+ 
+@@ -14551,7 +14559,7 @@
+ 
+     invoke-direct/range {v0 .. v9}, Lcom/oneplus/camera/CameraActivity$48;-><init>(Lcom/oneplus/camera/CameraActivity;ILcom/oneplus/camera/Camera;Lcom/oneplus/camera/media/Resolution;Lcom/oneplus/camera/media/Resolution;Landroid/util/Size;Lcom/oneplus/camera/media/Resolution;Lcom/oneplus/camera/CameraThread$VideoParams;Ljava/lang/Object;)V
+ 
+-    invoke-static {v12, v0}, Lcom/oneplus/base/HandlerUtils;->post(Lcom/oneplus/base/HandlerObject;Ljava/lang/Runnable;)Z
++    invoke-direct {p0, v12, v0}, Lcom/oneplus/camera/CameraActivity;->postFajitaPreviewStart(Lcom/oneplus/camera/CameraThread;Ljava/lang/Runnable;)Z
+ 
+     move-result v0
+ 
+@@ -19705,6 +19713,16 @@
+ 
+     if-nez v0, :cond_a4
+ 
++    # Give a gesture beginning on an active PRO dial exclusive ownership.
++    const-class v0,Lcom/oneplus/camera/manual/ManualModeUI;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraActivity;->findComponent(Ljava/lang/Class;)Lcom/oneplus/base/component/Component;
++    move-result-object v0
++    check-cast v0,Lcom/oneplus/camera/manual/ManualModeUI;
++    if-eqz v0,:fajita_normal_dispatch
++    invoke-virtual {v0,p1},Lcom/oneplus/camera/manual/ManualModeUI;->routeFajitaDialTouch(Landroid/view/MotionEvent;)Z
++    move-result v10
++    if-nez v10,:goto_6a
++    :fajita_normal_dispatch
+     .line 2572
+     invoke-super {p0, p1}, Lcom/oneplus/camera/BaseCameraActivity;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
+     :try_end_69
+@@ -31361,3 +31379,49 @@
+     .line 8200
+     return-object v0
+ .end method
++
++.method final isFajitaPreviewStartCurrent(I)Z
++    .locals 2
++    iget v0,p0,Lcom/oneplus/camera/CameraActivity;->m_CameraPreviewSessionID:I
++    if-ne v0,p1,:stale
++    iget-object v0,p0,Lcom/oneplus/camera/CameraActivity;->m_CameraPreviewState:Lcom/oneplus/camera/OperationState;
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STARTING:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:stale
++    const/4 v0,0x1
++    return v0
++    :stale
++    const/4 v0,0x0
++    return v0
++.end method
++.method private postFajitaPreviewStart(Lcom/oneplus/camera/CameraThread;Ljava/lang/Runnable;)Z
++    .locals 7
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v0
++    iget-wide v2,p0,Lcom/oneplus/camera/CameraActivity;->m_FajitaLastPreviewPost:J
++    iput-wide v0,p0,Lcom/oneplus/camera/CameraActivity;->m_FajitaLastPreviewPost:J
++    sub-long v4,v0,v2
++    const-wide/16 v0,600
++    cmp-long v6,v4,v0
++    if-gez v6,:immediate
++    const-wide/16 v0,400
++    const-string v2,"FajitaPreview"
++    const-string v3,"Coalescing rapid preview start on camera thread"
++    invoke-static {v2,v3},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {p1,p2,v0,v1},Lcom/oneplus/base/HandlerUtils;->post(Lcom/oneplus/base/HandlerObject;Ljava/lang/Runnable;J)Z
++    move-result v0
++    return v0
++    :immediate
++    invoke-static {p1,p2},Lcom/oneplus/base/HandlerUtils;->post(Lcom/oneplus/base/HandlerObject;Ljava/lang/Runnable;)Z
++    move-result v0
++    return v0
++.end method
++
++.method public final noteFajitaModeChange()V
++    .locals 2
++    sget-object v0,Lcom/oneplus/camera/CameraActivity;->PROP_CAMERA:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraActivity;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0,Lcom/oneplus/camera/Camera;
++    invoke-static {v0},Lcom/oneplus/camera/CameraImpl;->noteFajitaModeChange(Lcom/oneplus/camera/Camera;)V
++    return-void
++.end method

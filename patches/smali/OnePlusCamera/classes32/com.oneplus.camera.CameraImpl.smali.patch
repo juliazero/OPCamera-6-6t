@@ -1,6 +1,38 @@
 --- a/com/oneplus/camera/CameraImpl.smali
 +++ b/com/oneplus/camera/CameraImpl.smali
-@@ -15290,7 +15290,7 @@
+@@ -887,6 +887,13 @@
+ .field private m_CaptureHandle:Lcom/oneplus/base/Handle;
+ 
+ .field private m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
++
++.field private volatile m_FajitaModeDeadline:J
++.field private volatile m_FajitaModeGeneration:I
++.field private m_FajitaConfigGeneration:I
++.field private m_FajitaSuppressedSession:Z
++.field private m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++.field private m_FajitaDeferredResources:Ljava/util/ArrayList;
+ 
+ .field private m_CaptureSessionCallback:Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
+ 
+@@ -1022,6 +1029,8 @@
+ .field private m_IsAELocked:Z
+ 
+ .field private m_IsAELockedForCapture:Z
++
++.field private static sFajitaAecFallbackLogged:Z
+ 
+ .field private m_IsAecSettled:Z
+ 
+@@ -15277,7 +15286,7 @@
+ .end method
+ 
+ .method private closeInternal()V
+-    .registers 4
++    .registers 5
+ 
+     .prologue
+     const/4 v2, 0x0
+@@ -15290,7 +15299,7 @@
      .line 3036
      iget-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
  
@@ -9,10 +41,13 @@
  
      .line 3037
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_Device:Landroid/hardware/camera2/CameraDevice;
-@@ -15314,10 +15314,12 @@
+@@ -15314,10 +15323,15 @@
      iput-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
  
      .line 3047
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->finishFajitaReplacement()V
++    const-wide/16 v0,0x0
++    iput-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
 +    invoke-static {p0}, Lcom/oneplus/camera/IdentityClient;->release(Ljava/lang/Object;)V
 +
      return-void
@@ -23,7 +58,185 @@
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      const-string v1, "closeInternal() - Release camera when device is evicted"
-@@ -20356,6 +20358,8 @@
+@@ -15696,6 +15710,65 @@
+ .end method
+ 
+ .method private createCustomCaptureSession(Ljava/util/List;Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;I)Z
++    .locals 7
++    invoke-direct {p0,p3},Lcom/oneplus/camera/CameraImpl;->selectFajita60Mode(I)I
++    move-result p3
++    const-string v0,"FajitaApiCompat"
++    invoke-static {p3},Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
++    move-result-object v1
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_start
++    new-instance v2, Ljava/util/ArrayList;
++    invoke-interface {p1}, Ljava/util/List;->size()I
++    move-result v0
++    invoke-direct {v2,v0}, Ljava/util/ArrayList;-><init>(I)V
++    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++    move-result-object v6
++    :loop
++    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
++    move-result v0
++    if-eqz v0,:create
++    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0,Landroid/view/Surface;
++    new-instance v1,Landroid/hardware/camera2/params/OutputConfiguration;
++    invoke-direct {v1,v0},Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
++    invoke-interface {v2,v1},Ljava/util/List;->add(Ljava/lang/Object;)Z
++    goto :loop
++    :create
++    new-instance v3,Lcom/oneplus/camera/FajitaSessionExecutor;
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->DEVICE_CALLBACK_HANDLER:Landroid/os/Handler;
++    invoke-direct {v3,v0},Lcom/oneplus/camera/FajitaSessionExecutor;-><init>(Landroid/os/Handler;)V
++    new-instance v0,Landroid/hardware/camera2/params/SessionConfiguration;
++    move v1,p3
++    move-object v4,p2
++    invoke-direct {v0,v1,v2,v3,v4},Landroid/hardware/camera2/params/SessionConfiguration;-><init>(ILjava/util/List;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;)V
++    iget-object v1,p0,Lcom/oneplus/camera/CameraImpl;->m_Device:Landroid/hardware/camera2/CameraDevice;
++    invoke-virtual {v1,v0},Landroid/hardware/camera2/CameraDevice;->createCaptureSession(Landroid/hardware/camera2/params/SessionConfiguration;)V
++    :try_end
++    .catch Ljava/lang/LinkageError; {:try_start .. :try_end} :legacy
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :failed
++    const-string v0,"FajitaApiCompat"
++    invoke-static {p3},Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
++    move-result-object v1
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :legacy
++    move-exception v0
++    invoke-direct {p0,p1,p2,p3},Lcom/oneplus/camera/CameraImpl;->createFajitaLegacySession(Ljava/util/List;Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;I)Z
++    move-result v0
++    return v0
++    :failed
++    move-exception v0
++    const-string v1,"FajitaApiCompat"
++    const-string v2,"SessionConfiguration rejected"
++    invoke-static {v1,v2,v0},Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    const/4 v0,0x0
++    return v0
++.end method
++
++.method private createFajitaLegacySession(Ljava/util/List;Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;I)Z
+     .registers 14
+     .param p2, "callback"    # Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
+     .param p3, "streamConfigMode"    # I
+@@ -19666,7 +19739,7 @@
+ 
+     .line 4082
+     .local v2, "surface":Landroid/view/Surface;
+-    invoke-virtual {v2}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     goto :goto_1e
+ 
+@@ -19712,7 +19785,7 @@
+     invoke-virtual {v1, v6, v6}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+ 
+     .line 4090
+-    invoke-virtual {v1}, Landroid/media/ImageReader;->close()V
++    invoke-direct {p0, v1}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     goto :goto_41
+ 
+@@ -19732,7 +19805,7 @@
+     .line 4096
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_IntermediatePictureSurface:Landroid/view/Surface;
+ 
+-    invoke-virtual {v3}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4097
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_IntermediatePictureSurface:Landroid/view/Surface;
+@@ -19751,7 +19824,7 @@
+     .line 4102
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_IntermediatePictureReader:Landroid/media/ImageReader;
+ 
+-    invoke-virtual {v3}, Landroid/media/ImageReader;->close()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4103
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_IntermediatePictureReader:Landroid/media/ImageReader;
+@@ -19765,7 +19838,7 @@
+     .line 4109
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_RawSurface:Landroid/view/Surface;
+ 
+-    invoke-virtual {v3}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4110
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_RawSurface:Landroid/view/Surface;
+@@ -19784,7 +19857,7 @@
+     .line 4115
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_RawReader:Landroid/media/ImageReader;
+ 
+-    invoke-virtual {v3}, Landroid/media/ImageReader;->close()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4116
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_RawReader:Landroid/media/ImageReader;
+@@ -19821,7 +19894,7 @@
+ 
+     check-cast v3, Landroid/view/Surface;
+ 
+-    invoke-virtual {v3}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4122
+     add-int/lit8 v0, v0, -0x1
+@@ -19915,7 +19988,7 @@
+     .line 4152
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewCallbackSurface:Landroid/view/Surface;
+ 
+-    invoke-virtual {v3}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4153
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewCallbackSurface:Landroid/view/Surface;
+@@ -19934,7 +20007,7 @@
+     .line 4158
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewCallbackReader:Landroid/media/ImageReader;
+ 
+-    invoke-virtual {v3}, Landroid/media/ImageReader;->close()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4159
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewCallbackReader:Landroid/media/ImageReader;
+@@ -19954,7 +20027,7 @@
+     .line 4167
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PostviewCallbackSurface:Landroid/view/Surface;
+ 
+-    invoke-virtual {v3}, Landroid/view/Surface;->release()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4168
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_PostviewCallbackSurface:Landroid/view/Surface;
+@@ -19973,7 +20046,7 @@
+     .line 4173
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PostviewCallbackReader:Landroid/media/ImageReader;
+ 
+-    invoke-virtual {v3}, Landroid/media/ImageReader;->close()V
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 4174
+     iput-object v6, p0, Lcom/oneplus/camera/CameraImpl;->m_PostviewCallbackReader:Landroid/media/ImageReader;
+@@ -20073,6 +20146,12 @@
+     .registers 5
+ 
+     .prologue
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->finishFajitaReplacement()V
++    invoke-direct {p0},Lcom/oneplus/camera/CameraImpl;->suppressFajitaObsoleteConfig()Z
++    move-result v0
++    if-eqz v0,:fajita_current
++    return-void
++    :fajita_current
+     .line 4210
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+@@ -20356,6 +20435,8 @@
      .param p3, "disconnected"    # Z
  
      .prologue
@@ -32,7 +245,7 @@
      const/4 v6, 0x0
  
      .line 4297
-@@ -20363,7 +20367,7 @@
+@@ -20363,7 +20444,7 @@
  
      sget-object v3, Lcom/oneplus/camera/Camera$State;->OPENING:Lcom/oneplus/camera/Camera$State;
  
@@ -41,7 +254,7 @@
  
      .line 4299
      invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-@@ -20383,7 +20387,7 @@
+@@ -20383,7 +20464,7 @@
  
      cmp-long v2, v0, v2
  
@@ -50,7 +263,7 @@
  
      .line 4303
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
-@@ -20411,28 +20415,28 @@
+@@ -20411,28 +20492,28 @@
      .line 4306
      const-wide/16 v2, 0x64
  
@@ -87,7 +300,7 @@
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      new-instance v3, Ljava/lang/StringBuilder;
-@@ -20463,7 +20467,7 @@
+@@ -20463,7 +20544,7 @@
  
      .line 4347
      .end local v0    # "duration":J
@@ -96,7 +309,7 @@
      sget-object v2, Lcom/oneplus/camera/CameraImpl;->PROP_PREVIEW_STATE:Lcom/oneplus/base/PropertyKey;
  
      invoke-virtual {p0, v2}, Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
-@@ -20472,7 +20476,7 @@
+@@ -20472,7 +20553,7 @@
  
      sget-object v3, Lcom/oneplus/camera/OperationState;->STARTING:Lcom/oneplus/camera/OperationState;
  
@@ -105,7 +318,7 @@
  
      .line 4349
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
-@@ -20489,7 +20493,7 @@
+@@ -20489,7 +20570,7 @@
      invoke-virtual {p0, v2, v3}, Lcom/oneplus/camera/CameraImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
  
      .line 4355
@@ -114,7 +327,7 @@
      invoke-direct {p0, p2, p3}, Lcom/oneplus/camera/CameraImpl;->raiseCameraOpenFailed(IZ)V
  
      .line 4358
-@@ -20497,17 +20501,17 @@
+@@ -20497,17 +20578,17 @@
  
      sget-object v3, Lcom/oneplus/camera/Camera$State;->OPENING:Lcom/oneplus/camera/Camera$State;
  
@@ -135,7 +348,7 @@
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      new-instance v3, Ljava/lang/StringBuilder;
-@@ -20555,7 +20559,7 @@
+@@ -20555,7 +20636,7 @@
  
      move-result v2
  
@@ -144,7 +357,7 @@
  
      .line 4325
      sget-object v2, Lcom/oneplus/camera/Camera$State;->UNAVAILABLE:Lcom/oneplus/camera/Camera$State;
-@@ -20563,8 +20567,8 @@
+@@ -20563,8 +20644,8 @@
      invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
  
      .line 4333
@@ -155,7 +368,7 @@
      sget-object v3, Lcom/oneplus/camera/CameraImpl$30;->$SwitchMap$com$oneplus$camera$OperationState:[I
  
      sget-object v2, Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
-@@ -20581,23 +20585,23 @@
+@@ -20581,23 +20662,23 @@
  
      aget v2, v3, v2
  
@@ -184,7 +397,7 @@
  
      .line 4328
      sget-object v2, Lcom/oneplus/camera/CameraImpl;->EVENT_OPEN_CANCELLED:Lcom/oneplus/base/EventKey;
-@@ -20611,10 +20615,10 @@
+@@ -20611,10 +20692,10 @@
  
      invoke-direct {p0, v2}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
  
@@ -197,7 +410,7 @@
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      const-string v3, "onDeviceError() - Stop capture directly"
-@@ -20624,22 +20628,20 @@
+@@ -20624,22 +20705,20 @@
      .line 4338
      invoke-direct {p0, v6}, Lcom/oneplus/camera/CameraImpl;->onCaptureCompleted(Z)V
  
@@ -226,7 +439,7 @@
      .end packed-switch
  .end method
  
-@@ -20648,23 +20650,25 @@
+@@ -20648,23 +20727,25 @@
      .param p1, "camera"    # Landroid/hardware/camera2/CameraDevice;
  
      .prologue
@@ -255,7 +468,7 @@
  
      .line 4370
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
-@@ -20674,7 +20678,7 @@
+@@ -20674,7 +20755,7 @@
      invoke-static {v0, v1}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
  
      .line 4385
@@ -264,7 +477,7 @@
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      new-instance v1, Ljava/lang/StringBuilder;
-@@ -20731,14 +20735,14 @@
+@@ -20731,14 +20812,14 @@
  
      sget-object v1, Lcom/oneplus/camera/OperationState;->STARTING:Lcom/oneplus/camera/OperationState;
  
@@ -281,7 +494,7 @@
  
      .line 4401
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
-@@ -20755,12 +20759,12 @@
+@@ -20755,12 +20836,12 @@
      invoke-virtual {p0, v0, v1}, Lcom/oneplus/camera/CameraImpl;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
  
      .line 4406
@@ -297,7 +510,7 @@
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      new-instance v1, Ljava/lang/StringBuilder;
-@@ -20804,22 +20808,22 @@
+@@ -20804,22 +20885,22 @@
  
      move-result v0
  
@@ -324,7 +537,7 @@
  
      .line 4379
      sget-object v0, Lcom/oneplus/camera/CameraImpl;->EVENT_OPEN_CANCELLED:Lcom/oneplus/base/EventKey;
-@@ -20833,7 +20837,7 @@
+@@ -20833,7 +20914,7 @@
  
      invoke-direct {p0, v0}, Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
  
@@ -333,7 +546,7 @@
  .end method
  
  .method private onFirstPreviewFrameReceived()V
-@@ -25991,7 +25995,7 @@
+@@ -25991,7 +26072,7 @@
  
      invoke-virtual {p0, v2, v3}, Lcom/oneplus/camera/CameraImpl;->raise(Lcom/oneplus/base/EventKey;Lcom/oneplus/base/EventArgs;)V
      :try_end_5e
@@ -342,7 +555,7 @@
  
      .line 5663
      :goto_5e
-@@ -26037,7 +26041,7 @@
+@@ -26037,7 +26118,7 @@
      .line 5643
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_BokehCameraId:Ljava/lang/String;
  
@@ -351,7 +564,7 @@
  
      .line 5645
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
-@@ -26102,7 +26106,11 @@
+@@ -26102,7 +26183,11 @@
  
      sget-object v6, Lcom/oneplus/camera/CameraImpl;->DEVICE_CALLBACK_HANDLER:Landroid/os/Handler;
  
@@ -363,7 +576,7 @@
  
      move v1, v2
  
-@@ -26110,20 +26118,22 @@
+@@ -26110,20 +26195,22 @@
      goto :goto_5e
  
      .line 5649
@@ -390,7 +603,245 @@
  
      .line 5660
      .local v0, "ex":Ljava/lang/Throwable;
-@@ -43651,7 +43661,9 @@
+@@ -27954,7 +28041,7 @@
+     .line 6053
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_VideoSurface:Landroid/view/Surface;
+ 
+-    invoke-virtual {v0}, Landroid/view/Surface;->release()V
++    invoke-direct {p0,v0}, Lcom/oneplus/camera/CameraImpl;->releaseOrDeferFajitaResource(Ljava/lang/Object;)V
+ 
+     .line 6054
+     const/4 v0, 0x0
+@@ -33866,6 +33953,7 @@
+ 
+     .line 7552
+     :pswitch_39
++    invoke-direct/range {p0 .. p0}, Lcom/oneplus/camera/CameraImpl;->beginFajitaConfig()V
+     move-object/from16 v0, p0
+ 
+     iget-object v0, v0, Lcom/oneplus/camera/CameraImpl;->m_PreviewSize:Landroid/util/Size;
+@@ -36435,7 +36523,7 @@
+ 
+     move-object/from16 v2, v34
+ 
+-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    invoke-static {v0, v1, v2}, Lcom/oneplus/camera/FajitaApiCompat;->findVendorMode(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+ 
+     move-result-object v31
+ 
+@@ -37613,7 +37701,7 @@
+ 
+     move-object/from16 v2, v34
+ 
+-    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    invoke-static {v0, v1, v2}, Lcom/oneplus/camera/FajitaApiCompat;->findVendorMode(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+ 
+     move-result-object v31
+ 
+@@ -37820,6 +37908,11 @@
+     .registers 5
+ 
+     .prologue
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaSuppressedSession:Z
++    if-eqz v0,:fajita_current
++    const/4 v0,0x1
++    return v0
++    :fajita_current
+     const/4 v1, 0x0
+ 
+     .line 8120
+@@ -38003,6 +38096,11 @@
+     .registers 7
+ 
+     .prologue
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaSuppressedSession:Z
++    if-eqz v0,:fajita_current
++    const/4 v0,0x1
++    return v0
++    :fajita_current
+     .line 8161
+     :try_start_0
+     iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+@@ -38070,7 +38168,7 @@
+ 
+     move-result-object v5
+ 
+-    invoke-virtual {v2, v3, v4, v5}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
++    invoke-direct {p0, v2, v3, v4, v5}, Lcom/oneplus/camera/CameraImpl;->submitFajitaPreviewRequest(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
+     :try_end_39
+     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_39} :catch_3a
+ 
+@@ -38117,6 +38215,83 @@
+ 
+     goto :goto_27
+ .end method
++
++.method private submitFajitaPreviewRequest(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
++    .locals 8
++    sget-object v0, Lcom/oneplus/camera/Camera;->PROP_IS_TIME_LAPSE_MODE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0, v0}, Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++    invoke-virtual {v1, v0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :normal
++    iget-boolean v0, p0, Lcom/oneplus/camera/CameraImpl;->m_IsRecordingMode:Z
++    if-eqz v0, :normal
++    iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_MediaRecorder:Landroid/media/MediaRecorder;
++    if-eqz v0, :normal
++    sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {p2, v0}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0, Landroid/util/Range;
++    if-eqz v0, :normal
++    invoke-virtual {v0}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
++    move-result-object v1
++    check-cast v1, Ljava/lang/Integer;
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++    move-result v1
++    const/16 v2, 0x1e
++    if-ne v1, v2, :normal
++    invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
++    move-result-object v1
++    check-cast v1, Ljava/lang/Integer;
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++    move-result v1
++    if-ne v1, v2, :normal
++    iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_VideoSurface:Landroid/view/Surface;
++    if-eqz v0, :normal
++    iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewSurface:Landroid/view/Surface;
++    if-eqz v1, :normal
++    invoke-virtual {p2}, Landroid/hardware/camera2/CaptureRequest;->getTargets()Ljava/util/Collection;
++    move-result-object v2
++    invoke-interface {v2, v0}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3, :normal
++    invoke-interface {v2, v1}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3, :normal
++    iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
++    invoke-virtual {v1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->removeTarget(Landroid/view/Surface;)V
++    :try_start
++    invoke-virtual {v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    move-result-object v2
++    :try_end
++    .catchall {:try_start .. :try_end} :restore
++    invoke-virtual {v1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
++    new-instance v3, Ljava/util/ArrayList;
++    const/4 v4, 0x6
++    invoke-direct {v3, v4}, Ljava/util/ArrayList;-><init>(I)V
++    invoke-interface {v3, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++    const/4 v4, 0x5
++    :loop
++    invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++    add-int/lit8 v4, v4, -0x1
++    if-gtz v4, :loop
++    invoke-virtual {p1, v3, p3, p4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
++    move-result v5
++    const-string v6, "FajitaApiCompat"
++    const-string v7, "Timelapse 1/6 recorder-target repeating burst submitted"
++    invoke-static {v6, v7}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    return v5
++    :restore
++    move-exception v2
++    invoke-virtual {v1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
++    throw v2
++    :normal
++    invoke-virtual {p1, p2, p3, p4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
++    move-result v0
++    return v0
++.end method
++
+ 
+ .method private stopCaptureInternal(Z)V
+     .registers 22
+@@ -39236,6 +39411,13 @@
+     const/4 v8, 0x0
+ 
+     const/4 v5, 0x1
++    iget-boolean v7,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaSuppressedSession:Z
++    if-eqz v7,:fajita_normal_stop
++    const-string v7,"FajitaSession"
++    const-string v9,"Retire obsolete unstarted session without EOS or abort"
++    invoke-static {v7,v9},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    goto/16 :goto_e6
++    :fajita_normal_stop
+ 
+     .line 8544
+     iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
+@@ -39573,6 +39755,13 @@
+     .line 8724
+     iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
+ 
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->deferFajitaSessionClose()Z
++    move-result v9
++    if-eqz v9,:fajita_normal_close
++    const/4 v7,0x1
++    iput-boolean v7,p0,Lcom/oneplus/camera/CameraImpl;->m_IsCaptureSessionClosed:Z
++    goto :fajita_close_done
++    :fajita_normal_close
+     invoke-virtual {v7}, Landroid/hardware/camera2/CameraCaptureSession;->close()V
+ 
+     .line 8728
+@@ -39610,6 +39799,7 @@
+     invoke-static {v7, v9}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 8737
++    :fajita_close_done
+     monitor-exit v8
+     :try_end_11b
+     .catchall {:try_start_eb .. :try_end_11b} :catchall_18b
+@@ -40419,7 +40609,7 @@
+ .end method
+ 
+ .method private updateAecSettled(Landroid/hardware/camera2/CaptureResult;)Z
+-    .registers 5
++    .registers 7
+     .param p1, "result"    # Landroid/hardware/camera2/CaptureResult;
+ 
+     .prologue
+@@ -40430,9 +40620,38 @@
+     .line 9889
+     sget-object v0, Lcom/oneplus/camera/CameraImpl;->KEY_IS_AEC_SETTLED:Landroid/hardware/camera2/CaptureResult$Key;
+ 
+-    invoke-static {p1, v0, v1}, Lcom/oneplus/camera/CameraUtils;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;I)I
+-
++    const/4 v3, -0x1
++    invoke-static {p1, v0, v3}, Lcom/oneplus/camera/CameraUtils;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;I)I
+     move-result v0
++    if-ne v0, v3, :fajita_aec_done
++    sget-object v0, Lcom/oneplus/camera/CameraImpl;->KEY_META_DATA_AEC_SETTLED:Landroid/hardware/camera2/CaptureResult$Key;
++    invoke-static {p1, v0, v3}, Lcom/oneplus/camera/CameraUtils;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;B)B
++    move-result v0
++    if-eq v0, v3, :fajita_standard_ae
++    const-string v4, "OEM AecSettled fallback"
++    goto :fajita_aec_log
++    :fajita_standard_ae
++    sget-object v0, Landroid/hardware/camera2/CaptureResult;->CONTROL_AE_STATE:Landroid/hardware/camera2/CaptureResult$Key;
++    invoke-static {p1, v0, v3}, Lcom/oneplus/camera/CameraUtils;->get(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;I)I
++    move-result v0
++    const/4 v3, 0x2
++    if-eq v0, v3, :fajita_ae_stable
++    const/4 v3, 0x3
++    if-eq v0, v3, :fajita_ae_stable
++    const/4 v0, 0x0
++    goto :fajita_ae_mapped
++    :fajita_ae_stable
++    const/4 v0, 0x1
++    :fajita_ae_mapped
++    const-string v4, "CONTROL_AE_STATE fallback"
++    :fajita_aec_log
++    sget-boolean v3, Lcom/oneplus/camera/CameraImpl;->sFajitaAecFallbackLogged:Z
++    if-nez v3, :fajita_aec_done
++    const/4 v3, 0x1
++    sput-boolean v3, Lcom/oneplus/camera/CameraImpl;->sFajitaAecFallbackLogged:Z
++    const-string v3, "FajitaApiCompat"
++    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :fajita_aec_done
+ 
+     packed-switch v0, :pswitch_data_12
+ 
+@@ -43651,7 +43870,9 @@
  
      move-result v1
  
@@ -401,7 +852,7 @@
  
      .line 9790
      iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewSize:Landroid/util/Size;
-@@ -43670,7 +43682,6 @@
+@@ -43670,7 +43891,6 @@
      return-void
  
      .line 9793
@@ -409,3 +860,235 @@
      invoke-static {p1}, Lcom/oneplus/util/AspectRatio;->get(Landroid/util/Size;)Lcom/oneplus/util/AspectRatio;
  
      move-result-object v0
+@@ -47855,3 +48075,231 @@
+ 
+     return v0
+ .end method
++
++.method private selectFajita60Mode(I)I
++    .locals 6
++    const v0,0xf010
++    if-ne p1,v0,:done
++    iget v0,p0,Lcom/oneplus/camera/CameraImpl;->m_VideoCaptureRate:I
++    const/16 v1,0x3c
++    if-ne v0,v1,:done
++    const-string v0,"0"
++    iget-object v1,p0,Lcom/oneplus/camera/CameraImpl;->m_Id:Ljava/lang/String;
++    invoke-virtual {v0,v1},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0,:done
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_VideoSize:Landroid/util/Size;
++    if-eqz v0,:done
++    invoke-virtual {v0},Landroid/util/Size;->getWidth()I
++    move-result v1
++    const/16 v2,1920
++    if-eq v1,v2,:hd
++    const/16 v2,3840
++    if-ne v1,v2,:done
++    invoke-virtual {v0},Landroid/util/Size;->getHeight()I
++    move-result v1
++    const/16 v2,2160
++    if-ne v1,v2,:done
++    goto :table
++    :hd
++    invoke-virtual {v0},Landroid/util/Size;->getHeight()I
++    move-result v1
++    const/16 v2,1080
++    if-ne v1,v2,:done
++    :table
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_SensorModeTable:[I
++    if-eqz v0,:done
++    array-length v1,v0
++    const/16 v2,0x23
++    if-ne v1,v2,:done
++    const/4 v1,0x1
++    aget v2,v0,v1
++    const/4 v3,0x3
++    if-ne v2,v3,:done
++    const/16 v1,17
++    aget v2,v0,v1
++    const/16 v3,4656
++    if-ne v2,v3,:done
++    const/16 v1,18
++    aget v2,v0,v1
++    const/16 v3,2616
++    if-ne v2,v3,:done
++    const/16 v1,19
++    aget v2,v0,v1
++    const/16 v3,60
++    if-ne v2,v3,:done
++    const-string v0,"FajitaApiCompat"
++    const-string v1,"60fps sensor mode 5 (stock encoded index 6)"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const v0,0x6f010
++    return v0
++    :done
++    return p1
++.end method
++
++.method static noteFajitaModeChange(Lcom/oneplus/camera/Camera;)V
++    .locals 4
++    instance-of v0,p0,Lcom/oneplus/camera/CameraImpl;
++    if-eqz v0,:done
++    check-cast p0,Lcom/oneplus/camera/CameraImpl;
++    iget v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeGeneration:I
++    add-int/lit8 v0,v0,0x1
++    iput v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeGeneration:I
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v0
++    const-wide/16 v2,1500
++    add-long/2addr v0,v2
++    iput-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    :done
++    return-void
++.end method
++.method private deferFajitaSessionClose()Z
++    .locals 6
++    iget-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    cmp-long v4,v0,v2
++    if-ltz v4,:no
++    const-wide/16 v0,0x0
++    iput-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
++    sget-object v1,Lcom/oneplus/camera/Camera$State;->OPENED:Lcom/oneplus/camera/Camera$State;
++    if-ne v0,v1,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsVideoRecordingStarted:Z
++    if-nez v0,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
++    if-nez v0,:no
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:no
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++    if-nez v0,:no
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
++    if-eqz v0,:no
++    new-instance v1,Ljava/util/ArrayList;
++    invoke-direct {v1},Ljava/util/ArrayList;-><init>()V
++    iput-object v1,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredResources:Ljava/util/ArrayList;
++    iput-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++    new-instance v1,Lcom/oneplus/camera/FajitaSessionExpiry;
++    invoke-direct {v1,p0,v0},Lcom/oneplus/camera/FajitaSessionExpiry;-><init>(Lcom/oneplus/camera/CameraImpl;Landroid/hardware/camera2/CameraCaptureSession;)V
++    invoke-virtual {p0},Lcom/oneplus/camera/CameraImpl;->getHandler()Landroid/os/Handler;
++    move-result-object v2
++    const-wide/16 v3,3000
++    invoke-virtual {v2,v1,v3,v4},Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    move-result v1
++    if-eqz v1,:cancel
++    const-string v0,"FajitaSession"
++    const-string v1,"Defer old session close to public createCaptureSession"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :cancel
++    const/4 v0,0x0
++    iput-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++    iput-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredResources:Ljava/util/ArrayList;
++    :no
++    const/4 v0,0x0
++    return v0
++.end method
++.method private releaseOrDeferFajitaResource(Ljava/lang/Object;)V
++    .locals 2
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredResources:Ljava/util/ArrayList;
++    if-eqz v0,:release
++    invoke-virtual {v0,p1},Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++    return-void
++    :release
++    invoke-static {p1},Lcom/oneplus/camera/CameraImpl;->releaseFajitaResource(Ljava/lang/Object;)V
++    return-void
++.end method
++.method private static releaseFajitaResource(Ljava/lang/Object;)V
++    .locals 1
++    instance-of v0,p0,Landroid/view/Surface;
++    if-eqz v0,:reader
++    check-cast p0,Landroid/view/Surface;
++    invoke-virtual {p0},Landroid/view/Surface;->release()V
++    return-void
++    :reader
++    instance-of v0,p0,Landroid/media/ImageReader;
++    if-eqz v0,:done
++    check-cast p0,Landroid/media/ImageReader;
++    invoke-virtual {p0},Landroid/media/ImageReader;->close()V
++    :done
++    return-void
++.end method
++.method private finishFajitaReplacement()V
++    .locals 3
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredResources:Ljava/util/ArrayList;
++    const/4 v1,0x0
++    iput-object v1,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredResources:Ljava/util/ArrayList;
++    iput-object v1,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++    if-eqz v0,:done
++    invoke-virtual {v0},Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
++    move-result-object v0
++    :loop
++    invoke-interface {v0},Ljava/util/Iterator;->hasNext()Z
++    move-result v1
++    if-eqz v1,:logged
++    invoke-interface {v0},Ljava/util/Iterator;->next()Ljava/lang/Object;
++    move-result-object v1
++    :try_start
++    invoke-static {v1},Lcom/oneplus/camera/CameraImpl;->releaseFajitaResource(Ljava/lang/Object;)V
++    :try_end
++    .catch Ljava/lang/RuntimeException; {:try_start .. :try_end} :failed
++    goto :loop
++    :failed
++    move-exception v1
++    goto :loop
++    :logged
++    const-string v0,"FajitaSession"
++    const-string v1,"Retired resources released after configuration/device close"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :done
++    return-void
++.end method
++.method final expireFajitaReplacement(Landroid/hardware/camera2/CameraCaptureSession;)V
++    .locals 2
++    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaDeferredSession:Landroid/hardware/camera2/CameraCaptureSession;
++    if-ne v0,p1,:done
++    const-string v0,"FajitaSession"
++    const-string v1,"Replacement expired; close device and retire resources"
++    invoke-static {v0,v1},Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-direct {p0},Lcom/oneplus/camera/CameraImpl;->closeInternal()V
++    sget-object v0,Lcom/oneplus/camera/Camera$State;->CLOSED:Lcom/oneplus/camera/Camera$State;
++    invoke-direct {p0,v0},Lcom/oneplus/camera/CameraImpl;->changeState(Lcom/oneplus/camera/Camera$State;)Lcom/oneplus/camera/Camera$State;
++    :done
++    return-void
++.end method
++
++.method private beginFajitaConfig()V
++    .locals 1
++    iget v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeGeneration:I
++    iput v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaConfigGeneration:I
++    const/4 v0,0x0
++    iput-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaSuppressedSession:Z
++    return-void
++.end method
++.method private suppressFajitaObsoleteConfig()Z
++    .locals 2
++    iget v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeGeneration:I
++    iget v1,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaConfigGeneration:I
++    if-eq v0,v1,:current
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:current
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsVideoRecordingStarted:Z
++    if-nez v0,:current
++    const/4 v0,0x1
++    iput-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaSuppressedSession:Z
++    const-string v0,"FajitaSession"
++    const-string v1,"Suppress obsolete in-flight configuration before repeating requests"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :current
++    const/4 v0,0x0
++    return v0
++.end method
