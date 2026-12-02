@@ -1,6 +1,6 @@
 {
   "input_sha256": "901e367d7bc5a98b9f4c7cb9c2672168266c1fbe9eaa1263ee9231f23c98ed9b",
-  "output_sha256": "0624a29a1ad554a859aca79ab124db43652145b9943d533ff5813f3bd2b3311b",
+  "output_sha256": "89aae26b41b99353ddfaab90a4c9a1cdff7e847def5971d7d3e7d18836479daf",
   "files": [
     {
       "path": "com/oneplus/camera/CameraActivity$48.smali",
@@ -14,7 +14,7 @@
       "path": "com/oneplus/camera/CameraActivity.smali",
       "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.CameraActivity.smali.patch",
       "input_sha256": "321d811b279a0a84d2e3f13eaf3be2c0a8cb094d3d33d18eb698826566fe9d1c",
-      "output_sha256": "ff2813e70f1b22ddc716353111d7f066d3766553394b5c031b98914dc7c8fc96",
+      "output_sha256": "1d2c453e3247624cef1863b08f30bc7e4b33456deb71d716ca8b78a9ac7ba2f4",
       "new": false,
       "remove": false
     },
@@ -22,7 +22,7 @@
       "path": "com/oneplus/camera/CameraImpl.smali",
       "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.CameraImpl.smali.patch",
       "input_sha256": "bc193a46722eb0f63535687f2bcab02dfbb142f6e8a98b07fd44c8bf11298cc6",
-      "output_sha256": "e043e1e89b7d1d69a19edea5d7a5fa7e0a1552bf88db215414bcf84552f67ddd",
+      "output_sha256": "1685ec2161226a75e269507afb8fab948903bfa2e5d85f722616e7ae6dc90a5a",
       "new": false,
       "remove": false
     },
@@ -38,7 +38,7 @@
       "path": "com/oneplus/camera/FajitaApiCompat.smali",
       "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.FajitaApiCompat.smali.patch",
       "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "output_sha256": "d2fd26204956ad514f404c40b76a9028a220216daf4328d64d5c65c505604856",
+      "output_sha256": "eb7c525a1ae8f657a6604facf72ad4b3e9c858a7d055d3ab80b4034fae9d7edd",
       "new": true,
       "remove": false
     },
@@ -62,7 +62,7 @@
       "path": "com/oneplus/camera/IdentityClient.smali",
       "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.IdentityClient.smali.patch",
       "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "output_sha256": "b51a4f5bc834b4583aeac21dc7a16a6c1181389dc9510ec231924a302add7b75",
+      "output_sha256": "ee31c0843c8da4a6d8f9534db1a588221f2cc713d86ae94c081bb6b2f8fe71b9",
       "new": true,
       "remove": false
     },
@@ -95,6 +95,38 @@
       "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.ui.KeyEventArgs.smali.patch",
       "input_sha256": "07de5e32afd68b9d2df2a399ed6f68fa1f00367ce3ad5187a978a3583e6535fe",
       "output_sha256": "befd3ef002684295d7f4c2911e51360605fa572a69292d7806f8b7a26822db82",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/CameraServiceProxy.smali",
+      "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.CameraServiceProxy.smali.patch",
+      "input_sha256": "ba8fc06e4ba7f93fb9a90083d86c45710c1ca89520fd01ce78db8d4530b5cf7a",
+      "output_sha256": "67d526b8700b9004f22a530375c82ac2ad5a98b344a6c3c732577c4badfe46f7",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/CameraServiceProxy$6.smali",
+      "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.CameraServiceProxy$6.smali.patch",
+      "input_sha256": "49bf438e7e2bb916750c8f3e0d2c51ec974a1415e65bd2ab061c1034261b952c",
+      "output_sha256": "b0f460affe2bf9528936819d8cb79cfe38397a6c0cc1a2f6308a6aedcb0f3ae6",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/CameraDeviceManagerImpl.smali",
+      "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.CameraDeviceManagerImpl.smali.patch",
+      "input_sha256": "a5013eaa09e4a1357706cef442f0a1279a0f8649056422755e7c1dd41b233dad",
+      "new": false,
+      "remove": false,
+      "output_sha256": "c23f4b9e7e04c03d386015bc0c4706d382339cf4bff6668b45ed4d78cc3a98f3"
+    },
+    {
+      "path": "com/oneplus/camera/scene/SceneManagerImpl.smali",
+      "patch": "patches/smali/OnePlusCamera/classes32/com.oneplus.camera.scene.SceneManagerImpl.smali.patch",
+      "input_sha256": "c739ee700d47fec30d1bec247cbb3a240c20cbea2faf242bb153f1ed330937ed",
+      "output_sha256": "12ba02569844a31e751fce420a3abcaf82d547f50391b12eb6fcc00f0f743d35",
       "new": false,
       "remove": false
     }

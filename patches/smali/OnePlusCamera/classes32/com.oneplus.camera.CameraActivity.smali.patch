@@ -55,7 +55,20 @@
      .line 2572
      invoke-super {p0, p1}, Lcom/oneplus/camera/BaseCameraActivity;->dispatchTouchEvent(Landroid/view/MotionEvent;)Z
      :try_end_69
-@@ -31361,3 +31379,49 @@
+@@ -22816,6 +22834,12 @@
+ 
+     iget-object v11, v0, Lcom/oneplus/camera/CameraActivity;->TAG:Ljava/lang/String;
+ 
++    # Initial empty list is transient while the device manager retries.
++    if-nez v2,:fajita_real_camera_loss
++    const-string v12,"Waiting for camera provider enumeration"
++    invoke-static {v11,v12},Lcom/oneplus/base/Log;->v(Ljava/lang/String;Ljava/lang/String;)V
++    goto/16 :goto_118
++    :fajita_real_camera_loss
+     const-string v12, "onAvailableCamerasChanged() - Empty camera list"
+ 
+     invoke-static {v11, v12}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;)V
+@@ -31361,3 +31385,49 @@
      .line 8200
      return-object v0
  .end method

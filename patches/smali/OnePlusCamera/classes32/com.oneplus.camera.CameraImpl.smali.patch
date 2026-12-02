@@ -860,7 +860,7 @@
      invoke-static {p1}, Lcom/oneplus/util/AspectRatio;->get(Landroid/util/Size;)Lcom/oneplus/util/AspectRatio;
  
      move-result-object v0
-@@ -47855,3 +48075,231 @@
+@@ -47855,3 +48075,243 @@
  
      return v0
  .end method
@@ -951,6 +951,18 @@
 +    if-ltz v4,:no
 +    const-wide/16 v0,0x0
 +    iput-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    # Front CamX pipelines can retain stale native work across an in-place replacement.
++    # Use the normal close/wait path for front mode changes; preserve rear handoff.
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->PROP_LENS_FACING:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/Camera$LensFacing;->FRONT:Lcom/oneplus/camera/Camera$LensFacing;
++    if-ne v0,v1,:fajita_rear_handoff
++    const-string v0,"FajitaSession"
++    const-string v1,"Front mode change: explicit session close"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    goto :no
++    :fajita_rear_handoff
 +    iget-object v0,p0,Lcom/oneplus/camera/CameraImpl;->m_State:Lcom/oneplus/camera/Camera$State;
 +    sget-object v1,Lcom/oneplus/camera/Camera$State;->OPENED:Lcom/oneplus/camera/Camera$State;
 +    if-ne v0,v1,:no

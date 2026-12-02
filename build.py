@@ -97,6 +97,7 @@ def package(staging,output):
         for line in rom_required.read_text(encoding="utf8").splitlines():
             p,h=line.split()
             require(len(h)==64 and "system/"+p not in items,"Redundant or invalid ROM dependency: "+p)
+    require("broker.jar" not in items,"Legacy standalone broker payload")
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
     require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
     require("system/etc/permissions/opcamera-library.xml" not in items,"Unexpected extra framework registration")
@@ -146,6 +147,11 @@ def stock_apk(stock, dest, cfg, tools, key, pw, work, alias="opcamera"):
             data=verify_input(stock,source["stock_path"],source["sha256"]).read_bytes()
             require(sha(data)==cfg["entries"][name],"Stock DSP asset mismatch: "+name)
             z.writestr(name,data)
+        if cfg.get("embed_broker"):
+            for name,data in broker_entries(stock,tools,work).items():
+                require(name not in z.namelist(),"Duplicate embedded broker DEX: "+name)
+                require(sha(data)==cfg["entries"][name],"Embedded broker DEX mismatch: "+name)
+                z.writestr(name,data,compress_type=zipfile.ZIP_DEFLATED)
     tc.run(tools["align"],"-P","16","-f","4",unsigned,aligned)
     dest.parent.mkdir(parents=True,exist_ok=True)
     tc.run(*tools["apksigner"],"sign","--ks",key,"--ks-key-alias",alias,
@@ -173,7 +179,7 @@ def stage_files(stock, staging):
         write(staging/destination,data)
 
 
-def build_broker(stock, staging, tools, work):
+def broker_entries(stock, tools, work):
     meta=read_json(ROOT/"patches/smali/IdentityBroker/classes/metadata.json")
     folder=work/"broker-smali";folder.mkdir()
     for edit in meta["files"]:
@@ -186,8 +192,9 @@ def build_broker(stock, staging, tools, work):
     output=work/"broker.dex"
     tc.run(tools["java"],"-cp",tools["smali"],"com.android.tools.smali.smali.Main","assemble",folder,"-o",output)
     require(tc.filehash(output)==meta["output_sha256"],"Broker DEX mismatch")
-    with zipfile.ZipFile(stock/"OnePlusCamera.apk") as src,zipfile.ZipFile(staging/"broker.jar","w",compression=zipfile.ZIP_DEFLATED) as dst:
-        dst.writestr("classes.dex",output.read_bytes());dst.writestr("classes2.dex",src.read("classes5.dex"));dst.writestr("classes3.dex",src.read("classes26.dex"))
+    camera=next(cfg for cfg in APKS.values() if cfg["stock_path"]=="OnePlusCamera.apk")
+    with zipfile.ZipFile(verify_input(stock,camera["stock_path"],camera["sha256"])) as src:
+        return {"classes2.dex":output.read_bytes(),"classes3.dex":src.read("classes5.dex"),"classes4.dex":src.read("classes26.dex")}
 
 
 def main():
@@ -251,10 +258,10 @@ def main():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
         if not release.read_metadata()["version"]:
             prop=staging/"module.prop";prop.write_text(prop.read_text("utf8").replace("version=\n","version=dev\n").replace("versionCode=0\n","versionCode=1\n"),"utf8",newline="\n")
-        build_broker(stock,staging,tools,work)
-        apkhash=tc.filehash(staging/"OnePlusCamera.apk")
+        apkhash=tc.filehash(staging/"system/app/OnePlusCamera/OnePlusCamera.apk")
+        servicehash=tc.filehash(staging/"system/app/OnePlusCameraService/OnePlusCameraService.apk")
         for name in ("boot-status.sh","identity-supervisor.sh"):
-            f=staging/name;f.write_text(f.read_text("utf8").replace("@APK_SHA256@",apkhash),"utf8",newline="\n")
+            f=staging/name;f.write_text(f.read_text("utf8").replace("@APK_SHA256@",apkhash).replace("@SERVICE_APK_SHA256@",servicehash),"utf8",newline="\n")
         package(staging,output.resolve())
 
 

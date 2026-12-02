@@ -1,0 +1,11 @@
+--- a/com/oneplus/camera/scene/SceneManagerImpl.smali
++++ b/com/oneplus/camera/scene/SceneManagerImpl.smali
+@@ -87,7 +87,7 @@
+     .line 35
+     const-string v0, "SceneModeVisible"
+ 
+-    const/4 v1, 0x0
++    const/4 v1, 0x1
+ 
+     invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 

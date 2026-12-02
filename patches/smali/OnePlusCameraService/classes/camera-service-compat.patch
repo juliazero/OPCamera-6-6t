@@ -1,0 +1,647 @@
+--- a/com/oneplus/camera/service/CameraService.smali
++++ b/com/oneplus/camera/service/CameraService.smali
+@@ -1732,417 +1732,83 @@
+ .end method
+ 
+ .method private handleAsyncMessage(Landroid/os/Message;)Z
+-    .registers 9
+-
+-    .line 490
+-    iget v0, p1, Landroid/os/Message;->what:I
+-
+-    const-string v1, "OwnerId"
+-
+-    const/4 v2, 0x0
+-
+-    const/4 v3, 0x0
+-
+-    const/4 v4, 0x1
+-
+-    sparse-switch v0, :sswitch_data_f0
+-
+-    return v3
+-
+-    .line 575
+-    :sswitch_b
+-    iget p1, p1, Landroid/os/Message;->arg1:I
+-
+-    if-nez p1, :cond_10
+-
+-    move v3, v4
+-
+-    :cond_10
+-    invoke-direct {p0, v3}, Lcom/oneplus/camera/service/CameraService;->setBacklightBrightnessFile(Z)Z
+-
+-    goto/16 :goto_ee
+-
+-    .line 504
+-    :sswitch_15
+-    iget v0, p1, Landroid/os/Message;->arg1:I
+-
+-    invoke-direct {p0, v0}, Lcom/oneplus/camera/service/CameraService;->checkSupportedState(I)Z
+-
++    .locals 1
++    const/4 v0,0x0
++    return v0
++.end method
++
++.method private handleMessage(Landroid/os/Message;)Z
++    .locals 6
++    # The signature permission gates bind; Messenger supplies the actual sender UID.
++    iget v0,p1,Landroid/os/Message;->sendingUid:I
++    const/16 v1,0x2710
++    if-lt v0,v1,:reject
++    invoke-virtual {p0},Lcom/oneplus/camera/service/CameraService;->getPackageManager()Landroid/content/pm/PackageManager;
++    move-result-object v1
++    invoke-virtual {v1,v0},Landroid/content/pm/PackageManager;->getPackagesForUid(I)[Ljava/lang/String;
++    move-result-object v2
++    if-eqz v2,:reject
++    array-length v3,v2
++    const/4 v4,0x1
++    if-ne v3,v4,:reject
++    const/4 v3,0x0
++    aget-object v2,v2,v3
++    const-string v3,"com.oneplus.camera"
++    invoke-virtual {v3,v2},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2,:reject
++    invoke-virtual {p0},Lcom/oneplus/camera/service/CameraService;->getPackageName()Ljava/lang/String;
++    move-result-object v2
++    invoke-virtual {v1,v2,v3},Landroid/content/pm/PackageManager;->checkSignatures(Ljava/lang/String;Ljava/lang/String;)I
++    move-result v1
++    if-nez v1,:reject
++    iget v0,p1,Landroid/os/Message;->what:I
++    const v1,0x4f504301
++    if-ne v0,v1,:fajita_capability
++    invoke-direct {p0,p1},Lcom/oneplus/camera/service/CameraService;->replyBatteryTemperature(Landroid/os/Message;)Z
+     move-result v0
+-
+-    .line 507
+-    :try_start_1b
+-    iget v1, p1, Landroid/os/Message;->arg1:I
+-
+-    const v5, -0x133a1c
+-
+-    const/16 v6, 0x7530
+-
+-    if-eq v1, v6, :cond_38
+-
+-    const/16 v6, 0x7594
+-
+-    if-eq v1, v6, :cond_2a
+-
+-    goto/16 :goto_ee
+-
+-    .line 513
+-    :cond_2a
+-    iget-object p1, p1, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    if-eqz v0, :cond_2f
+-
+-    move v3, v4
+-
+-    :cond_2f
+-    invoke-static {v2, v5, v6, v3}, Landroid/os/Message;->obtain(Landroid/os/Handler;III)Landroid/os/Message;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {p1, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
+-
+-    goto/16 :goto_ee
+-
+-    .line 510
+-    :cond_38
+-    iget-object p1, p1, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    if-eqz v0, :cond_3d
+-
+-    move v3, v4
+-
+-    :cond_3d
+-    invoke-static {v2, v5, v6, v3}, Landroid/os/Message;->obtain(Landroid/os/Handler;III)Landroid/os/Message;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {p1, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
+-    :try_end_44
+-    .catch Ljava/lang/Throwable; {:try_start_1b .. :try_end_44} :catch_46
+-
+-    goto/16 :goto_ee
+-
+-    :catch_46
+-    move-exception p1
+-
+-    .line 519
+-    sget-object v0, Lcom/oneplus/camera/service/CameraService;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "handleAsyncMessage() - Error when send reply of supported state"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 520
+-    invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
+-
+-    goto/16 :goto_ee
+-
+-    .line 495
+-    :sswitch_53
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->checkAutoBrightnessOwnerTimeout()V
+-
+-    goto/16 :goto_ee
+-
+-    .line 501
+-    :sswitch_58
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->checkHBMOwnerTimeout()V
+-
+-    goto/16 :goto_ee
+-
+-    .line 579
+-    :sswitch_5d
+-    iget p1, p1, Landroid/os/Message;->arg1:I
+-
+-    if-ne p1, v4, :cond_62
+-
+-    move v3, v4
+-
+-    :cond_62
+-    invoke-direct {p0, v3}, Lcom/oneplus/camera/service/CameraService;->torchFlashByFile(Z)Z
+-
+-    goto/16 :goto_ee
+-
+-    .line 533
+-    :sswitch_67
+-    invoke-static {}, Lcom/oneplus/camera/service/AssertiveDisplay;->isADSupported()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_75
+-
+-    .line 535
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->TAG:Ljava/lang/String;
+-
+-    const-string v0, "Assertive display is not supported"
+-
+-    invoke-static {p1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    return v4
+-
+-    .line 539
+-    :cond_75
+-    iget v0, p1, Landroid/os/Message;->arg1:I
+-
+-    if-ne v0, v4, :cond_7a
+-
+-    move v3, v4
+-
+-    .line 540
+-    :cond_7a
+-    invoke-direct {p0, p1, v3}, Lcom/oneplus/camera/service/CameraService;->addRemoteBinderToArray(Landroid/os/Message;Z)V
+-
+-    .line 541
+-    sget-object v0, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    const v1, -0x133aa8
+-
+-    invoke-virtual {v0, v1}, Landroid/os/Handler;->hasMessages(I)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_ee
+-
+-    invoke-static {v3}, Lcom/oneplus/camera/service/AssertiveDisplay;->toggleAssertiveDisplay(Z)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_ee
+-
+-    .line 543
+-    iget v0, p1, Landroid/os/Message;->arg2:I
+-
+-    const/4 v1, 0x5
+-
+-    if-ge v0, v1, :cond_ee
+-
+-    .line 545
+-    invoke-static {}, Landroid/os/Message;->obtain()Landroid/os/Message;
+-
+-    move-result-object v0
+-
+-    .line 546
+-    invoke-virtual {v0, p1}, Landroid/os/Message;->copyFrom(Landroid/os/Message;)V
+-
+-    .line 547
+-    iget p1, v0, Landroid/os/Message;->arg2:I
+-
+-    add-int/2addr p1, v4
+-
+-    iput p1, v0, Landroid/os/Message;->arg2:I
+-
+-    .line 548
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    const-wide/16 v1, 0x190
+-
+-    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
+-
+-    goto :goto_ee
+-
+-    .line 555
+-    :sswitch_a7
+-    iget v0, p1, Landroid/os/Message;->arg1:I
+-
+-    if-ne v0, v4, :cond_ac
+-
+-    move v3, v4
+-
+-    .line 556
+-    :cond_ac
+-    iget-object v0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+-
+-    check-cast v0, Landroid/os/Bundle;
+-
+-    if-eqz v0, :cond_b6
+-
+-    .line 557
+-    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+-
++    return v0
++    :fajita_capability
++    const v1,-0x1339ea
++    if-ne v0,v1,:unsupported
++    iget v0,p1,Landroid/os/Message;->arg1:I
++    const/16 v1,0x7530
++    if-eq v0,v1,:reply
++    const/16 v1,0x7594
++    if-ne v0,v1,:unsupported
++    :reply
++    iget-object v1,p1,Landroid/os/Message;->replyTo:Landroid/os/Messenger;
++    if-eqz v1,:reject
++    const/4 v2,0x0
++    const v3,-0x133a1c
++    # Direct OEM display/torch hardware operations are not supported on AOSP.
++    invoke-static {v2,v3,v0,v2},Landroid/os/Message;->obtain(Landroid/os/Handler;III)Landroid/os/Message;
+     move-result-object v2
+-
+-    .line 558
+-    :cond_b6
+-    invoke-direct {p0, p1, v3}, Lcom/oneplus/camera/service/CameraService;->addRemoteBinderToArray(Landroid/os/Message;Z)V
+-
+-    .line 559
+-    invoke-direct {p0, v3, v2}, Lcom/oneplus/camera/service/CameraService;->setAutoBrightnessAdjustment(ZLjava/lang/String;)V
+-
+-    goto :goto_ee
+-
+-    .line 565
+-    :sswitch_bd
+-    iget v0, p1, Landroid/os/Message;->arg1:I
+-
+-    if-ne v0, v4, :cond_c2
+-
+-    move v3, v4
+-
+-    .line 566
+-    :cond_c2
+-    iget-object v0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+-
+-    check-cast v0, Landroid/os/Bundle;
+-
+-    if-eqz v0, :cond_cc
+-
+-    .line 567
+-    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 568
+-    :cond_cc
+-    invoke-direct {p0, p1, v3}, Lcom/oneplus/camera/service/CameraService;->addRemoteBinderToArray(Landroid/os/Message;Z)V
+-
+-    .line 569
+-    invoke-direct {p0, v3, v2}, Lcom/oneplus/camera/service/CameraService;->setHBM(ZLjava/lang/String;)V
+-
+-    goto :goto_ee
+-
+-    .line 529
+-    :sswitch_d3
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->resetNNEngine()V
+-
+-    goto :goto_ee
+-
+-    .line 572
+-    :sswitch_d7
+-    iget p1, p1, Landroid/os/Message;->arg1:I
+-
+-    invoke-direct {p0, p1}, Lcom/oneplus/camera/service/CameraService;->toggleND8ByFile(I)V
+-
+-    goto :goto_ee
+-
+-    .line 524
+-    :sswitch_dd
+-    iget-object v0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+-
+-    check-cast v0, Landroid/os/Bundle;
+-
+-    if-eqz v0, :cond_e9
+-
+-    const-string v1, "PackageNames"
+-
+-    .line 525
+-    invoke-virtual {v0, v1}, Landroid/os/Bundle;->getStringArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
+-
+-    move-result-object v2
+-
+-    .line 526
+-    :cond_e9
+-    iget-object p1, p1, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    invoke-direct {p0, p1, v2}, Lcom/oneplus/camera/service/CameraService;->forceStopBackgroundProcesses(Landroid/os/Messenger;Ljava/util/List;)V
+-
+-    :cond_ee
+-    :goto_ee
+-    return v4
+-
+-    nop
+-
+-    :sswitch_data_f0
+-    .sparse-switch
+-        -0x1341c4 -> :sswitch_dd
+-        -0x1341b0 -> :sswitch_d7
+-        -0x133dc8 -> :sswitch_d3
+-        -0x133b70 -> :sswitch_bd
+-        -0x133b0c -> :sswitch_a7
+-        -0x133aa8 -> :sswitch_67
+-        -0x133a44 -> :sswitch_5d
+-        -0x1339fe -> :sswitch_58
+-        -0x1339f4 -> :sswitch_53
+-        -0x1339ea -> :sswitch_15
+-        -0x124f8a -> :sswitch_b
+-    .end sparse-switch
+-.end method
+-
+-.method private handleMessage(Landroid/os/Message;)Z
+-    .registers 5
+-
+-    .line 593
+-    sget-object v0, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandlerThread:Landroid/os/HandlerThread;
+-
+-    if-nez v0, :cond_7
+-
+-    .line 594
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->createWorkThread()V
+-
+-    .line 596
+-    :cond_7
+-    iget v0, p1, Landroid/os/Message;->what:I
+-
+-    sparse-switch v0, :sswitch_data_36
+-
+-    const/4 p1, 0x0
+-
+-    return p1
+-
+-    .line 612
+-    :sswitch_e
+-    invoke-static {p1}, Landroid/os/Message;->obtain(Landroid/os/Message;)Landroid/os/Message;
+-
+-    move-result-object v0
+-
+-    .line 613
+-    iget-object p1, p1, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    iput-object p1, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    .line 614
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    if-eqz p1, :cond_33
+-
+-    .line 615
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    const-wide/16 v1, 0x190
+-
+-    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
+-
+-    goto :goto_33
+-
+-    .line 606
+-    :sswitch_22
+-    invoke-static {p1}, Landroid/os/Message;->obtain(Landroid/os/Message;)Landroid/os/Message;
+-
+-    move-result-object v0
+-
+-    .line 607
+-    iget-object p1, p1, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    iput-object p1, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
+-
+-    .line 608
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    if-eqz p1, :cond_33
+-
+-    .line 609
+-    sget-object p1, Lcom/oneplus/camera/service/CameraService;->m_AsyncHandler:Landroid/os/Handler;
+-
+-    invoke-virtual {p1, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
+-
+-    :cond_33
+-    :goto_33
+-    const/4 p1, 0x1
+-
+-    return p1
+-
+-    nop
+-
+-    :sswitch_data_36
+-    .sparse-switch
+-        -0x1341c4 -> :sswitch_22
+-        -0x1341b0 -> :sswitch_22
+-        -0x133dc8 -> :sswitch_22
+-        -0x133b70 -> :sswitch_22
+-        -0x133b0c -> :sswitch_22
+-        -0x133aa8 -> :sswitch_e
+-        -0x133a44 -> :sswitch_22
+-        -0x1339ea -> :sswitch_22
+-        -0x124f8a -> :sswitch_22
+-    .end sparse-switch
++    :try_start
++    invoke-virtual {v1,v2},Landroid/os/Messenger;->send(Landroid/os/Message;)V
++    :try_end
++    .catch Landroid/os/RemoteException; {:try_start .. :try_end} :reply_failed
++    const-string v0,"OPCameraService"
++    const-string v1,"Authenticated capability query: OEM direct controls unavailable"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :reply_failed
++    move-exception v0
++    const/4 v0,0x0
++    return v0
++    :unsupported
++    const-string v0,"OPCameraService"
++    const-string v1,"Unsupported OEM operation ignored (no privileged hardware access)"
++    invoke-static {v0,v1},Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x0
++    return v0
++    :reject
++    const-string v0,"OPCameraService"
++    const-string v1,"Rejected invalid camera service request"
++    invoke-static {v0,v1},Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x0
++    return v0
+ .end method
+ 
+ .method private initPackageApprovedList()V
+@@ -4248,78 +3914,82 @@
+ .end method
+ 
+ .method public onCreate()V
+-    .registers 3
+-
+-    .line 676
+-    invoke-super {p0}, Landroid/app/Service;->onCreate()V
+-
+-    .line 678
+-    sget-object v0, Lcom/oneplus/camera/service/CameraService;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "onCreate()"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 681
+-    new-instance v0, Lcom/oneplus/camera/service/CameraService$2;
+-
+-    invoke-direct {v0, p0}, Lcom/oneplus/camera/service/CameraService$2;-><init>(Lcom/oneplus/camera/service/CameraService;)V
+-
+-    iput-object v0, p0, Lcom/oneplus/camera/service/CameraService;->m_MainHandler:Landroid/os/Handler;
+-
+-    .line 690
+-    new-instance v0, Landroid/os/Messenger;
+-
+-    iget-object v1, p0, Lcom/oneplus/camera/service/CameraService;->m_MainHandler:Landroid/os/Handler;
+-
+-    invoke-direct {v0, v1}, Landroid/os/Messenger;-><init>(Landroid/os/Handler;)V
+-
+-    iput-object v0, p0, Lcom/oneplus/camera/service/CameraService;->m_Messenger:Landroid/os/Messenger;
+-
+-    const/4 v0, 0x0
+-
+-    const/4 v1, 0x0
+-
+-    .line 693
+-    invoke-direct {p0, v1, v0}, Lcom/oneplus/camera/service/CameraService;->setAutoBrightnessAdjustment(ZLjava/lang/String;)V
+-
+-    .line 694
+-    invoke-direct {p0, v1, v0}, Lcom/oneplus/camera/service/CameraService;->setHBM(ZLjava/lang/String;)V
+-
+-    .line 697
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->createWorkThread()V
+-
++    .locals 2
++    invoke-super {p0},Landroid/app/Service;->onCreate()V
++    new-instance v0,Lcom/oneplus/camera/service/CameraService$2;
++    invoke-direct {v0,p0},Lcom/oneplus/camera/service/CameraService$2;-><init>(Lcom/oneplus/camera/service/CameraService;)V
++    iput-object v0,p0,Lcom/oneplus/camera/service/CameraService;->m_MainHandler:Landroid/os/Handler;
++    new-instance v1,Landroid/os/Messenger;
++    invoke-direct {v1,v0},Landroid/os/Messenger;-><init>(Landroid/os/Handler;)V
++    iput-object v1,p0,Lcom/oneplus/camera/service/CameraService;->m_Messenger:Landroid/os/Messenger;
++    const-string v0,"OPCameraService"
++    const-string v1,"AOSP camera service ready"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+     return-void
+ .end method
+ 
+ .method public onDestroy()V
+-    .registers 3
+-
+-    .line 706
+-    sget-object v0, Lcom/oneplus/camera/service/CameraService;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "onDestroy()"
+-
+-    invoke-static {v0, v1}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 709
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->checkAutoBrightnessOwnerTimeout()V
+-
+-    .line 712
+-    invoke-direct {p0}, Lcom/oneplus/camera/service/CameraService;->checkHBMOwnerTimeout()V
+-
+-    .line 715
+-    iget-object v0, p0, Lcom/oneplus/camera/service/CameraService;->m_ActiveAssertDisplayBinders:Landroid/util/SparseArray;
+-
+-    invoke-virtual {v0}, Landroid/util/SparseArray;->clear()V
+-
+-    .line 716
+-    iget-object v0, p0, Lcom/oneplus/camera/service/CameraService;->m_RemoteBinders:Landroid/util/SparseArray;
+-
+-    invoke-virtual {v0}, Landroid/util/SparseArray;->clear()V
+-
+-    .line 718
+-    invoke-super {p0}, Landroid/app/Service;->onDestroy()V
+-
++    .locals 0
++    invoke-super {p0},Landroid/app/Service;->onDestroy()V
+     return-void
+ .end method
++
++.method private readPortBatteryTemperature()I
++    .locals 4
++    :try_start
++    new-instance v0,Landroid/content/IntentFilter;
++    const-string v1,"android.intent.action.BATTERY_CHANGED"
++    invoke-direct {v0,v1},Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
++    const/4 v1,0x0
++    invoke-virtual {p0,v1,v0},Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
++    move-result-object v0
++    if-eqz v0,:unknown
++    const-string v1,"temperature"
++    const v2,-0x80000000
++    invoke-virtual {v0,v1,v2},Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
++    move-result v0
++    const/16 v1,-400
++    if-lt v0,v1,:unknown
++    const/16 v1,1200
++    if-gt v0,v1,:unknown
++    :try_end
++    .catch Ljava/lang/RuntimeException; {:try_start .. :try_end} :failed
++    return v0
++    :failed
++    move-exception v0
++    :unknown
++    const v0,-0x80000000
++    return v0
++.end method
++
++.method private replyBatteryTemperature(Landroid/os/Message;)Z
++    .locals 5
++    iget-object v0,p1,Landroid/os/Message;->replyTo:Landroid/os/Messenger;
++    if-eqz v0,:failed
++    invoke-direct {p0},Lcom/oneplus/camera/service/CameraService;->readPortBatteryTemperature()I
++    move-result v1
++    const/4 v2,0x0
++    const v3,0x4f504302
++    invoke-static {v2,v3,v1,v2},Landroid/os/Message;->obtain(Landroid/os/Handler;III)Landroid/os/Message;
++    move-result-object v3
++    :try_start
++    invoke-virtual {v0,v3},Landroid/os/Messenger;->send(Landroid/os/Message;)V
++    :try_end
++    .catch Landroid/os/RemoteException; {:try_start .. :try_end} :remote
++    const-string v0,"OPCameraService"
++    new-instance v2,Ljava/lang/StringBuilder;
++    invoke-direct {v2},Ljava/lang/StringBuilder;-><init>()V
++    const-string v3,"Battery temperature (0.1 C): "
++    invoke-virtual {v2,v3},Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v2,v1},Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    invoke-virtual {v2},Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v1
++    invoke-static {v0,v1},Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,0x1
++    return v0
++    :remote
++    move-exception v0
++    :failed
++    const/4 v0,0x0
++    return v0
++.end method

@@ -1,6 +1,6 @@
 --- a/com/oneplus/camera/IdentityClient.smali
 +++ b/com/oneplus/camera/IdentityClient.smali
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,277 @@
 +.class public final Lcom/oneplus/camera/IdentityClient;
 +.super Ljava/lang/Object;
 +
@@ -228,4 +228,53 @@
 +    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 +
 +    goto :goto_66
++.end method
++
++.method static isBrokerReady()Z
++    .locals 5
++    const/4 v0,0x0
++    const/4 v4,0x0
++    :try_start
++    new-instance v1,Landroid/net/LocalSocket;
++    invoke-direct {v1},Landroid/net/LocalSocket;-><init>()V
++    move-object v0,v1
++    new-instance v1,Landroid/net/LocalSocketAddress;
++    const-string v2,"opcamera.fajita.identity.v5"
++    invoke-direct {v1,v2},Landroid/net/LocalSocketAddress;-><init>(Ljava/lang/String;)V
++    invoke-virtual {v0,v1},Landroid/net/LocalSocket;->connect(Landroid/net/LocalSocketAddress;)V
++    invoke-virtual {v0},Landroid/net/LocalSocket;->getPeerCredentials()Landroid/net/Credentials;
++    move-result-object v1
++    invoke-virtual {v1},Landroid/net/Credentials;->getUid()I
++    move-result v1
++    if-nez v1,:close
++    const/16 v1,250
++    invoke-virtual {v0,v1},Landroid/net/LocalSocket;->setSoTimeout(I)V
++    # Existing unsupported opcode zero is side-effect-free and replies zero.
++    # The broker authenticates the camera UID and APK before dispatch.
++    invoke-virtual {v0},Landroid/net/LocalSocket;->getOutputStream()Ljava/io/OutputStream;
++    move-result-object v1
++    const/4 v2,0x0
++    invoke-virtual {v1,v2},Ljava/io/OutputStream;->write(I)V
++    invoke-virtual {v0},Landroid/net/LocalSocket;->getInputStream()Ljava/io/InputStream;
++    move-result-object v1
++    invoke-virtual {v1},Ljava/io/InputStream;->read()I
++    move-result v1
++    if-nez v1,:close
++    const/4 v4,0x1
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :failed
++    goto :close
++    :failed
++    move-exception v1
++    :close
++    if-eqz v0,:done
++    :close_start
++    invoke-virtual {v0},Landroid/net/LocalSocket;->close()V
++    :close_end
++    .catch Ljava/lang/Exception; {:close_start .. :close_end} :close_failed
++    goto :done
++    :close_failed
++    move-exception v1
++    :done
++    return v4
 +.end method

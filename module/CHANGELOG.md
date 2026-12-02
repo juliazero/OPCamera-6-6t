@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Important: upgrading from 1.0.0
+
+- **Uninstall the old user-installed OPCamera app before installing this version.** This is a one-time migration to a system app. App settings will reset; photos and videos in shared storage are retained.
+- ROM-bundled OPCamera and OnePlusCameraService are detected by package name and replaced systemlessly where supported. Remove any installed user update first.
+
+
+- Recover automatically from delayed camera-provider and identity-broker readiness at startup, using nonblocking enumeration retries.
+
+- Embed the identity broker and its verified DEX dependencies in OnePlusCameraService.apk; retain a separate root worker, validate the service APK before execution and remove the standalone JAR.
+
+- Port the stock OnePlusCameraService 2.4.3 as a separate regular system app with a signature-protected, UID-authenticated capability interface. Use window-local normal maximum brightness for screen flash; OEM-specific direct hardware operations remain unsupported.
+
+- Mount OPCamera as a regular system app instead of installing an APK into /data/app after boot. Preserve the authenticated identity broker, verify system package registration and mounted APK hash, and avoid additional privileged-app permissions.
+- Never uninstall packages or clear app data automatically.
+- Restore battery-temperature monitoring through the camera service and public Android API.
+- Show the HDR control by default; retain the user setting to hide it.
+- Use explicit Package Manager commands for broker package and unique UID verification. Add an offline local build profile helper.
+
 ## 1.0.0 — 2026-12-01
 
 Initial unified OnePlus 6 / 6T port.

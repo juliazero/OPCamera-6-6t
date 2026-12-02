@@ -8,11 +8,19 @@ chmod 0700 "$STATE" || exit 1
 exec 3>"$STATE/lock"
 flock -n 3 3>&3 || exit 1
 MARK="$STATE/lease"
-JAR="$D/broker.jar"
-export CLASSPATH="$JAR"
+SERVICE_APK=/system/app/OnePlusCameraService/OnePlusCameraService.apk
+export CLASSPATH="$SERVICE_APK"
+verify_service() {
+  [ -f "$SERVICE_APK" ] || return 1
+  sum=$(sha256sum "$SERVICE_APK") || return 1
+  [ "${sum%% *}" = @SERVICE_APK_SHA256@ ] || return 1
+  [ "$(/system/bin/cmd package path --user 0 com.oneplus.camera.service 2>/dev/null)" = "package:$SERVICE_APK" ] || return 1
+  /system/bin/cmd package list packages -s --user 0 com.oneplus.camera.service 2>/dev/null | grep -qx 'package:com.oneplus.camera.service'
+}
 worker=""
 recover() {
   [ ! -e "$MARK" ] && return 0
+  verify_service || return 1
   timeout -k 1 4 app_process /system/bin IdentityBroker --recover "$MARK" >/dev/null 2>&1 || return 1
   [ ! -e "$MARK" ]
 }
@@ -27,19 +35,21 @@ trap stop TERM INT HUP
 while [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ] && [ ! -e "$D/skip_mount" ]; do
   if ! recover; then log -t FajitaIdentitySupervisor 'Recovery pending'; sleep 2; continue; fi
   [ "$(getprop sys.boot_completed)" = 1 ] || { sleep 2; continue; }
-  p=$(pm path --user 0 com.oneplus.camera 2>&1)
-  case "$p" in package:/data/app/*/base.apk) ;; *) sleep 5; continue;; esac
+  p=$(/system/bin/cmd package path --user 0 com.oneplus.camera 2>/dev/null)
+  [ "$p" = "package:/system/app/OnePlusCamera/OnePlusCamera.apk" ] || { log -t FajitaIdentitySupervisor "Package path mismatch: $p"; sleep 5; continue; }
+  /system/bin/cmd package list packages -s --user 0 com.oneplus.camera 2>/dev/null | grep -qx 'package:com.oneplus.camera' || { log -t FajitaIdentitySupervisor "System package check failed"; sleep 5; continue; }
   apk=${p#package:}
   [ -f "$apk" ] || { sleep 5; continue; }
   sum=$(sha256sum "$apk")
   [ "${sum%% *}" = @APK_SHA256@ ] || { log -t FajitaIdentitySupervisor 'APK verification failed'; sleep 10; continue; }
-  entry=$(pm list packages --user 0 -U com.oneplus.camera 2>&1)
-  case "$entry" in 'package:com.oneplus.camera uid:'*) ;; *) sleep 5; continue;; esac
+  entry=$(/system/bin/cmd package list packages --user 0 -U com.oneplus.camera 2>/dev/null | grep -E '^package:com\.oneplus\.camera uid:[0-9]+$')
+  case "$entry" in 'package:com.oneplus.camera uid:'*) ;; *) log -t FajitaIdentitySupervisor "Package UID unavailable"; sleep 5; continue;; esac
   uid=${entry##*:}
   case "$uid" in ''|*[!0-9]*) sleep 5; continue;; esac
-  [ "$(cmd package list packages --uid "$uid" 2>&1)" = "$entry" ] || { log -t FajitaIdentitySupervisor 'UID ownership mismatch'; sleep 5; continue; }
-  [ "$(pm path --user 0 com.oneplus.camera 2>&1)" = "$p" ] || continue
-  log -t FajitaIdentitySupervisor "Verified APK and UID $uid"
+  [ "$(/system/bin/cmd package list packages --user 0 --uid "$uid" -U 2>/dev/null)" = "$entry" ] || { log -t FajitaIdentitySupervisor 'UID ownership mismatch'; sleep 5; continue; }
+  [ "$(/system/bin/cmd package path --user 0 com.oneplus.camera 2>/dev/null)" = "$p" ] || continue
+  verify_service || { log -t FajitaIdentitySupervisor "Service APK verification failed"; sleep 5; continue; }
+  log -t FajitaIdentitySupervisor "Verified camera and service APKs; UID $uid"
   app_process /system/bin --nice-name=fajita-identity-worker IdentityBroker "$uid" "$MARK" "$apk" 3>&- >/dev/null 2>&1 &
   worker=$!
   i=0

@@ -32,6 +32,13 @@ code come from [`module/module.prop`](module/module.prop). Before the first
 release, local builds use `dev`. Keep the local signing key in `.keys/`
 for future APK updates. An existing installation requires its original signing key.
 
+For repeated local builds, create `.keys/local-build.json` with the
+`signing_key` and `signing_password_file` paths, optional `signing_alias`,
+and cached tool paths (`jdk`, `jadx`, `sdk`, `stock`, `cache`). Run
+`python -m scripts.build_local` for an offline build with a unique ZIP
+name. The profile is ignored by Git; never include key bytes or password
+values. CI uses the normal `build.py` entry point.
+
 ## Install
 
 Install the module ZIP through your root manager and reboot. APatch and
@@ -46,19 +53,34 @@ If the module reports an error, see `status.log` in its directory.
 When upgrading from the development module `fajita_hal_ab`, installation
 disables the old module and any queued update. Reboot to activate
 `opcamera_6_6t`. Disable the new module before re-enabling the old one.
-An APK signed with a different certificate cannot be upgraded in place.
-The camera remains a user-installed app because this port uses a restricted
-identity broker. Disabling or removing the module stops the broker after
-reboot; uninstall the camera app separately if it is no longer needed.
-A conflicting system camera app is not removed automatically.
+The APK is mounted as a regular system application at
+`/system/app/OnePlusCamera/OnePlusCamera.apk`. It does not request the
+privileged-app classification. Android registers it during boot; there
+is no post-boot APK installation. The restricted identity broker is embedded
+in the signed OnePlusCameraService APK and launched separately by the root
+supervisor. Both mounted APK hashes and the camera package UID are checked
+before starting. The normal Android service process has no root privileges.
+
+When migrating from 1.0.0 or a development user-installed APK, uninstall
+the old camera app once before installing the module (this resets its app
+settings; photos and videos in shared storage are not removed). The
+installer never uninstalls an app or clears its data automatically.
+Subsequent system-module updates use the existing signing certificate.
+ROM-bundled camera and service packages are detected by package name and
+masked with systemless replacement directories on system, system_ext,
+product and vendor. Shared or unsupported APK directories are rejected.
+Remove any user-installed update first. Disabling the module removes its
+mounts after reboot; ROM files are not changed. Android may reset app data
+or reject a package if its ROM signing identity/shared UID differs.
+ROM replacement requires physical validation on Evolution X and other ROMs.
 
 The module supplies camera-specific native fixes and an authenticated OEM
 identity broker. The ROM retains its framework, cameraserver, system ABI
 libraries, kernel drivers and device-specific calibration. SELinux remains
 Enforcing. The original APK and all six native patch preimages match the
 OnePlus 6 and 6T donor libraries. The installer was tested on OnePlus 6T
-with Magisk; the rebuilt APK, six
-native libraries and broker reproduce the verified UI41 payload. AAC
+with Magisk; the initial UI41 payload was reproduced before the system-app
+and camera-service changes. AAC
 192 kb/s is enabled only for the exact verified ROM media profile.
 APatch and KernelSU still require physical testing.
 

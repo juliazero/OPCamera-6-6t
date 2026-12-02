@@ -21,12 +21,9 @@ esac
 [ "$device" != enchilada ] || ui_print "! OnePlus 6: physical testing pending."
 # Check the payload and the effective original/previous known port libraries.
 sh "$MODPATH/check-native.sh" input || abort "! Incompatible ROM camera libraries; no files installed."
-# Refuse a different system camera package rather than removing ROM apps.
-p=$(pm path --user 0 com.oneplus.camera 2>/dev/null)
-case "$p" in
-    package:/data/app/*/base.apk|'') ;;
-    package:*) abort "! Conflicting system camera app; remove the conflict before installing." ;;
-esac
+# Detect ROM camera packages and prepare systemless replacement directories.
+# Never uninstall or wipe app data automatically.
+. "$MODPATH/check-camera-package.sh" || abort "! Camera package conflict. See the preceding message; remove any old user APK before installing."
 # Adapt the actual ROM profile, never redistribute a device dump.
 sh "$MODPATH/stage-aac-profiles.sh" /vendor "$MODPATH/system/vendor" || abort "! AAC profile staging failed."
 set_perm_recursive "$MODPATH" 0 0 0755 0644
@@ -46,11 +43,12 @@ fi
 printf '%s
 ' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh stage-aac-profiles.sh migrate-module-id.sh; do
+for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
     set_perm "$MODPATH/$f" 0 0 0755
 done
-set_perm "$MODPATH/broker.jar" 0 0 0400
-set_perm "$MODPATH/OnePlusCamera.apk" 0 0 0400
+set_perm_recursive "$MODPATH/system/app/OnePlusCamera" 0 0 0755 0644 u:object_r:system_file:s0
+set_perm "$MODPATH/system/app" 0 0 0755 u:object_r:system_file:s0
+set_perm_recursive "$MODPATH/system/app/OnePlusCameraService" 0 0 0755 0644 u:object_r:system_file:s0
 # Perform migration last, after compatibility and payload validation.
 sh "$MODPATH/migrate-module-id.sh" /data/adb || abort "! Could not disable previous OPCamera module."
-ui_print "- Installation complete. Reboot. Existing app data is retained."
+ui_print "- Installation complete. Reboot to register the system camera."

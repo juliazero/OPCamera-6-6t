@@ -1,6 +1,6 @@
 {
   "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
-  "output_sha256": "26854a5ea531f67c3116e855f619c435710de1c3ac755f3a29d9cf05534405e2",
+  "output_sha256": "465c49eafa74f77f7bf9e949aa803fb07a87d7af46ece30aabaf6625feb241ae",
   "files": [
     {
       "path": "com/oneplus/camera/OPPictureProcessService.smali",
@@ -311,6 +311,14 @@
       "patch": "patches/smali/OnePlusCamera/classes29/com.oneplus.camera.watermark.OnlineWatermarkControllerImpl.smali.patch",
       "input_sha256": "fc6f10b97fff74c7ddaae9c0128fa2534193876a45ebd92abe111a9c90fdb0dd",
       "output_sha256": "e333119b32168fb576976a0b15f6f1d36b23c09182db6aa6584fa3608e569308",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/FlashControllerImpl.smali",
+      "patch": "patches/smali/OnePlusCamera/classes29/com.oneplus.camera.FlashControllerImpl.smali.patch",
+      "input_sha256": "f9fe2271320c2ce3505ec6f8a80a52ae67e64c99c4636b9ced35b4669cb607e3",
+      "output_sha256": "6c5570cacd0af9c2226eecf3827507a1c2f6b6d30932bb762741923b719bfde3",
       "new": false,
       "remove": false
     }
