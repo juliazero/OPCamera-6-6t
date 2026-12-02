@@ -24,9 +24,111 @@ class ModuleCompatibilityTests(unittest.TestCase):
         return subprocess.run([SHELL, "-c", script, "test", *args],
                               capture_output=True, text=True, timeout=15)
 
+    def test_libui_rejects_non_elf(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "libui.so"
+            path.write_bytes(bytes(1024))
+            r = self.run_shell('sh "$1/check-libui.sh" "$2"', MODULE.as_posix(), path.as_posix())
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("ELF", r.stderr)
+
+    def test_dynamic_eis_patch(self):
+        import hashlib
+        import struct
+        def encode(n):
+            return struct.pack("<HH", 0xf240 | ((n >> 12) & 15) | (((n >> 11) & 1) << 10),
+                               (((n >> 8) & 7) << 12) | (n & 255))
+        reference = bytearray(i % 251 for i in range(156516))
+        for off in (104104, 104318):
+            reference[off:off+4] = encode(1784)
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        normalized = sha(reference[:104104] + reference[104108:104318] + reference[104322:])
+        script = (MODULE / "eis-abi.sh").read_text("ascii")
+        script = script.replace("7d3fbd9dc64c6fb9e89c1b407e5eec7e6ec12c95264995932353a5fdc5d8f37d", sha(reference))
+        script = script.replace("59c78621e51fb57b936217645204e41a899ee12dbd40f872e9a38cdb244e7f86", normalized)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            sh = root / "eis-abi.sh"
+            sh.write_text(script, encoding="ascii", newline="\n")
+            lib = root / "eis.so"
+            def invoke(mode, size):
+                return self.run_shell('sh "$1" "$2" "$3" "$4"', sh.as_posix(), mode, lib.as_posix(), str(size))
+            for n in (1784, 1792, 2048, 4096):
+                with self.subTest(size=n):
+                    lib.write_bytes(reference)
+                    r = invoke("stage", n)
+                    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                    wanted = bytearray(reference)
+                    for off in (104104, 104318):
+                        wanted[off:off+4] = encode(n)
+                    self.assertEqual(lib.read_bytes(), wanted)
+                    self.assertEqual(invoke("verify", n).returncode, 0)
+                    self.assertNotEqual(invoke("verify", n+4).returncode, 0)
+                    wanted[104318:104322] = encode(n-4 if n>1784 else n+4)
+                    lib.write_bytes(wanted)
+                    self.assertNotEqual(invoke("verify", n).returncode, 0)
+            for n in (152, 1780, 1785, 4100):
+                lib.write_bytes(reference)
+                self.assertNotEqual(invoke("stage", n).returncode, 0)
+                self.assertEqual(lib.read_bytes(), reference)
+            changed = bytearray(reference)
+            changed[100] ^= 1
+            lib.write_bytes(changed)
+            self.assertNotEqual(invoke("stage", 1784).returncode, 0)
+            self.assertNotEqual(invoke("verify", 1784).returncode, 0)
+
+    def test_replacement_payload_does_not_require_rom_preimages(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            stage = root / "module"
+            rom = root / "rom"
+            stage.mkdir()
+            # A fixed parser result isolates the replacement/mount policy.
+            (stage / "check-libui.sh").write_text("echo 1784\n", encoding="ascii")
+            (stage / "eis-abi.sh").write_text("exit 0\n", encoding="ascii")
+            script = (MODULE / "check-native.sh").read_text("ascii")
+            script = script.replace('"/$path"', '"' + rom.as_posix() + '/$path"')
+            script = script.replace('/vendor/lib/libui.so', rom.as_posix() + '/vendor/lib/libui.so')
+            check = stage / "check-native.sh"
+            check.write_text(script, encoding="ascii", newline="\n")
+            entries = []
+            for row in (MODULE / "blob-allowed-hashes.txt").read_text("ascii").splitlines():
+                path, _, donor = row.split()
+                data = ("bundled:" + path).encode()
+                target = stage / "system" / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                entries.append((path, data, hashlib.sha256(data).hexdigest(), donor))
+            (stage / "blob-allowed-hashes.txt").write_text(
+                "".join(f"{path} {h} {donor}\n" for path, data, h, donor in entries),
+                encoding="ascii", newline="\n")
+            def invoke(mode):
+                return self.run_shell('sh "$1" "$2"', check.as_posix(), mode)
+            # Even a completely missing ROM payload must not block installation.
+            self.assertEqual(invoke("input").returncode, 0)
+            for path, data, _, _ in entries:
+                target = rom / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"foreign ROM binary")
+            self.assertEqual(invoke("input").returncode, 0)
+            self.assertNotEqual(invoke("output").returncode, 0)
+            for path, data, _, _ in entries:
+                (rom / path).write_bytes(data)
+            self.assertEqual(invoke("output").returncode, 0)
+            for path, data, _, _ in entries:
+                target = stage / "system" / path
+                target.write_bytes(data + b"corruption")
+                self.assertNotEqual(invoke("input").returncode, 0)
+                target.write_bytes(data)
+                target = rom / path
+                target.write_bytes(data + b"wrong mount")
+                self.assertNotEqual(invoke("output").returncode, 0)
+                target.write_bytes(data)
+
     def test_manager_detection(self):
         s = (MODULE / "customize.sh").read_text("utf8")
-        block = s[s.index('if [ "$KSU" = true ]; then'):s.index("# Check the payload")]
+        block = s[s.index('if [ "$KSU" = true ]; then'):s.index("# Check replacement payload integrity")]
         harness = ('abort() { echo "$*"; exit 1; }\n'
                    'ui_print() { echo "$*"; }\n'
                    'APATCH=$1; KSU=$2; MAGISK_VER_CODE=$3; MODPATH=$4; device=fajita\n')

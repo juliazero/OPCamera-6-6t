@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Stop requiring matching hashes of ROM files that are fully replaced by bundled camera libraries, including libhalide_hexagon_host.so. Preserve build-time input checks, payload integrity and post-boot mount verification.
+
+- Improve Android 17 ROM compatibility by detecting the GraphicBuffer ABI during installation and adapting both EIS allocation sites.
+- Remove whole-file libui hash requirements without replacing system libraries. Reject unsupported layouts or mismatched system/vendor allocation sizes.
+- Evolution X compatibility confirmed by a tester; DerpFest 17 passes static ABI validation (device testing pending).
+
 ## 1.0.1 — 2026-12-02
 
 ### Important: upgrading from 1.0.0

@@ -1,6 +1,6 @@
 # OPCamera for OnePlus 6 / 6T
 
-Build and install OxygenOS Camera 3.14.40 on Android 17 custom ROMs.
+Build and install OxygenOS Camera 3.14.40 on Android 17 custom ROMs (SDK 37 only). Older Android releases are not supported.
 Tested on OnePlus 6T running LineageOS 24 with Magisk. OnePlus 6 is
 supported by the installer but still needs hardware validation. KernelSU
 and APatch installation paths are implemented, but not yet tested on hardware.
@@ -46,7 +46,15 @@ KernelSU require an enabled vendor-capable mounting metamodule. The installer
 prints a reminder without assuming a specific metamodule layout. Unlike the
 8T / 9R module, this port does not mount ODM files, so it does not need the
 Magisk ODM OverlayFS fallback. The installer checks the supported device,
-SDK 37, Snapdragon 845, native library hashes and the 32-bit libui ABI.
+SDK 37, Snapdragon 845, bundled native library hashes and the 32-bit libui ABI.
+The six bundled replacement libraries do not require matching ROM preimages;
+only the supplied binaries and their effective mounts are hash-checked.
+Other camera-stack dependencies still need to be compatible.
+The installer reads the ARM32 GraphicBuffer ABI from the ROM's system and
+vendor libui copies (when present), checks the audited Thumb layout and sized
+destructor, and adjusts only the two EIS allocation instructions. It does not
+replace libui or require its whole-file hash. Unknown layouts or conflicting
+sizes are rejected. Reinstall after a ROM update that changes this ABI.
 Startup checks verify the effective mounted files, APK and broker socket.
 If the module reports an error, see `status.log` in its directory.
 
@@ -72,7 +80,7 @@ product and vendor. Shared or unsupported APK directories are rejected.
 Remove any user-installed update first. Disabling the module removes its
 mounts after reboot; ROM files are not changed. Android may reset app data
 or reject a package if its ROM signing identity/shared UID differs.
-ROM replacement requires physical validation on Evolution X and other ROMs.
+Evolution X compatibility has been confirmed by a tester. DerpFest 17 has passed static ABI validation; physical testing is pending. Other ROMs require testing.
 
 The module supplies camera-specific native fixes and an authenticated OEM
 identity broker. The ROM retains its framework, cameraserver, system ABI
@@ -89,7 +97,7 @@ APatch and KernelSU still require physical testing.
 **Build OPCamera** uploads a ZIP to Actions for pushes to `main`, pull
 requests and manual builds. These CI ZIPs use a temporary test certificate.
 
-To prepare an official release, open **Actions → Prepare OPCamera release →
+To prepare an official release, open **Actions -> Prepare OPCamera release ->
 Run workflow** on `main`. Choose `patch` (suggested), `minor`, `major`, or
 `custom` with a value such as `1.0.0`. Before the first release, version is blank and versionCode is 0. The suggested bump initializes version 1.0.0. A bump increases `versionCode`
 automatically. If you edit `version` and `versionCode` in

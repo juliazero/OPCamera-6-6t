@@ -19,8 +19,8 @@ case "$manager" in
         ;;
 esac
 [ "$device" != enchilada ] || ui_print "! OnePlus 6: physical testing pending."
-# Check the payload and the effective original/previous known port libraries.
-sh "$MODPATH/check-native.sh" input || abort "! Incompatible ROM camera libraries; no files installed."
+# Check replacement payload integrity and the retained ROM libui ABI.
+sh "$MODPATH/check-native.sh" input || abort "! Native payload or ROM ABI check failed; no files installed."
 # Detect ROM camera packages and prepare systemless replacement directories.
 # Never uninstall or wipe app data automatically.
 . "$MODPATH/check-camera-package.sh" || abort "! Camera package conflict. See the preceding message; remove any old user APK before installing."
@@ -43,7 +43,7 @@ fi
 printf '%s
 ' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
+for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh check-libui.sh eis-abi.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
     set_perm "$MODPATH/$f" 0 0 0755
 done
 set_perm_recursive "$MODPATH/system/app/OnePlusCamera" 0 0 0755 0644 u:object_r:system_file:s0
