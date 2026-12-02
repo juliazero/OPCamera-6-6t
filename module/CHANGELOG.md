@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 — 2026-12-02
 
 - Stop requiring matching hashes of ROM files that are fully replaced by bundled camera libraries, including libhalide_hexagon_host.so. Preserve build-time input checks, payload integrity and post-boot mount verification.
 
