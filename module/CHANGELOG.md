@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 — 2026-12-02
 
 ### Important: upgrading from 1.0.0
 
