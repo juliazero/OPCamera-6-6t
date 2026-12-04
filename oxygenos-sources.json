@@ -31,13 +31,7 @@
       "partition": "vendor",
       "source_path": "/lib/hw/camera.qcom.so",
       "sha256": "96f97f4dc3f3bb3301a15c19f935936864fc973e9a4475d381b8928c8461af0e",
-      "output_sha256": "894888cffa1d41372e8add3d18e7d977d20723cc0df90a3e12ca6bc9cb79ea30",
-      "patches": [
-        {
-          "kind": "binary",
-          "path": "patches/native/lib_hw_camera.qcom.so.json"
-        }
-      ],
+      "output_sha256": "96f97f4dc3f3bb3301a15c19f935936864fc973e9a4475d381b8928c8461af0e",
       "source": "rom"
     },
     {
@@ -46,13 +40,7 @@
       "partition": "vendor",
       "source_path": "/lib/hw/com.qti.chi.override.so",
       "sha256": "15324426607b0dffb5d017f7151c9df1ad774d451826a80922feada3cee1d9fa",
-      "output_sha256": "9c3dba1adaf2045c3c7891508af8bfafeec6b0718c99b43280ef5e62a2e706fe",
-      "patches": [
-        {
-          "kind": "binary",
-          "path": "patches/native/lib_hw_com.qti.chi.override.so.json"
-        }
-      ],
+      "output_sha256": "15324426607b0dffb5d017f7151c9df1ad774d451826a80922feada3cee1d9fa",
       "source": "rom"
     },
     {

@@ -1,3 +1,5 @@
+> Experimental kernel 4.9 branch. Android 15 compatibility is under investigation; use main for supported releases.
+
 # OPCamera for OnePlus 6 / 6T
 
 A port of the original OxygenOS Camera 3.14.40 for Android 17 custom ROMs.

@@ -1,6 +1,6 @@
 #!/system/bin/sh
 [ "$BOOTMODE" = true ] || abort "! Install from the root manager app, not recovery."
-. "$MODPATH/check-device.sh" || abort "! OnePlus 6 / 6T, Snapdragon 845, Android 15 or 17 (SDK 35 or 37) only."
+. "$MODPATH/check-device.sh" || abort "! OnePlus 6 / 6T, Snapdragon 845, kernel 4.9, Android 15/17, and the stock RTB camera property context required."
 if [ "$KSU" = true ]; then
     manager=kernelsu
 elif [ "$APATCH" = true ]; then

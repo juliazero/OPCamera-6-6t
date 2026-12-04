@@ -1,3 +1,8 @@
+EXPERIMENTAL KERNEL 4.9 BRANCH
+Not an official release. Android 15 crDroid tests in progress; rear portrait
+and intermittent high-speed failures are unresolved. Requires an existing
+camera_prop context for persist.camera.dualcam.mode. No SELinux changes.
+
 OPCamera for OnePlus 6 / 6T
 OxygenOS Camera 3.14.40 on Android 17 (SDK 37), Snapdragon 845.
 

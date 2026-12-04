@@ -144,19 +144,24 @@ class ModuleCompatibilityTests(unittest.TestCase):
         self.assertNotEqual(self.run_shell(harness + block, 'false','false','', MODULE.as_posix()).returncode, 0)
 
     def test_device_detection(self):
-        harness = ('getprop() { case "$1" in ro.board.platform) echo "$1_PLATFORM" ;; '
+        harness = ('getprop() { case "$1" in -Z) echo "$CONTEXT" ;; ro.board.platform) echo "$PLATFORM" ;; '
                    'ro.build.version.sdk) echo "$SDK" ;; ro.product.device) echo "$DEV" ;; '
-                   'ro.product.model) echo "$MODEL" ;; esac; }\n')
-        harness = harness.replace('"$1_PLATFORM"', '"$PLATFORM"')
-        script = 'PLATFORM=$1; SDK=$2; DEV=$3; MODEL=$4;\n' + harness + '. "$5/check-device.sh" || exit 1; echo "$device"'
-        for platform,sdk,dev,model,want in [('sdm845','37','OnePlus6','ONEPLUS A6003','enchilada'),
-                                            ('sdm845','37','OnePlus6T','ONEPLUS A6013','fajita'),
-                                            ('sdm845','37','fajita','','fajita'),
-                                            ('kona','37','fajita','',None),
-                                            ('sdm845','35','fajita','','fajita'),
-                                            ('sdm845','36','fajita','',None),
-                                            ('sdm845','37','unknown','',None)]:
-            result = self.run_shell(script, platform,sdk,dev,model,MODULE.as_posix())
+                   'ro.product.model) echo "$MODEL" ;; esac; }\n'
+                   'uname() { echo "$KERNEL"; }\n')
+        script = 'PLATFORM=$1; SDK=$2; DEV=$3; MODEL=$4; KERNEL=$5; CONTEXT=$6;\n' + harness + '. "$7/check-device.sh" || exit 1; echo "$device"'
+        context = 'u:object_r:camera_prop:s0'
+        for platform,sdk,dev,model,kernel,ctx,want in [
+            ('sdm845','37','OnePlus6','ONEPLUS A6003','4.9.337-perf',context,'enchilada'),
+            ('sdm845','35','OnePlus6T','ONEPLUS A6013','4.9.337-perf',context,'fajita'),
+            ('sdm845','35','fajita','','4.9.337',context,'fajita'),
+            ('sdm845','37','fajita','','4.19.325',context,None),
+            ('sdm845','35','fajita','','4.9.337','u:object_r:default_prop:s0',None),
+            ('sdm845','35','fajita','','4.9.337','',None),
+            ('kona','35','fajita','','4.9.337',context,None),
+            ('sdm845','36','fajita','','4.9.337',context,None),
+            ('sdm845','37','unknown','','4.9.337',context,None),
+        ]:
+            result = self.run_shell(script, platform,sdk,dev,model,kernel,ctx,MODULE.as_posix())
             self.assertEqual(result.returncode == 0, want is not None, result.stderr)
             if want:
                 self.assertEqual(result.stdout.strip(), want)
