@@ -1,6 +1,6 @@
 {
   "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
-  "output_sha256": "465c49eafa74f77f7bf9e949aa803fb07a87d7af46ece30aabaf6625feb241ae",
+  "output_sha256": "71b098ea1c791bbb74e707656a95231320053e209e9a4d2158999098a0d73451",
   "files": [
     {
       "path": "com/oneplus/camera/OPPictureProcessService.smali",
@@ -262,7 +262,7 @@
       "path": "com/oneplus/camera/ui/ThumbnailBarImpl.smali",
       "patch": "patches/smali/OnePlusCamera/classes29/com.oneplus.camera.ui.ThumbnailBarImpl.smali.patch",
       "input_sha256": "2981bdb119e1321f588d1e0f4635973f3194b0a76fc1d30a2398721763c51050",
-      "output_sha256": "69109236b69cc8b9e3fbf72f918dbee1e900f84af8a1420a949436988d23c385",
+      "output_sha256": "fa1981068df1cbb5e241e2e968e37d5fa623efecdd54486b363a3ddeb6fb1f49",
       "new": false,
       "remove": false
     },

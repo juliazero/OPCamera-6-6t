@@ -9,7 +9,27 @@
  
      .line 920
      new-instance v11, Landroid/graphics/PorterDuffXfermode;
-@@ -3734,7 +3734,9 @@
+@@ -1410,6 +1410,19 @@
+     .registers 8
+ 
+     .prologue
++    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v5
++    sget-object v6, Lcom/oneplus/camera/CameraActivity;->PROP_IS_SECURE_MODE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {v5, v6}, Lcom/oneplus/camera/CameraActivity;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v5
++    check-cast v5, Ljava/lang/Boolean;
++    invoke-virtual {v5}, Ljava/lang/Boolean;->booleanValue()Z
++    move-result v5
++    if-nez v5, :opcamera_secure_gallery_check
++    const/4 v0, 0x0
++    return v0
++    :opcamera_secure_gallery_check
++
+     const/4 v4, 0x0
+ 
+     .line 870
+@@ -3734,7 +3747,9 @@
  
      const/4 v2, 0x0
  
@@ -20,7 +40,7 @@
  
      iput-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_MediaSet:Lcom/oneplus/gallery2/media/MediaSet;
  
-@@ -3783,7 +3785,7 @@
+@@ -3783,7 +3798,7 @@
  
      move-result v0
  
@@ -29,7 +49,7 @@
  
      .line 1398
      new-instance v0, Lcom/oneplus/camera/ui/ThumbnailBarImpl$SecureModeMediaList;
-@@ -3795,7 +3797,7 @@
+@@ -3795,7 +3810,7 @@
      iput-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_MediaList:Lcom/oneplus/gallery2/media/MediaList;
  
      .line 1401
@@ -38,7 +58,7 @@
      iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_MediaStoreMediaSource:Lcom/oneplus/gallery2/media/MediaStoreMediaSource;
  
      new-instance v1, Lcom/oneplus/camera/ui/ThumbnailBarImpl$7;
-@@ -4162,7 +4164,7 @@
+@@ -4162,7 +4177,7 @@
  
      aget v1, v2, v1
  
@@ -47,7 +67,7 @@
  
      goto :goto_b
  
-@@ -4184,7 +4186,7 @@
+@@ -4184,7 +4199,7 @@
  
      aget v1, v2, v1
  
@@ -56,7 +76,7 @@
  
      goto :goto_b
  
-@@ -4194,10 +4196,16 @@
+@@ -4194,10 +4209,16 @@
  
      invoke-static {v1}, Lcom/oneplus/util/PerfLock;->acquire(I)V
  
@@ -74,7 +94,7 @@
  
      .line 2116
      const-class v1, Lcom/oneplus/camera/ui/CameraGallery;
-@@ -4211,10 +4219,10 @@
+@@ -4211,10 +4232,10 @@
      iput-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_CameraGallery:Lcom/oneplus/camera/ui/CameraGallery;
  
      .line 2117
@@ -87,7 +107,7 @@
  
      .line 2118
      iget-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_CameraGallery:Lcom/oneplus/camera/ui/CameraGallery;
-@@ -4222,10 +4230,10 @@
+@@ -4222,10 +4243,10 @@
      invoke-interface {v1}, Lcom/oneplus/camera/ui/CameraGallery;->openFilmstripDirectly()V
  
      .line 2121
@@ -100,7 +120,7 @@
  
      .line 2122
      invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
-@@ -4243,7 +4251,7 @@
+@@ -4243,7 +4264,7 @@
      iput-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_AudioManager:Landroid/media/AudioManager;
  
      .line 2123
@@ -109,7 +129,7 @@
      iget-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_AudioManager:Landroid/media/AudioManager;
  
      const/4 v2, 0x0
-@@ -4253,18 +4261,124 @@
+@@ -4253,18 +4274,128 @@
      goto/16 :goto_b
  
      .line 2094
@@ -192,7 +212,11 @@
 +
 +    invoke-virtual {v3, v4}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 +
++    invoke-static {v0, v3}, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->portPreferOosGallery(Landroid/app/Activity;Landroid/content/Intent;)Z
++    move-result v4
++    if-nez v4, :opcamera_review_started
 +    invoke-virtual {v0, v3}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
++    :opcamera_review_started
 +    :try_end_3d
 +    .catch Landroid/content/ActivityNotFoundException; {:try_start_2c .. :try_end_3d} :catch_3f
 +    .catch Ljava/lang/SecurityException; {:try_start_2c .. :try_end_3d} :catch_3f
@@ -236,7 +260,7 @@
  .end method
  
  .method private processYUVImage(Lcom/oneplus/camera/CaptureHandle;I[BIILcom/oneplus/base/ResultCallback;)V
-@@ -8641,7 +8755,9 @@
+@@ -8641,7 +8772,9 @@
      .line 1541
      new-instance v5, Lcom/oneplus/camera/ui/ThumbnailBarImpl$OutlineProvider;
  
@@ -247,7 +271,7 @@
  
      iput-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_OutlineProvider:Lcom/oneplus/camera/ui/ThumbnailBarImpl$OutlineProvider;
  
-@@ -8659,6 +8775,16 @@
+@@ -8659,6 +8792,16 @@
  
      invoke-virtual {v5, v6}, Landroid/widget/ImageView;->setClipToOutline(Z)V
  
@@ -264,7 +288,7 @@
      .line 1546
      const-class v5, Lcom/oneplus/camera/ui/CaptureModeBottomSheet;
  
-@@ -8745,7 +8871,7 @@
+@@ -8745,7 +8888,7 @@
  
      move-result v5
  
@@ -273,7 +297,7 @@
  
      .line 1564
      sget-object v5, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->THUMBNAIL_BAR_BITMAP_POOL:Lcom/oneplus/media/BitmapPool;
-@@ -8757,14 +8883,14 @@
+@@ -8757,14 +8900,14 @@
      iput-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_ThumbBmpPoolActivateHandle:Lcom/oneplus/base/Handle;
  
      .line 1565
@@ -290,7 +314,7 @@
  
      .line 1566
      sget-object v5, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->THUMBNAIL_BAR_BITMAP_POOL_FOR_TRANSITION:Lcom/oneplus/media/BitmapPool;
-@@ -8776,14 +8902,14 @@
+@@ -8776,14 +8919,14 @@
      iput-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_ThumbBmpPoolActivateHandleForTransition:Lcom/oneplus/base/Handle;
  
      .line 1567
@@ -307,7 +331,7 @@
  
      .line 1568
      sget-object v5, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->THUMBNAIL_BAR_BITMAP_POOL_RAW:Lcom/oneplus/media/BitmapPool;
-@@ -8795,7 +8921,7 @@
+@@ -8795,7 +8938,7 @@
      iput-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_ThumbBmpPoolActivateHandleRaw:Lcom/oneplus/base/Handle;
  
      .line 1571
@@ -316,7 +340,7 @@
      invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->updateThumbnailBarContianerMargins()V
  
      .line 1574
-@@ -8939,7 +9065,7 @@
+@@ -8939,7 +9082,7 @@
      .line 1865
      iget-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_QuickSettingsPanel:Lcom/oneplus/camera/ui/QuickSettingsPanel;
  
@@ -325,7 +349,7 @@
  
      .line 1867
      iget-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_QuickSettingsPanel:Lcom/oneplus/camera/ui/QuickSettingsPanel;
-@@ -8953,10 +9079,10 @@
+@@ -8953,10 +9096,10 @@
      invoke-interface {v5, v6, v7}, Lcom/oneplus/camera/ui/QuickSettingsPanel;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
  
      .line 1872
@@ -338,7 +362,7 @@
  
      .line 1874
      iget-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_CameraGallery:Lcom/oneplus/camera/ui/CameraGallery;
-@@ -8971,13 +9097,13 @@
+@@ -8971,13 +9114,13 @@
  
      .line 1875
      .local v1, "media":Lcom/oneplus/gallery2/media/Media;
@@ -354,7 +378,7 @@
      iput-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_ThumbnailContentUri:Landroid/net/Uri;
  
      .line 1877
-@@ -9015,10 +9141,10 @@
+@@ -9015,10 +9158,10 @@
  
      .line 1953
      .end local v1    # "media":Lcom/oneplus/gallery2/media/Media;
@@ -367,7 +391,7 @@
  
      .line 1955
      const-class v5, Lcom/oneplus/camera/ui/CaptureButtons;
-@@ -9030,10 +9156,10 @@
+@@ -9030,10 +9173,10 @@
      invoke-virtual {p0, v5, v6}, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->findComponent(Ljava/lang/Class;Lcom/oneplus/base/component/ComponentSearchCallback;)Z
  
      .line 1968
@@ -380,7 +404,7 @@
  
      .line 1970
      iget-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_CaptureModeManager:Lcom/oneplus/camera/capturemode/CaptureModeManager;
-@@ -9047,10 +9173,10 @@
+@@ -9047,10 +9190,10 @@
      invoke-interface {v5, v6, v7}, Lcom/oneplus/camera/capturemode/CaptureModeManager;->addCallback(Lcom/oneplus/base/PropertyKey;Lcom/oneplus/base/PropertyChangedCallback;)V
  
      .line 1975
@@ -393,7 +417,7 @@
  
      .line 1977
      iget-object v5, p0, Lcom/oneplus/camera/ui/ThumbnailBarImpl;->m_CaptureModeBottomSheet:Lcom/oneplus/camera/ui/CaptureModeBottomSheet;
-@@ -9086,15 +9212,15 @@
+@@ -9086,15 +9229,15 @@
      invoke-virtual {v5, v6, v7}, Lcom/oneplus/camera/ui/CaptureModeBottomSheet;->addHandler(Lcom/oneplus/base/EventKey;Lcom/oneplus/base/EventHandler;)V
  
      .line 1987
@@ -412,3 +436,59 @@
  .end method
  
  .method public onKeyDown(ILcom/oneplus/camera/ui/KeyEventArgs;)Lcom/oneplus/camera/KeyEventHandler$KeyResult;
+@@ -9151,3 +9294,55 @@
+ 
+     goto :goto_18
+ .end method
++
++
++.method private static portPreferOosGallery(Landroid/app/Activity;Landroid/content/Intent;)Z
++    .locals 3
++
++    new-instance v0, Landroid/content/Intent;
++    invoke-direct {v0, p1}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
++    const-string v1, "com.oneplus.gallery"
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++    const-string v1, "com.android.camera.action.REVIEW"
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
++
++    # Grant write access only to the selected MediaStore item for the explicit gallery.
++    invoke-virtual {v0}, Landroid/content/Intent;->getData()Landroid/net/Uri;
++    move-result-object v1
++    if-eqz v1, :try_review
++    invoke-virtual {v1}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
++    move-result-object v1
++    const-string v2, "media"
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :try_review
++    const/4 v1, 0x2
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++
++    :try_review
++    :try_start_review
++    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
++    :try_end_review
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_review .. :try_end_review} :catch_review
++    .catch Ljava/lang/SecurityException; {:try_start_review .. :try_end_review} :catch_review
++    const/4 v0, 0x1
++    return v0
++
++    :catch_review
++    move-exception v1
++    # Some older OOS Gallery versions expose only standard VIEW.
++    const-string v1, "android.intent.action.VIEW"
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
++    :try_start_view
++    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
++    :try_end_view
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_view .. :try_end_view} :catch_view
++    .catch Ljava/lang/SecurityException; {:try_start_view .. :try_end_view} :catch_view
++    const/4 v0, 0x1
++    return v0
++
++    :catch_view
++    move-exception v1
++    const/4 v0, 0x0
++    return v0
++.end method

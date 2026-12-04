@@ -1,11 +1,11 @@
 {
-  "output_sha256": "532244c8c9a13386e243729bcb4e4b1d1e68ccaa0687b9b6edcac72cc6e01374",
+  "output_sha256": "e0939436543d3652a1bb29b78d68d12a1b5e41ef982c65482f404961edb325d7",
   "files": [
     {
       "path": "IdentityBroker.smali",
       "patch": "patches/smali/IdentityBroker/classes/IdentityBroker.smali.patch",
       "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "output_sha256": "d7b0e3062729ab055ac1976ad267f18d63d21e87f1d1ac51c550c391f96bcca7",
+      "output_sha256": "5f41dbae2ffd67ea77ece7ad5da0e8ef12d8970fd58b20088829372608495324",
       "new": true,
       "remove": false
     },

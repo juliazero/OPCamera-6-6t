@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Prefer OxygenOS Gallery when available; fall back to the system gallery review action and then the standard viewer. Preserve secure camera handling.
+
+- Avoid dumping the legacy camera HAL during boot: a closed dumpsys pipe can terminate the provider with SIGPIPE. Check Binder registration instead; the app validates the complete camera list.
+
+- Show a delayed initialization message after 1.5 seconds while the camera list is pending. After 30 seconds, display a failure message and an offline QR code and clickable link to GitHub Issues.
+- Use a dedicated authenticated broker socket label on APatch and KernelSU while preserving SELinux Enforcing (KernelSU hardware testing pending).
+
 ## 1.0.2 — 2026-12-02
 
 - Stop requiring matching hashes of ROM files that are fully replaced by bundled camera libraries, including libhalide_hexagon_host.so. Preserve build-time input checks, payload integrity and post-boot mount verification.

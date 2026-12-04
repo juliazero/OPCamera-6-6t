@@ -32,6 +32,39 @@ stop() {
 }
 trap stop TERM INT HUP
 . "$D/check-device.sh" || exit 1
+# APatch and KernelSU use the dedicated socket type and the authenticated
+# camera UID's MCS categories. Do not grant access to the root daemon domain.
+case "$(cat "$D/root-manager" 2>/dev/null)" in
+  apatch|kernelsu)
+    manager=$(cat "$D/root-manager")
+    context=$(tr -d '\000' < "/proc/$$/attr/current")
+    case "$manager:$context" in
+      apatch:u:r:magisk:s0) domain=magisk ;;
+      kernelsu:u:r:ksu:s0) domain=ksu ;;
+      kernelsu:u:r:su:s0) domain=su ;;
+      *) log -t FajitaIdentitySupervisor "Unsupported broker domain: $context"; exit 1 ;;
+    esac
+    rules="$STATE/socket-policy.rule"
+    {
+      printf '%s\n' 'type opcamera_broker_socket'
+      printf 'allow %s opcamera_broker_socket unix_stream_socket { create bind listen accept read write getattr getopt setopt shutdown ioctl }\n' "$domain"
+      printf 'allow %s self process setsockcreate\n' "$domain"
+      printf '%s\n' 'allow untrusted_app_27 opcamera_broker_socket unix_stream_socket connectto'
+    } > "$rules" || exit 1
+    case "$manager" in
+      apatch)
+        policy=/data/adb/ap/bin/magiskpolicy
+        [ -x "$policy" ] && "$policy" --live --apply "$rules" || exit 1
+        ;;
+      kernelsu)
+        [ -x /data/adb/ksud ] && /data/adb/ksud sepolicy apply "$rules" || {
+          log -t FajitaIdentitySupervisor 'KernelSU socket policy failed'; exit 1;
+        }
+        ;;
+    esac
+    export OPCAMERA_SOCKET_LABEL=mcs
+    ;;
+esac
 while [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ] && [ ! -e "$D/skip_mount" ]; do
   if ! recover; then log -t FajitaIdentitySupervisor 'Recovery pending'; sleep 2; continue; fi
   [ "$(getprop sys.boot_completed)" = 1 ] || { sleep 2; continue; }

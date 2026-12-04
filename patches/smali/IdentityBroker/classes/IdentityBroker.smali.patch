@@ -1,6 +1,6 @@
 --- a/IdentityBroker.smali
 +++ b/IdentityBroker.smali
-@@ -0,0 +1,244 @@
+@@ -0,0 +1,338 @@
 +.class public final LIdentityBroker;
 +.super Ljava/lang/Object;
 +.field private static uid:I
@@ -233,9 +233,8 @@
 +    sput-object v1,LIdentityBroker;->apkStat:Landroid/system/StructStat;
 +    invoke-static {}, LIdentityBroker;->clear()V
 +    invoke-static {}, LIdentityBroker;->refresh()V
-+    new-instance v0,Landroid/net/LocalServerSocket;
-+    const-string v1,"opcamera.fajita.identity.v5"
-+    invoke-direct {v0,v1}, Landroid/net/LocalServerSocket;-><init>(Ljava/lang/String;)V
++    invoke-static {}, LIdentityBroker;->createListener()Landroid/net/LocalServerSocket;
++    move-result-object v0
 +    sget-object v1,Ljava/lang/System;->out:Ljava/io/PrintStream;
 +    const-string v2,"READY"
 +    invoke-virtual {v1,v2}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
@@ -244,4 +243,99 @@
 +    move-result-object v1
 +    invoke-static {v1}, LIdentityBroker;->handle(Landroid/net/LocalSocket;)V
 +    goto :loop
++.end method
++
++.method private static createListener()Landroid/net/LocalServerSocket;
++    .locals 5
++    const-string v0,"OPCAMERA_SOCKET_LABEL"
++    invoke-static {v0}, Ljava/lang/System;->getenv(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    if-eqz v0,:normal
++    const-string v1,"mcs"
++    invoke-virtual {v1,v0},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1,:invalid
++    invoke-static {},LIdentityBroker;->socketLabelForUid()Ljava/lang/String;
++    move-result-object v0
++    invoke-static {v0},LIdentityBroker;->setSocketLabel(Ljava/lang/String;)V
++    :try_start
++    new-instance v2,Landroid/net/LocalServerSocket;
++    const-string v3,"opcamera.fajita.identity.v5"
++    invoke-direct {v2,v3},Landroid/net/LocalServerSocket;-><init>(Ljava/lang/String;)V
++    :try_end
++    .catchall {:try_start .. :try_end} :cleanup
++    const/4 v0,0x0
++    invoke-static {v0},LIdentityBroker;->setSocketLabel(Ljava/lang/String;)V
++    return-object v2
++    :cleanup
++    move-exception v4
++    const/4 v0,0x0
++    invoke-static {v0},LIdentityBroker;->setSocketLabel(Ljava/lang/String;)V
++    throw v4
++    :normal
++    new-instance v0,Landroid/net/LocalServerSocket;
++    const-string v1,"opcamera.fajita.identity.v5"
++    invoke-direct {v0,v1},Landroid/net/LocalServerSocket;-><init>(Ljava/lang/String;)V
++    return-object v0
++    :invalid
++    new-instance v0,Ljava/lang/IllegalStateException;
++    const-string v1,"Invalid OPCamera socket label"
++    invoke-direct {v0,v1},Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++    throw v0
++.end method
++
++.method private static setSocketLabel(Ljava/lang/String;)V
++    .locals 4
++    new-instance v0,Ljava/io/FileOutputStream;
++    const-string v1,"/proc/thread-self/attr/sockcreate"
++    invoke-direct {v0,v1},Ljava/io/FileOutputStream;-><init>(Ljava/lang/String;)V
++    :try_start
++    if-nez p0,:write_label
++    const/4 v1,0x1
++    new-array v1,v1,[B
++    goto :write
++    :write_label
++    sget-object v1,Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
++    invoke-virtual {p0,v1},Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
++    move-result-object v1
++    :write
++    invoke-virtual {v0,v1},Ljava/io/FileOutputStream;->write([B)V
++    :try_end
++    .catchall {:try_start .. :try_end} :cleanup
++    invoke-virtual {v0},Ljava/io/FileOutputStream;->close()V
++    return-void
++    :cleanup
++    move-exception v2
++    invoke-virtual {v0},Ljava/io/FileOutputStream;->close()V
++    throw v2
++.end method
++
++.method private static socketLabelForUid()Ljava/lang/String;
++    .locals 4
++    sget v0,LIdentityBroker;->uid:I
++    const/16 v1,0x2710
++    sub-int/2addr v0,v1
++    if-ltz v0,:invalid
++    const/16 v1,0x2710
++    if-ge v0,v1,:invalid
++    new-instance v1,Ljava/lang/StringBuilder;
++    const-string v2,"u:r:opcamera_broker_socket:s0:c"
++    invoke-direct {v1,v2},Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    and-int/lit16 v2,v0,0xff
++    invoke-virtual {v1,v2},Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    const-string v2,",c"
++    invoke-virtual {v1,v2},Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    ushr-int/lit8 v0,v0,0x8
++    add-int/lit16 v0,v0,0x100
++    invoke-virtual {v1,v0},Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    const-string v2,",c512,c768"
++    invoke-virtual {v1,v2},Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v1},Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v0
++    return-object v0
++    :invalid
++    new-instance v0,Ljava/lang/IllegalStateException;
++    const-string v1,"Unsupported camera UID for socket context"
++    invoke-direct {v0,v1},Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
++    throw v0
 +.end method

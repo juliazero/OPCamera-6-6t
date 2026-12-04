@@ -52,15 +52,15 @@ if [ -f "$D/rom-camera-replacements.txt" ]; then
     done < "$D/rom-camera-replacements.txt"
 fi
 [ "$(getenforce)" = Enforcing ] || fail 'SELinux not enforcing'
+# Never dump the camera HAL during boot. A prematurely closed dumpsys pipe
+# can deliver SIGPIPE to the legacy HIDL provider. Camera IDs and readiness
+# are checked by the application before publishing its camera list.
 i=0
-while :; do
-    count=$(dumpsys -t 5 media.camera 2>/dev/null | awk '/Number of camera devices:/{print $NF; exit}')
-    case "$count" in ''|*[!0-9]*) count=0 ;; esac
-    [ "$count" -ge 4 ] && break
-    [ "$i" -lt 15 ] || fail "Expected at least 4 camera devices; found $count"
+while [ "$(service check media.camera 2>/dev/null)" != 'Service media.camera: found' ]; do
+    [ "$i" -lt 15 ] || fail 'Camera service unavailable'
     sleep 2
     i=$((i+1))
 done
-printf '%s\n' 'PASS: effective native payload, APK, SELinux, camera device count; starting broker' >> "$LOG"
+printf '%s\n' 'PASS: effective native payload, APK, SELinux, camera Binder service registered; starting broker; app verifies camera IDs' >> "$LOG"
 status '[?] Starting identity broker...'
 exec /system/bin/sh "$D/identity-supervisor.sh" >> "$LOG" 2>&1
