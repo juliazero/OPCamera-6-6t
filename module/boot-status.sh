@@ -34,7 +34,13 @@ fi
 APK=/system/app/OnePlusCamera/OnePlusCamera.apk
 [ -f "$APK" ] || fail 'System camera APK not mounted'
 sum=$(sha256sum "$APK") || fail 'System APK missing'
-[ "${sum%% *}" = @APK_SHA256@ ] || fail 'System APK hash mismatch'
+if [ "${sum%% *}" != @APK_SHA256@ ]; then
+    staged=$(sha256sum "$D/system/app/OnePlusCamera/OnePlusCamera.apk" 2>/dev/null)
+    printf '%s\n' "Expected APK SHA-256: @APK_SHA256@" \
+        "Mounted APK SHA-256: ${sum%% *}" \
+        "Staged APK SHA-256: ${staged%% *}" >> "$LOG"
+    fail 'System APK hash mismatch'
+fi
 p=$(pm path --user 0 com.oneplus.camera 2>&1)
 [ "$p" = "package:$APK" ] || fail 'System camera package unavailable or shadowed by a data app'
 /system/bin/cmd package list packages -s --user 0 com.oneplus.camera | grep -qx 'package:com.oneplus.camera' || fail 'Camera is not registered as a system app'

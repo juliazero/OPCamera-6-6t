@@ -95,3 +95,21 @@ All three videos were saved to MediaStore. The same application process
 remained active throughout. No timestamp mismatches or camera errors
 were observed in these test windows. Longer recordings, repeated stress
 tests and physical image-quality checks remain outstanding.
+
+### HFR stop and cross-application handoff
+
+The previous HFR session retained recording=true after MediaRecorder
+stop, allowing preview requests to keep targeting the encoder. On SDK35
+restore preview-only repeating requests before stopping the recorder.
+System-module test: 886 encoded 1080p240 frames, MP4 saved, preview-only
+request confirmed. Leaving for Aperture completed flush and disconnect;
+Aperture opened camera 0. Returning to OPCamera failed OEM identity
+acknowledgement repeatedly, even after a later retry. Do not weaken
+identity checks. This is still experimental; 480fps and full regression
+of the stop change are pending.
+
+Two obsolete local test ZIPs contain incorrect APK hashes in both
+boot-status and identity-supervisor: 1.0.2-Android15-experimental and
+delayed-initialization-test. Do not distribute them. KSU report of
+System APK hash mismatch is consistent with the older artifact, but
+the specific tester ZIP and mount state have not been verified.

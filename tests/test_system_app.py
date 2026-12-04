@@ -31,6 +31,25 @@ class SystemAppTests(unittest.TestCase):
         self.assertIn('verify_service || return 1', broker)
         self.assertIn('verify_service || {', broker)
 
+    def test_packaged_apk_hash_bindings(self):
+        import tempfile
+        from build import validate_apk_hash_bindings
+        camera="a"*64
+        service="b"*64
+        manifest={SYSTEM_PATH.lstrip("/"):camera,
+                  "system/app/OnePlusCameraService/OnePlusCameraService.apk":service}
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            for name in ("boot-status.sh","identity-supervisor.sh"):
+                (root/name).write_text(camera+" "+service,encoding="ascii")
+            validate_apk_hash_bindings(root,manifest)
+            (root/"boot-status.sh").write_text("c"*64+" "+service,encoding="ascii")
+            with self.assertRaises(ValueError):
+                validate_apk_hash_bindings(root,manifest)
+            (root/"boot-status.sh").write_text(camera+" "+service+" @APK_SHA256@",encoding="ascii")
+            with self.assertRaises(ValueError):
+                validate_apk_hash_bindings(root,manifest)
+
     def test_embedded_broker(self):
         cfg = json.loads((ROOT / "oxygenos-apks.json").read_text("utf8"))
         service = cfg["system/app/OnePlusCameraService/OnePlusCameraService.apk"]
