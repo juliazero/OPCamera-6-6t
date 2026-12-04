@@ -53,7 +53,7 @@ class ModuleCompatibilityTests(unittest.TestCase):
             lib = root / "eis.so"
             def invoke(mode, size):
                 return self.run_shell('sh "$1" "$2" "$3" "$4"', sh.as_posix(), mode, lib.as_posix(), str(size))
-            for n in (1784, 1792, 2048, 4096):
+            for n in (160, 1784, 1792, 2048, 4096):
                 with self.subTest(size=n):
                     lib.write_bytes(reference)
                     r = invoke("stage", n)
@@ -67,7 +67,7 @@ class ModuleCompatibilityTests(unittest.TestCase):
                     wanted[104318:104322] = encode(n-4 if n>1784 else n+4)
                     lib.write_bytes(wanted)
                     self.assertNotEqual(invoke("verify", n).returncode, 0)
-            for n in (152, 1780, 1785, 4100):
+            for n in (152, 156, 164, 1780, 1785, 4100):
                 lib.write_bytes(reference)
                 self.assertNotEqual(invoke("stage", n).returncode, 0)
                 self.assertEqual(lib.read_bytes(), reference)
@@ -153,6 +153,7 @@ class ModuleCompatibilityTests(unittest.TestCase):
                                             ('sdm845','37','OnePlus6T','ONEPLUS A6013','fajita'),
                                             ('sdm845','37','fajita','','fajita'),
                                             ('kona','37','fajita','',None),
+                                            ('sdm845','35','fajita','','fajita'),
                                             ('sdm845','36','fajita','',None),
                                             ('sdm845','37','unknown','',None)]:
             result = self.run_shell(script, platform,sdk,dev,model,MODULE.as_posix())

@@ -1,6 +1,6 @@
 #!/system/bin/sh
 [ "$(getprop ro.board.platform)" = sdm845 ] || return 1
-[ "$(getprop ro.build.version.sdk)" = 37 ] || return 1
+case "$(getprop ro.build.version.sdk)" in 35|37) ;; *) return 1 ;; esac
 DEVICES="$(getprop ro.product.device) $(getprop ro.product.vendor.device) $(getprop ro.product.system.device) $(getprop ro.product.odm.device) $(getprop ro.build.product)"
 MODEL="$(getprop ro.product.model)"
 case "$MODEL" in

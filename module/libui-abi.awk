@@ -75,17 +75,18 @@ function movimm(h,l,    imm,r,v) {
     r=int(imm/128);v=128+imm%128
     return int(v/(2^r))+(v%(2^r))*2^(32-r)
 }
-BEGIN {
-    while((getline line < layout)>0) {
+function load_layout(path,    line,a) {
+    while((getline line < path)>0) {
         if(line ~ /^#/ || line=="") continue
         if(split(line,a," ")!=4 || a[2]<=0 || length(a[3])!=2*a[2] || length(a[4])!=2*a[2]) fail("invalid layout table")
         want[a[1]]=a[2]+0; mask[a[1]]=a[3]; code[a[1]]=a[4]
     }
-    close(layout)
+    close(path)
     if(!("_ZN7android13GraphicBufferC1Ev" in want)) fail("layout table missing")
+}
+BEGIN {
     destructor="_ZN7android13GraphicBufferD0Ev"
     native="_ZNK7android13GraphicBuffer15getNativeBufferEv"
-    want[destructor]=22;want[native]=4
 }
 {
     for(i=1;i<=NF;i++) {
@@ -109,6 +110,20 @@ END {
         if(name==".plt") plt=j
         if(name==".rel.plt") rp=j
     }
+    # Select a verified layout from the actual deleting destructor.
+    for(j=0;j<ss[ds]/16;j++) {
+        o=so[ds]+16*j;idx=u16(o+14)
+        if(!idx || idx>=sc) continue
+        name=str(so[sl[ds]]+u32(o),so[sl[ds]]+ss[sl[ds]])
+        if(name==destructor) {
+            if(dtor_size) fail("duplicate deleting destructor")
+            dtor_size=u32(o+8)
+        }
+    }
+    if(dtor_size==22) load_layout(layout)
+    else if(dtor_size==18) load_layout(layout15)
+    else fail("unsupported deleting destructor size: " dtor_size)
+    want[destructor]=dtor_size;want[native]=4
     for(j=0;j<ss[ds]/16;j++) {
         o=so[ds]+16*j;idx=u16(o+14)
         if(!idx || idx>=sc) continue
@@ -125,6 +140,15 @@ END {
     }
     if(u32(off[native])!=1198534664) fail("native buffer offset differs from 8")
     o=off[destructor];va=addr[destructor]
+    if(dtor_size==18) {
+        # The audited older layout has an unsized deleting destructor.
+        # libgui allocation sites independently establish sizeof=160.
+        if(u32(o)!=1174713616 || u16(o+8)!=17952 || u32(o+10)!=1074849981) fail("unrecognized legacy deleting destructor")
+        if(pltname(thumbtarget(va+4,"blx"))!="_ZN7android13GraphicBufferD1Ev") fail("unexpected destructor target")
+        if(pltname(thunk_target(thumbtarget(va+14,"bw")))!="_ZdlPv") fail("unexpected unsized-delete target")
+        print 160
+        exit
+    }
     if(u32(o)!=1174713616 || u16(o+8)!=17952 || u32(o+14)!=1074849981) fail("unrecognized deleting destructor")
     if(pltname(thumbtarget(va+4,"blx"))!="_ZN7android13GraphicBufferD1Ev") fail("unexpected destructor target")
     dest=thumbtarget(va+18,"bw")
