@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
+
 - Prefer OxygenOS Gallery when available; fall back to the system gallery review action and then the standard viewer. Preserve secure camera handling.
 
 - Avoid dumping the legacy camera HAL during boot: a closed dumpsys pipe can terminate the provider with SIGPIPE. Check Binder registration instead; the app validates the complete camera list.

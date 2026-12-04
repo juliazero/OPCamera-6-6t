@@ -8,7 +8,7 @@ and device-specific image processing.
 
 ## Compatibility
 
-- OnePlus 6T: tested on LineageOS 24; Evolution X compatibility reported by a tester.
+- OnePlus 6T: tested on LineageOS 24, Evolution X 17 and DerpFest 17.
 - OnePlus 6: supported by the installer, not yet tested on hardware.
 - Root: Magisk or APatch; KernelSU support is implemented but not yet verified on hardware.
 
