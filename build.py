@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build OPCamera from the pinned official OxygenOS OTA."""
 import argparse
+import re
 import hashlib
 import json
 import os
@@ -258,6 +259,19 @@ def main():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
         if not release.read_metadata()["version"]:
             prop=staging/"module.prop";prop.write_text(prop.read_text("utf8").replace("version=\n","version=dev\n").replace("versionCode=0\n","versionCode=1\n"),"utf8",newline="\n")
+        # Legacy bundled-system-app scanning needs a real ARM64 library directory.
+        camera_dir=staging/"system/app/OnePlusCamera"
+        with zipfile.ZipFile(camera_dir/"OnePlusCamera.apk") as apk:
+            native_entries=sorted(n for n in apk.namelist()
+                                  if re.fullmatch(r"lib/arm64-v8a/lib[A-Za-z0-9_.-]+[.]so",n))
+            require(len(native_entries)==len(set(native_entries))==22,"Unexpected Camera APK ARM64 library set")
+            hashes=[]
+            for n in native_entries:
+                dest="lib/arm64/"+n.rsplit("/",1)[1]
+                data=apk.read(n)
+                write(camera_dir/dest,data)
+                hashes.append(sha(data)+"  "+dest+"\n")
+            write(staging/"app-native-hashes.txt","".join(hashes).encode("ascii"))
         apkhash=tc.filehash(staging/"system/app/OnePlusCamera/OnePlusCamera.apk")
         servicehash=tc.filehash(staging/"system/app/OnePlusCameraService/OnePlusCameraService.apk")
         for name in ("boot-status.sh","identity-supervisor.sh"):

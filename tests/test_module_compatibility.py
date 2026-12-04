@@ -143,6 +143,32 @@ class ModuleCompatibilityTests(unittest.TestCase):
                 self.assertEqual('mounting metamodule is required' in result.stdout, manager != 'magisk')
         self.assertNotEqual(self.run_shell(harness + block, 'false','false','', MODULE.as_posix()).returncode, 0)
 
+    def test_app_native_library_integrity(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            camera = root / "system/app/OnePlusCamera"
+            lib = camera / "lib/arm64"
+            lib.mkdir(parents=True)
+            script = root / "check-app-native.sh"
+            script.write_bytes((MODULE / script.name).read_bytes())
+            rows = []
+            for i in range(22):
+                name = f"libtest{i}.so"
+                data = name.encode("ascii")
+                (lib / name).write_bytes(data)
+                rows.append(f"{hashlib.sha256(data).hexdigest()}  lib/arm64/{name}\n")
+            manifest = root / "app-native-hashes.txt"
+            manifest.write_text("".join(rows), "ascii", newline="\n")
+            def invoke():
+                return self.run_shell('sh "$1" input', script.as_posix())
+            self.assertEqual(invoke().returncode, 0)
+            (lib / "libtest0.so").write_bytes(b"corrupted")
+            self.assertNotEqual(invoke().returncode, 0)
+            (lib / "libtest0.so").write_bytes(b"libtest0.so")
+            manifest.write_text("".join(rows[:-1]), "ascii", newline="\n")
+            self.assertNotEqual(invoke().returncode, 0)
+
     def test_device_detection(self):
         harness = ('getprop() { case "$1" in -Z) echo "$CONTEXT" ;; ro.board.platform) echo "$PLATFORM" ;; '
                    'ro.build.version.sdk) echo "$SDK" ;; ro.product.device) echo "$DEV" ;; '

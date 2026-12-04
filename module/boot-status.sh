@@ -19,6 +19,7 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
 done
 
 sh "$D/check-native.sh" output >> "$LOG" 2>&1 || fail 'Native compatibility check failed; check mount provider'
+sh "$D/check-app-native.sh" output >> "$LOG" 2>&1 || fail "Camera native library mount mismatch"
 profile="$D/system/vendor/etc/media_profiles_vendor.xml"
 if [ -f "$profile" ]; then
     cmp -s "$profile" /vendor/etc/media_profiles_vendor.xml || fail 'AAC profile mount mismatch'

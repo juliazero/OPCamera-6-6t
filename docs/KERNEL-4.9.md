@@ -19,7 +19,20 @@ Android versions are independently validated.
   logging experiment is not yet a proven fix. 720p480 unverified.
 - Rebuilt full test module with regenerated APK integrity hashes. Boot
   checks passed, effective stock HAL hashes verified, Enforcing retained.
-  Functional portrait/HFR retest pending after unlocking device.
+  Rear portrait enters and saves a 4608x3456 JPEG; low-light fallback
+  copied the unblurred input, so depth blur is not confirmed.
+- Front portrait failed because Android 15 bundled-app scanning assigned
+  primaryCpuAbi=null and did not expose APK JNI libraries. Installing
+  the identical APK as a data update assigned arm64-v8a, Sensetime
+  initialization returned 0 and a front portrait JPEG was saved.
+  Package the 22 verified ARM64 libraries in the system app's lib/arm64
+  directory and check their hashes at install and boot. System-app
+  retest passed: license initialization returned 0, front and rear
+  JPEGs saved, and switching both directions succeeded. Package Manager
+  still reports primaryCpuAbi=null; the explicit library directory works.
+- After restoring RTB, 1080p240 encoded 883 frames; 720p480 encoded
+  1821 frames in a four-second test without timestamp errors. Further
+  repetitions are needed to rule out the earlier intermittent failure.
 
 The kernel version is not a substitute for checking ROM property labels
 or GraphicBuffer ABI. Consider installer selection by both dimensions
