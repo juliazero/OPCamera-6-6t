@@ -24,6 +24,12 @@ and otherwise opens a compatible gallery.
 
 ## Installation
 
+For KernelSU and KernelSU Next, disable **Umount modules** in the manager
+settings before rebooting. Otherwise Android may register the camera while
+its APK is hidden from the launcher and other app processes, causing a
+missing icon or app name and startup failures. Reboot after changing this
+setting. This global setting also affects other apps using default profiles.
+
 1. Download the module ZIP from [Releases](https://github.com/juliazero/OPCamera-6-6t/releases).
 2. If you have a user-installed OnePlus Camera APK or an app update, remove it first.
 3. Install the ZIP using your root manager.
