@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 — 2026-12-04
 
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
 
