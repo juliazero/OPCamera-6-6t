@@ -166,6 +166,7 @@ def make_assets(directory):
     text = changelog.decode("utf8")
     if UNRELEASED.search(text):
         raise ValueError("The module ZIP contains an Unreleased changelog section.")
+    write_update(directory / "update.json", update_data(meta))
     (directory / "module.prop").write_bytes(module_prop)
     (directory / "CHANGELOG.md").write_bytes(changelog)
     notes = release_notes(text, meta["version"])

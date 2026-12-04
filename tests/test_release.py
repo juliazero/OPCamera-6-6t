@@ -54,7 +54,7 @@ class ReleaseTests(unittest.TestCase):
                 archive.writestr("CHANGELOG.md", changelog)
             with patch.object(release, "read_metadata", return_value=meta):
                 release.make_assets(folder)
-            self.assertFalse((folder / "update.json").exists())
+            self.assertEqual(json.loads((folder / "update.json").read_text(encoding="utf8")), release.update_data(meta))
             self.assertEqual((folder / "CHANGELOG.md").read_text(encoding="utf8"), changelog)
             self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "- Current change")
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
