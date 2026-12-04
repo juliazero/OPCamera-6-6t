@@ -820,7 +820,17 @@
  
      .line 8544
      iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
-@@ -39573,6 +39759,13 @@
+@@ -39506,6 +39692,9 @@
+ 
+     .line 8698
+     :cond_c9
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->portDrainIdleModeSwitch()Z
++    move-result v7
++    if-nez v7, :cond_e6
+     iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSessionCallback:Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
+ 
+     iget-object v8, v7, Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;->syncLock:Ljava/lang/Object;
+@@ -39573,6 +39762,13 @@
      .line 8724
      iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
  
@@ -834,7 +844,7 @@
      invoke-virtual {v7}, Landroid/hardware/camera2/CameraCaptureSession;->close()V
  
      .line 8728
-@@ -39610,6 +39803,7 @@
+@@ -39610,6 +39806,7 @@
      invoke-static {v7, v9}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
  
      .line 8737
@@ -842,7 +852,7 @@
      monitor-exit v8
      :try_end_11b
      .catchall {:try_start_eb .. :try_end_11b} :catchall_18b
-@@ -40419,7 +40613,7 @@
+@@ -40419,7 +40616,7 @@
  .end method
  
  .method private updateAecSettled(Landroid/hardware/camera2/CaptureResult;)Z
@@ -851,7 +861,7 @@
      .param p1, "result"    # Landroid/hardware/camera2/CaptureResult;
  
      .prologue
-@@ -40430,9 +40624,38 @@
+@@ -40430,9 +40627,38 @@
      .line 9889
      sget-object v0, Lcom/oneplus/camera/CameraImpl;->KEY_IS_AEC_SETTLED:Landroid/hardware/camera2/CaptureResult$Key;
  
@@ -892,7 +902,7 @@
  
      packed-switch v0, :pswitch_data_12
  
-@@ -43651,7 +43874,9 @@
+@@ -43651,7 +43877,9 @@
  
      move-result v1
  
@@ -903,7 +913,7 @@
  
      .line 9790
      iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewSize:Landroid/util/Size;
-@@ -43670,7 +43895,6 @@
+@@ -43670,7 +43898,6 @@
      return-void
  
      .line 9793
@@ -911,7 +921,7 @@
      invoke-static {p1}, Lcom/oneplus/util/AspectRatio;->get(Landroid/util/Size;)Lcom/oneplus/util/AspectRatio;
  
      move-result-object v0
-@@ -44300,7 +44524,7 @@
+@@ -44300,7 +44527,7 @@
  
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -920,7 +930,7 @@
  
      move-result-object v3
  
-@@ -47436,7 +47660,9 @@
+@@ -47436,7 +47663,9 @@
  
      .line 8255
      :cond_6e
@@ -930,7 +940,7 @@
  
      .line 8266
      :try_start_71
-@@ -47855,3 +48081,385 @@
+@@ -47855,3 +48084,414 @@
  
      return v0
  .end method
@@ -1315,4 +1325,33 @@
 +    invoke-virtual {p1, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 +    :throw
 +    throw v0
++.end method
++
++.method private portDrainIdleModeSwitch()Z
++    .locals 5
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 35
++    if-ne v0, v1, :no
++    iget-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    cmp-long v4,v0,v2
++    if-lez v4,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsVideoRecordingStarted:Z
++    if-nez v0,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
++    if-nez v0,:no
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:no
++    const-string v0,"FajitaSession"
++    const-string v1,"Idle mode switch: drain without explicit HAL flush"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,1
++    return v0
++    :no
++    const/4 v0,0
++    return v0
 +.end method

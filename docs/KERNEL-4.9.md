@@ -64,3 +64,22 @@ not established by these tests. RAW file size was 32,584,176 bytes.
 Logs are kept locally in .work/crdroid15-abi (not tracked).
 No application, HAL or framework code changes were made during this
 regression run.
+
+## Idle session drain experiment
+
+The failed Night-to-Pro transition stopped at abortCaptures() without
+returning. Failed Panorama-to-HFR also showed invalid CamX metadata
+slots after session replacement. On SDK 35 only, skip the explicit HAL
+flush during a marked mode switch if capture state is STOPPED, the device
+has not been evicted and recording has not started. stopRepeating() and
+normal session replacement/close remain in use. Active capture and error
+handling are unchanged.
+
+Device tests with the signed temporary APK update:
+- Night-to-Pro: two passes, both JPEGs saved in each run.
+- Panorama-to-480fps: two passes, 1843 and 1847 encoded video frames.
+- HFR-to-Night: existing abort path retained; capture passed.
+
+These results are promising but do not prove that the intermittent
+failures are eliminated. Full system-module regression is pending.
+No timestamp validation or metadata manipulation was added.
