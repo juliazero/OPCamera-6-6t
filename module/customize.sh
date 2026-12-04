@@ -1,6 +1,6 @@
 #!/system/bin/sh
 [ "$BOOTMODE" = true ] || abort "! Install from the root manager app, not recovery."
-. "$MODPATH/check-device.sh" || abort "! OnePlus 6 / 6T, Snapdragon 845, kernel 4.9, Android 15/17, and the stock RTB camera property context required."
+. "$MODPATH/check-device.sh" || abort "! OnePlus 6 / 6T, Snapdragon 845, kernel 4.9, Android 15 (SDK 35), and the stock RTB camera property context required."
 if [ "$KSU" = true ]; then
     manager=kernelsu
 elif [ "$APATCH" = true ]; then
@@ -12,6 +12,7 @@ else
 fi
 version=$(sed -n 's/^version=//p' "$MODPATH/module.prop")
 ui_print "- OPCamera $version / $device / $manager"
+ui_print "- Compatibility: Android SDK $android_sdk / kernel $kernel_family / RTB $rtb_profile"
 case "$manager" in
     apatch|kernelsu)
         ui_print "! An enabled vendor-capable mounting metamodule is required."

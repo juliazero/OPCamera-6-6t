@@ -177,7 +177,9 @@ class ModuleCompatibilityTests(unittest.TestCase):
         script = 'PLATFORM=$1; SDK=$2; DEV=$3; MODEL=$4; KERNEL=$5; CONTEXT=$6;\n' + harness + '. "$7/check-device.sh" || exit 1; echo "$device"'
         context = 'u:object_r:camera_prop:s0'
         for platform,sdk,dev,model,kernel,ctx,want in [
-            ('sdm845','37','OnePlus6','ONEPLUS A6003','4.9.337-perf',context,'enchilada'),
+            ('sdm845','35','OnePlus6','ONEPLUS A6003','4.9.337-perf',context,'enchilada'),
+            ('sdm845','37','OnePlus6','ONEPLUS A6003','4.9.337-perf',context,None),
+            ('sdm845','35','fajita','','4.19.325',context,None),
             ('sdm845','35','OnePlus6T','ONEPLUS A6013','4.9.337-perf',context,'fajita'),
             ('sdm845','35','fajita','','4.9.337',context,'fajita'),
             ('sdm845','37','fajita','','4.19.325',context,None),

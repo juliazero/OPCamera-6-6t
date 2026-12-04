@@ -18,6 +18,8 @@ from scripts import release, stock_extract, stock_native, toolchain as tc, unifi
 ROOT = Path(__file__).resolve().parent
 SPEC = stock_extract.SPEC
 APKS = stock_extract.APKS
+# This experimental branch builds only the validated Android 15 profile.
+ANDROID_SDK = 35
 
 
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -42,30 +44,35 @@ def apply_binary(data,patch):
     require(sha(out)==patch["output_sha256"],"Binary patch output mismatch")
     return bytes(out)
 
-def apply_smali(data,patch,tools,work):
+def apply_smali(data,patch,tools,work,layers=()):
     require(sha(data)==patch["input_sha256"],"DEX preimage mismatch")
     work.mkdir(parents=True,exist_ok=True)
     dex=work/"original.dex";dex.write_bytes(data);smali=work/"smali"
     tc.run(tools["java"],"-cp",tools["smali"],"com.android.tools.smali.baksmali.Main","disassemble",dex,"-o",smali)
-    for edit in patch["files"]:
-        p=smali/edit["path"]
-        require(p.resolve().is_relative_to(smali.resolve()),"Invalid patch path")
-        require(p.exists()!=edit.get("new",False),"Unexpected class presence: "+edit["path"])
-        original=p.read_text(encoding="utf8") if p.exists() else ""
-        require(sha(original.encode())==edit["input_sha256"],"Smali preimage mismatch: "+edit["path"])
-        diff_path=(ROOT/edit["patch"]).resolve()
-        require(diff_path.is_relative_to((ROOT/"patches"/"smali").resolve()),"Invalid diff path")
-        patched=unified_diff.apply(original,diff_path.read_text(encoding="utf8"),edit["path"])
-        require(sha(patched.encode())==edit["output_sha256"],"Smali output mismatch: "+edit["path"])
-        if edit.get("remove",False):p.unlink()
-        else:
-            p.parent.mkdir(parents=True,exist_ok=True)
-            p.write_text(patched,encoding="utf8",newline="\n")
-    output=work/"patched.dex"
-    tc.run(tools["java"],"-cp",tools["smali"],"com.android.tools.smali.smali.Main","assemble",smali,"-o",output)
-    b=output.read_bytes()
-    require(sha(b)==patch["output_sha256"],"Assembled DEX differs from verified reference")
+    current_hash=sha(data)
+    for patch in (patch,*layers):
+        require(current_hash==patch["input_sha256"],"DEX layer preimage mismatch")
+        for edit in patch["files"]:
+            p=smali/edit["path"]
+            require(p.resolve().is_relative_to(smali.resolve()),"Invalid patch path")
+            require(p.exists()!=edit.get("new",False),"Unexpected class presence: "+edit["path"])
+            original=p.read_text(encoding="utf8") if p.exists() else ""
+            require(sha(original.encode())==edit["input_sha256"],"Smali preimage mismatch: "+edit["path"])
+            diff_path=(ROOT/edit["patch"]).resolve()
+            require(diff_path.is_relative_to((ROOT/"patches"/"smali").resolve()),"Invalid diff path")
+            patched=unified_diff.apply(original,diff_path.read_text(encoding="utf8"),edit["path"])
+            require(sha(patched.encode())==edit["output_sha256"],"Smali output mismatch: "+edit["path"])
+            if edit.get("remove",False):p.unlink()
+            else:
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_text(patched,encoding="utf8",newline="\n")
+        output=work/"patched.dex"
+        tc.run(tools["java"],"-cp",tools["smali"],"com.android.tools.smali.smali.Main","assemble",smali,"-o",output)
+        b=output.read_bytes()
+        require(sha(b)==patch["output_sha256"],"Assembled DEX differs from verified reference")
+        current_hash=sha(b)
     return b
+
 
 def local_key(tools):
     directory=ROOT/".keys";directory.mkdir(exist_ok=True)
@@ -135,7 +142,13 @@ def stock_apk(stock, dest, cfg, tools, key, pw, work, alias="opcamera"):
                 spec = cfg["patches"][name]
                 kind = spec["kind"]
                 meta=read_json(ROOT/spec["path"])
-                if kind=="smali":data=apply_smali(data,meta,tools,work/name)
+                if kind=="smali":
+                    layer_paths=spec.get("android_layers",{})
+                    layers=[]
+                    if layer_paths:
+                        require(str(ANDROID_SDK) in layer_paths,"No DEX overlay for selected Android SDK")
+                        layers=[read_json(ROOT/layer_paths[str(ANDROID_SDK)])]
+                    data=apply_smali(data,meta,tools,work/name,layers)
                 elif kind=="binary":data=apply_binary(data,meta)
                 else:raise ValueError("Unknown stock APK patch type")
             if name == "AndroidManifest.xml" and "manifest_post_patch" in cfg:
@@ -206,6 +219,7 @@ def main():
     parser.add_argument("--stock",type=Path,default=ROOT/".work"/"oxygenos-files",help="Cache for verified extracted files")
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos1122",help="Cache for verified OTA operations")
     parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
+    parser.add_argument("--android-sdk",type=int,choices=[ANDROID_SDK],default=ANDROID_SDK,help="Android API level for this build profile")
     parser.add_argument("--output",type=Path,help="Override the ZIP path derived from module/module.prop")
     parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
     parser.add_argument("--signing-password-file",type=Path,help="Password file for the existing PKCS12 key")

@@ -6,4 +6,4 @@ file=${1:-/system/lib/libui.so}
 size=$(stat -c %s "$file") || exit 1
 [ "$size" -ge 52 ] && [ "$size" -le 2097152 ] || { echo "Invalid libui size: $file" >&2; exit 1; }
 # Read only; the APK and ROM libraries are never modified.
-od -An -v -tu1 "$file" | awk -v layout="$D/libui-layout.txt" -v layout15="$D/libui-layout-v15.txt" -f "$D/libui-abi.awk"
+od -An -v -tu1 "$file" | awk -v layout="$D/libui-layout.txt" -v layout15="$D/compat/android-35/libui-layout.txt" -f "$D/libui-abi.awk"

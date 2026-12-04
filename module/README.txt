@@ -1,10 +1,9 @@
-EXPERIMENTAL KERNEL 4.9 BRANCH
-Not an official release. Android 15 crDroid tests in progress; rear portrait
-and intermittent high-speed failures are unresolved. Requires an existing
-camera_prop context for persist.camera.dualcam.mode. No SELinux changes.
-
-OPCamera for OnePlus 6 / 6T
-OxygenOS Camera 3.14.40 on Android 17 (SDK 37), Snapdragon 845.
+EXPERIMENTAL OPCamera for OnePlus 6 / 6T
+Android 15 (SDK 35) / kernel 4.9 only.
+Requires the verified GraphicBuffer ABI and the existing stock RTB
+camera_prop context. No SELinux changes. Tested on crDroid 15, OnePlus
+6T. Other ROMs and OnePlus 6 require physical validation. Use the main
+branch for the existing Android 17 release.
 
 Install through your root manager and reboot. APatch and KernelSU require
 an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;

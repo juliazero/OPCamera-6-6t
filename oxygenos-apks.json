@@ -59,7 +59,10 @@
       },
       "classes32.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes32/metadata.json"
+        "path": "patches/smali/OnePlusCamera/classes32/metadata.json",
+        "android_layers": {
+          "35": "patches/smali/OnePlusCamera/classes32/android-35/metadata.json"
+        }
       },
       "classes6.dex": {
         "kind": "smali",

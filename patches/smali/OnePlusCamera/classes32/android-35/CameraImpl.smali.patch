@@ -1,0 +1,257 @@
+--- a/com/oneplus/camera/CameraImpl.smali
++++ b/com/oneplus/camera/CameraImpl.smali
+@@ -1127,6 +1127,8 @@
+ .field private m_IsSuperNightDetected:Z
+ 
+ .field private m_IsVideoRecordingStarted:Z
++
++.field private m_PortHighSpeedStarting:Z
+ 
+ .field private m_IsWaitingBokehPictureBeforeStopPreview:Z
+ 
+@@ -10673,7 +10675,7 @@
+ 
+     iget-object v5, v0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+-    invoke-virtual {v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    invoke-direct {v0, v5}, Lcom/oneplus/camera/CameraImpl;->portBuildHighSpeedPreview(Landroid/hardware/camera2/CaptureRequest$Builder;)Landroid/hardware/camera2/CaptureRequest;
+ 
+     move-result-object v5
+ 
+@@ -26135,6 +26137,7 @@
+     .line 5653
+     :cond_87
+     :goto_87
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->portWaitForPortraitResources()V
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v4, Ljava/lang/StringBuilder;
+@@ -33591,7 +33594,7 @@
+     :try_start_d9
+     iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+-    invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    invoke-direct {p0, v0}, Lcom/oneplus/camera/CameraImpl;->portBuildHighSpeedPreview(Landroid/hardware/camera2/CaptureRequest$Builder;)Landroid/hardware/camera2/CaptureRequest;
+ 
+     move-result-object v8
+ 
+@@ -38123,13 +38126,14 @@
+ 
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+-    invoke-virtual {v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->portBuildHighSpeedPreview(Landroid/hardware/camera2/CaptureRequest$Builder;)Landroid/hardware/camera2/CaptureRequest;
+ 
+     move-result-object v3
+ 
+     invoke-virtual {v2, v3}, Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;->createHighSpeedRequestList(Landroid/hardware/camera2/CaptureRequest;)Ljava/util/List;
+ 
+     move-result-object v1
++    invoke-direct {p0,v1}, Lcom/oneplus/camera/CameraImpl;->portLogHfrTargets(Ljava/util/List;)V
+ 
+     .line 8167
+     .local v1, "requestList":Ljava/util/List;, "Ljava/util/List<Landroid/hardware/camera2/CaptureRequest;>;"
+@@ -39688,6 +39692,9 @@
+ 
+     .line 8698
+     :cond_c9
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->portDrainIdleModeSwitch()Z
++    move-result v7
++    if-nez v7, :cond_e6
+     iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSessionCallback:Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
+ 
+     iget-object v8, v7, Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;->syncLock:Ljava/lang/Object;
+@@ -44520,7 +44527,7 @@
+ 
+     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
+-    invoke-virtual {v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    invoke-direct {p0, v3}, Lcom/oneplus/camera/CameraImpl;->portBuildHighSpeedPreview(Landroid/hardware/camera2/CaptureRequest$Builder;)Landroid/hardware/camera2/CaptureRequest;
+ 
+     move-result-object v3
+ 
+@@ -47656,7 +47663,9 @@
+ 
+     .line 8255
+     :cond_6e
++    iput-boolean v5, p0, Lcom/oneplus/camera/CameraImpl;->m_PortHighSpeedStarting:Z
+     invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->startPreviewRequestDirectly()Z
++    iput-boolean v4, p0, Lcom/oneplus/camera/CameraImpl;->m_PortHighSpeedStarting:Z
+ 
+     .line 8266
+     :try_start_71
+@@ -48315,3 +48324,174 @@
+     const/4 v0,0x0
+     return v0
+ .end method
++
++.method private portWaitForPortraitResources()V
++    .locals 3
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 35
++    if-ne v0, v1, :done
++    const-string v0, "3"
++    iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_OpenCameraId:Ljava/lang/String;
++    invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :done
++    const-string v0, "FajitaPortrait"
++    const-string v1, "Wait for prior camera resources"
++    invoke-static {v0,v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const-wide/16 v0, 1000
++    invoke-static {v0,v1}, Landroid/os/SystemClock;->sleep(J)V
++    :done
++    return-void
++.end method
++.method private portLogHfrTargets(Ljava/util/List;)V
++    .locals 7
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 35
++    if-ne v0,v1,:done
++    new-instance v0, Ljava/lang/StringBuilder;
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++    const-string v1, "HFR targets: "
++    invoke-virtual {v0,v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++    move-result-object v1
++    :loop
++    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
++    move-result v2
++    if-eqz v2,:log
++    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++    move-result-object v2
++    check-cast v2,Landroid/hardware/camera2/CaptureRequest;
++    invoke-virtual {v2}, Landroid/hardware/camera2/CaptureRequest;->getTargets()Ljava/util/Collection;
++    move-result-object v2
++    invoke-interface {v2}, Ljava/util/Collection;->size()I
++    move-result v3
++    invoke-virtual {v0,v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    const-string v3, "/"
++    invoke-virtual {v0,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    iget-object v3,p0,Lcom/oneplus/camera/CameraImpl;->m_VideoSurface:Landroid/view/Surface;
++    invoke-interface {v2,v3}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
++    move-result v3
++    invoke-virtual {v0,v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++    const-string v3, " "
++    invoke-virtual {v0,v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    goto :loop
++    :log
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "FajitaHFR"
++    invoke-static {v1,v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :done
++    return-void
++.end method
++
++.method private portBuildHighSpeedPreview(Landroid/hardware/camera2/CaptureRequest$Builder;)Landroid/hardware/camera2/CaptureRequest;
++    .locals 9
++    invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    move-result-object v0
++    sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v2, 35
++    if-ne v1, v2, :done
++    iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSession:Landroid/hardware/camera2/CameraCaptureSession;
++    instance-of v1, v1, Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
++    if-eqz v1, :done
++    iget-boolean v1, p0, Lcom/oneplus/camera/CameraImpl;->m_IsVideoRecordingStarted:Z
++    if-nez v1, :done
++    iget-boolean v1, p0, Lcom/oneplus/camera/CameraImpl;->m_PortHighSpeedStarting:Z
++    if-nez v1, :done
++    sget-object v1, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
++    invoke-virtual {v0, v1}, Landroid/hardware/camera2/CaptureRequest;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
++    move-result-object v2
++    check-cast v2, Landroid/util/Range;
++    if-eqz v2, :done
++    invoke-virtual {v2}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
++    move-result-object v3
++    check-cast v3, Ljava/lang/Integer;
++    invoke-virtual {v2}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
++    move-result-object v4
++    check-cast v4, Ljava/lang/Integer;
++    invoke-virtual {v3, v4}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
++    move-result v3
++    if-eqz v3, :done
++    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
++    move-result v3
++    const/16 v5, 240
++    if-ne v3, v5, :check480
++    const/16 v5, 30
++    goto :range
++    :check480
++    const/16 v5, 480
++    if-ne v3, v5, :done
++    const/16 v5, 60
++    :range
++    invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest;->getTargets()Ljava/util/Collection;
++    move-result-object v6
++    iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_VideoSurface:Landroid/view/Surface;
++    const/4 v8, 0x0
++    if-eqz v7, :single
++    invoke-interface {v6, v7}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
++    move-result v8
++    :single
++    invoke-interface {v6}, Ljava/util/Collection;->size()I
++    move-result v6
++    sub-int/2addr v6, v8
++    const/4 v3, 0x1
++    if-ne v6, v3, :done
++    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    move-result-object v5
++    new-instance v6, Landroid/util/Range;
++    invoke-direct {v6, v5, v4}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
++    if-eqz v8, :set_range
++    invoke-virtual {p1, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->removeTarget(Landroid/view/Surface;)V
++    :set_range
++    :try_start
++    invoke-virtual {p1, v1, v6}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
++    move-result-object v0
++    :try_end
++    .catchall {:try_start .. :try_end} :restore
++    invoke-virtual {p1, v1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    if-eqz v8, :log
++    invoke-virtual {p1, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
++    :log
++    const-string v1, "FajitaHFR"
++    const-string v2, "Use variable FPS preview request"
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :done
++    return-object v0
++    :restore
++    move-exception v0
++    invoke-virtual {p1, v1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    if-eqz v8, :throw
++    invoke-virtual {p1, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
++    :throw
++    throw v0
++.end method
++
++.method private portDrainIdleModeSwitch()Z
++    .locals 5
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 35
++    if-ne v0, v1, :no
++    iget-wide v0,p0,Lcom/oneplus/camera/CameraImpl;->m_FajitaModeDeadline:J
++    invoke-static {},Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    cmp-long v4,v0,v2
++    if-lez v4,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsVideoRecordingStarted:Z
++    if-nez v0,:no
++    iget-boolean v0,p0,Lcom/oneplus/camera/CameraImpl;->m_IsDeviceEvicted:Z
++    if-nez v0,:no
++    sget-object v0,Lcom/oneplus/camera/CameraImpl;->PROP_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraImpl;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:no
++    const-string v0,"FajitaSession"
++    const-string v1,"Idle mode switch: drain without explicit HAL flush"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    const/4 v0,1
++    return v0
++    :no
++    const/4 v0,0
++    return v0
++.end method
