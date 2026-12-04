@@ -83,3 +83,15 @@ Device tests with the signed temporary APK update:
 These results are promising but do not prove that the intermittent
 failures are eliminated. Full system-module regression is pending.
 No timestamp validation or metadata manipulation was added.
+
+### System module confirmation
+
+After reboot, the kernel49-drain-test module passed boot integrity checks
+(160-byte GraphicBuffer ABI, all 22 ARM64 libraries, Enforcing, broker).
+The installed system APK completed two Night-to-Pro cycles with four
+saved JPEGs and two Panorama-to-480fps cycles with 1852 and 1843 encoded
+frames. Switching from 480 to 240 fps then produced 900 encoded frames.
+All three videos were saved to MediaStore. The same application process
+remained active throughout. No timestamp mismatches or camera errors
+were observed in these test windows. Longer recordings, repeated stress
+tests and physical image-quality checks remain outstanding.
