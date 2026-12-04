@@ -37,3 +37,30 @@ Android versions are independently validated.
 The kernel version is not a substitute for checking ROM property labels
 or GraphicBuffer ABI. Consider installer selection by both dimensions
 rather than inferring compatibility solely from 4.9 versus 4.19.
+
+## Full mode regression (system app with explicit ARM64 libraries)
+
+OnePlus 6T, crDroid 15, 4.9.337-perf, APatch, SELinux Enforcing.
+Tested the installed kernel49-native-test module, not a data APK update.
+
+| Mode | Result |
+| --- | --- |
+| Photo rear and front | Both JPEGs saved |
+| Video rear 4K60 | 233 video and 184 audio frames, MP4 saved |
+| Video front 1080p30 | 116 video and 186 audio frames, MP4 saved |
+| Rear/front portrait | Both JPEGs saved; camera switching works |
+| Nightscape | Two JPEGs saved |
+| Pro | JPEG and DNG saved; one Night-to-Pro transition stalled, retry passed |
+| Time-lapse 1080p | 24 encoded frames at 5 fps capture, MP4 saved |
+| Panorama | Frame attachment and JPEG save passed on stationary phone |
+| Slow-motion 1080p240 | 797 encoded frames, MP4 saved |
+| Slow-motion 720p480 | Failed after Panorama with duplicate timestamps, 47 frames; cold app restart and retry saved MP4 with 1823 frames |
+
+The intermittent HFR failure is still present. Night-to-Pro stalled once
+without a Java crash, and required restarting the app. A subsequent
+Night-to-Pro transition and capture passed. Full visual blur, moving
+panorama stitching, playback quality and long-duration stability are
+not established by these tests. RAW file size was 32,584,176 bytes.
+Logs are kept locally in .work/crdroid15-abi (not tracked).
+No application, HAL or framework code changes were made during this
+regression run.
