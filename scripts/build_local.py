@@ -19,6 +19,7 @@ OPTIONS = {
     "jdk": "--jdk", "jadx": "--jadx", "sdk": "--sdk",
     "stock": "--stock",
     "cache": "--cache",
+    "hfr_ndk": "--hfr-ndk",
 }
 
 

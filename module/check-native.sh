@@ -36,7 +36,7 @@ while read -r path expected donor; do
         [ "${sum%% *}" = "$expected" ] || { echo "Inactive patch: $path"; exit 1; }
     fi
 done < "$D/blob-allowed-hashes.txt"
-[ "$count" = 6 ] && [ "$found_eis" = 1 ] || { echo "Incomplete native payload manifest"; exit 1; }
+[ "$count" = 7 ] && [ "$found_eis" = 1 ] || { echo "Incomplete native payload manifest"; exit 1; }
 if [ "$mode" = input ]; then
     sh "$D/eis-abi.sh" stage "$D/system/$eis" "$size" || exit 1
 fi

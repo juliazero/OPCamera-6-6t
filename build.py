@@ -13,7 +13,7 @@ import sys
 import tempfile
 import zipfile
 
-from scripts import release, stock_extract, stock_native, toolchain as tc, unified_diff
+from scripts import hfr_native, release, stock_extract, stock_native, toolchain as tc, unified_diff
 
 ROOT = Path(__file__).resolve().parent
 SPEC = stock_extract.SPEC
@@ -232,6 +232,7 @@ def main():
     parser.add_argument("--stock",type=Path,default=ROOT/".work"/"oxygenos-files",help="Cache for verified extracted files")
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos1122",help="Cache for verified OTA operations")
     parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
+    parser.add_argument("--hfr-ndk", type=Path, help="Android NDK r29 or its LLVM prebuilt directory")
     parser.add_argument("--android-sdk",type=int,choices=[ANDROID_SDK],default=ANDROID_SDK,help="Android API level for this build profile")
     parser.add_argument("--output",type=Path,help="Override the ZIP path derived from module/module.prop")
     parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
@@ -282,6 +283,7 @@ def main():
         staging = work/"module"
         shutil.copytree(ROOT/"module",staging,ignore=shutil.ignore_patterns("update.json"))
         stage_files(stock,staging)
+        hfr_native.stage(staging,args.hfr_ndk)
         for dest,cfg in APKS.items():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
         if not release.read_metadata()["version"]:

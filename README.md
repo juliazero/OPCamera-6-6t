@@ -55,6 +55,9 @@ and run:
 python build.py --online-zip
 ```
 
+This experimental Android 15 build also requires Android NDK r29. Pass
+`--hfr-ndk PATH` (or set `ANDROID_NDK_HOME`) to build the ARM32 HFR shim.
+
 The builder fetches the required files from the official OxygenOS 11.1.2.2 OTA.
 The resulting module ZIP is saved in `dist/`. Use the same signing key
 for updates; CI test builds are not signed with the release key.

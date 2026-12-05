@@ -1,0 +1,48 @@
+"""Build the verified ARM32 HFR compatibility layer from source."""
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+DONOR_SHA = "96f97f4dc3f3bb3301a15c19f935936864fc973e9a4475d381b8928c8461af0e"
+SHIM_SHA = "ca1684f482a2527818cc7cf00fbff7dab93a9caffee03da17cd5e2e5e5a51cac"
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def locate_ndk(explicit=None):
+    candidates = [explicit, os.environ.get("ANDROID_NDK_HOME"),
+                  os.environ.get("ANDROID_NDK_ROOT"), ROOT / ".tools/hfr-ndk-r29"]
+    sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+    if sdk:
+        candidates.append(Path(sdk) / "ndk/29.0.14206865")
+    for candidate in candidates:
+        if not candidate:
+            continue
+        ndk = Path(candidate).resolve()
+        for llvm in (ndk, ndk / "toolchains/llvm/prebuilt/windows-x86_64"):
+            if (llvm / "bin/clang.exe").is_file() and (llvm / "sysroot").is_dir():
+                return llvm
+    raise ValueError("Android NDK r29 required for A15; specify --hfr-ndk")
+
+def build(output, ndk=None):
+    llvm = locate_ndk(ndk)
+    src = ROOT / "native/hfr"
+    subprocess.run([str(llvm / "bin/clang.exe"), "--target=armv7a-linux-androideabi29",
+                    "--sysroot=" + str(llvm / "sysroot"), "-shared", "-fPIC",
+                    "-O2", "-fvisibility=hidden", "-std=c11", "-Wall", "-Wextra",
+                    "-Werror", "-I" + str(src / "include"), str(src / "shim.c"),
+                    "-Wl,--no-undefined", "-Wl,-soname,libopcamera_hfrshim.so",
+                    "-llog", "-ldl", "-o", str(output)], check=True)
+    if digest(output) != SHIM_SHA:
+        raise ValueError("HFR shim differs from the hardware-tested reference; verify NDK r29")
+
+def stage(staging, ndk=None):
+    folder = staging / "system/vendor/lib/hw"
+    original = folder / "camera.qcom.so"
+    if digest(original) != DONOR_SHA:
+        raise ValueError("Unexpected HFR donor HAL")
+    stock = folder / "camera.qcom.stock.so"
+    original.rename(stock)
+    build(original, ndk)

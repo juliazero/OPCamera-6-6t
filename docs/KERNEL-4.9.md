@@ -128,3 +128,25 @@ metadata cache experiment, measured 1264 and 1247 ms. Return to photo
 measured 1278 and 1279 ms. Each test completed; no camera start failure
 or app crash was observed in the measured windows. Portrait capture and
 extended stress testing of the updated system module remain pending.
+
+### HFR timestamp normalization and camera-app handoff
+
+The original CamX HAL may reuse the last sensor timestamp in an HFR
+batch for earlier frames. The framework rejects results that do not
+match shutter timestamps. The ARM32 shim preserves the original
+provider entry points and corrects only a forward integral frame-period
+mismatch in rear constrained high-speed sessions at 240/480 FPS, when
+the actual shutter timestamp for that request is available.
+
+On crDroid 11.12 / SDK35 / OnePlus 6T, three 240 FPS recordings, three
+480 FPS recordings and two 240 FPS recordings following a normal video
+mode transition were saved. The shim corrected 9575 timestamps in those
+sessions. A photo and two subsequent Aperture-to-OPCamera switches
+also succeeded. No camera-service timestamp mismatch or native crash
+was observed in these test windows. Other ROMs and OnePlus 6 hardware
+remain untested. The A17 branch does not include this native shim.
+
+The shared identity broker now accepts stale OEM identity after another
+app has released all camera clients. It drains the complete CameraService
+dump before accepting an idle state; failures reject the acquisition.
+This is a best-effort snapshot, not an atomic camera reservation.

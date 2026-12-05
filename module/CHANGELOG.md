@@ -11,6 +11,9 @@
 
 ## Unreleased
 
+- Recover stale OEM camera identity after other camera apps release CameraService.
+- Correct batched 240/480 FPS result timestamps against real shutter timestamps in the legacy CamX HAL.
+
 - Complete Polish translations for QR, barcode and document detection hints.
 
 - Fix corrupted Polish characters in the camera startup failure message and GitHub issue link.
