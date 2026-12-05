@@ -2,10 +2,7 @@
   "android_sdk": 37,
   "kernel_family": null,
   "rtb_policy": "vendor",
-  "release": true,
   "module_overlay": null,
-  "version_suffix": "",
-  "name_suffix": "",
   "dex_layers": {},
   "native_patches": {
     "system/vendor/lib/hw/camera.qcom.so": [
@@ -22,6 +19,5 @@
     ]
   },
   "extract_jni": false,
-  "hfr_shim": false,
-  "update_feed": "update.json"
+  "hfr_shim": false
 }

@@ -8,6 +8,7 @@ from scripts import hfr_native
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = "android-17"
+UNIVERSAL = "universal"
 
 def read(path):
     return json.loads(path.read_text("utf8"))
@@ -19,20 +20,22 @@ def load(name=DEFAULT):
     if name not in available():
         raise ValueError(f"Unknown compatibility profile: {name}")
     cfg = read(ROOT / "profiles" / f"{name}.json")
-    if set(cfg) != {"android_sdk", "kernel_family", "rtb_policy", "release",
-                   "module_overlay", "version_suffix", "name_suffix", "dex_layers",
-                   "native_patches", "extract_jni", "hfr_shim", "update_feed"}:
+    if set(cfg) != {"android_sdk", "kernel_family", "rtb_policy",
+                   "module_overlay", "dex_layers", "native_patches", "extract_jni", "hfr_shim"}:
         raise ValueError(f"Invalid compatibility profile: {name}")
     return cfg
 
 def select(target=None, sdk=None):
+    if target == UNIVERSAL:
+        if sdk is not None: raise ValueError("Universal target cannot be restricted to one SDK")
+        return target
     if target is not None:
         cfg = load(target)
         if sdk is not None and cfg["android_sdk"] != sdk:
             raise ValueError("Target and Android SDK disagree")
         return target
     if sdk is None:
-        return DEFAULT
+        return UNIVERSAL
     matches = [name for name in available() if load(name)["android_sdk"] == sdk]
     if len(matches) != 1:
         raise ValueError(f"SDK {sdk} has no unique validated target; select --target")
@@ -97,20 +100,43 @@ def stage_module(staging, cfg, rows):
     (staging / "blob-allowed-hashes.txt").write_text(native_manifest(rows, cfg), "ascii", newline="\n")
 
 def configure_metadata(staging, cfg):
-    prop = staging / "module.prop"
-    lines = prop.read_text("utf8").splitlines()
-    if cfg["update_feed"]:
-        lines = [line.rsplit("/", 1)[0] + "/" + cfg["update_feed"]
-                 if line.startswith("updateJson=") else line for line in lines]
-    else:
-        lines = [line for line in lines if not line.startswith("updateJson=")]
-    lines = [line + cfg["name_suffix"] if line.startswith("name=")
-             else line + cfg["version_suffix"] if line.startswith("version=") else line
-             for line in lines]
-    prop.write_text("\n".join(lines)+"\n", "utf8", newline="\n")
+    # All profiles use the same module.prop and update feed.
+    pass
 
 def zip_name(version, target):
-    if load(target)["release"]:
+    if target == UNIVERSAL:
         from scripts.release import zip_name as release_zip_name
         return release_zip_name(version)
-    return f"OPCamera-v{version}-6-6T-{target}.zip"
+    return f"OPCamera-v{version}-6-6T-{target}-test.zip"
+
+def compose_universal(stages, output):
+    """Deduplicate identical files; store mutually exclusive files outside system/."""
+    import hashlib
+    if set(stages) != set(available()):
+        raise ValueError("Incomplete universal profile set")
+    payloads = {}
+    for name, stage in stages.items():
+        installer = stage / "customize.sh"
+        installer.rename(stage / "install-profile.sh")
+        payloads[name] = {p.relative_to(stage).as_posix(): p.read_bytes()
+                          for p in stage.rglob("*") if p.is_file()}
+    common = set.intersection(*(set(v) for v in payloads.values()))
+    first = next(iter(payloads.values()))
+    common = {n for n in common if all(v[n] == first[n] for v in payloads.values())}
+    # A profile always has its own device gate, even if gates become identical.
+    common.discard("check-device.sh")
+    if "module.prop" not in common:
+        raise ValueError("Universal module metadata must be identical")
+    def put(path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    for n in sorted(common):
+        put(output / n, first[n])
+    for name, files in payloads.items():
+        folder = output / "variants" / name
+        for n in sorted(set(files) - common):
+            put(folder / "files" / n, files[n])
+        manifest = "".join(hashlib.sha256(data).hexdigest()+"  "+n+"\n"
+                           for n,data in sorted(files.items()))
+        put(folder / "selected.sha256", manifest.encode("ascii"))
+    put(output / "customize.sh", (ROOT / "installer/select-profile.sh").read_bytes())

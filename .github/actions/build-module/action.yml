@@ -34,7 +34,12 @@ runs:
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         python -m scripts.check_repo
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        $buildArgs = @('--online-zip')
+        $ndk = Join-Path $env:ANDROID_HOME 'ndk/29.0.14206865'
+        if (!(Test-Path $ndk)) {
+          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'ndk;29.0.14206865'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+        $buildArgs = @('--online-zip', '--hfr-ndk', $ndk)
         if ($env:KEY_PATH) {
           python -m scripts.release check-key $env:KEY_PATH $env:PASSWORD_PATH
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -8,7 +8,7 @@ from scripts import profiles, stock_extract
 
 class ProfileTests(unittest.TestCase):
     def test_selection_rejects_unvalidated_sdk(self):
-        self.assertEqual(profiles.select(), "android-17")
+        self.assertEqual(profiles.select(), "universal")
         self.assertEqual(profiles.select(sdk=35), "android-15-kernel49")
         self.assertEqual(profiles.select(sdk=37), "android-17")
         for args in ({"sdk": 36}, {"target": "android-16"}, {"target": "android-17", "sdk": 35}):
@@ -43,7 +43,7 @@ class ProfileTests(unittest.TestCase):
                 profiles.configure_metadata(dest, cfg)
                 prop = (dest / "module.prop").read_text("utf8")
                 manifest = (dest / "blob-allowed-hashes.txt").read_text("ascii")
-                self.assertIn("/module/" + cfg["update_feed"], prop)
+                self.assertIn("/module/update.json", prop)
                 self.assertFalse((dest / "update-android15.json").exists())
                 self.assertEqual("camera.qcom.stock.so" in manifest, cfg["hfr_shim"])
                 self.assertEqual((dest / "check-app-native.sh").exists(), cfg["extract_jni"])

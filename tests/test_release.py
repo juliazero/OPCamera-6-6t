@@ -61,32 +61,6 @@ class ReleaseTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)
 
-    def test_android15_feed_targets_its_own_asset(self):
-        from scripts import profiles
-        meta = {**release.read_metadata(), "version": "1.0.4", "versionCode": "5"}
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            for target in ("android-17", "android-15-kernel49"):
-                stage = folder / target
-                stage.mkdir()
-                (stage / "module.prop").write_text("".join(f"{k}={v}\n" for k,v in meta.items()), "utf8")
-                profiles.configure_metadata(stage, profiles.load(target))
-                with zipfile.ZipFile(folder / profiles.zip_name(meta["version"], target), "w") as archive:
-                    archive.write(stage / "module.prop", "module.prop")
-                    archive.writestr("CHANGELOG.md", "# Changelog\n\n## 1.0.4\n\n- Fix\n")
-            with patch.object(release, "read_metadata", return_value=meta):
-                release.make_assets(folder, include_android15=True)
-            a15 = json.loads((folder / "update-android15.json").read_text("utf8"))
-            a17 = json.loads((folder / "update.json").read_text("utf8"))
-            self.assertEqual(a15["versionCode"], a17["versionCode"])
-            self.assertEqual(a15["version"], "1.0.4-Android15")
-            self.assertTrue(a15["zipUrl"].endswith("-android-15-kernel49.zip"))
-            self.assertNotEqual(a15["zipUrl"], a17["zipUrl"])
-            with patch.object(release, "read_metadata", return_value=meta):
-                (folder / profiles.zip_name(meta["version"], "android-15-kernel49")).unlink()
-                with self.assertRaises(FileNotFoundError):
-                    release.make_assets(folder, include_android15=True)
-
     def test_promote_unreleased_changelog(self):
         old = "# Changelog\n\n## Unreleased\n\n- Current change\n\n## 1.0.2\n\n- Older change\n"
         new = old.replace("## Unreleased", "## 1.0.3 — 2026-11-28")

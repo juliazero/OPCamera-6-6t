@@ -1,7 +1,7 @@
 # Compatibility profiles
 
-One source tree, independent compatibility targets. Android 17 is the default
-release target; Android 15 / kernel 4.9 is experimental. Do not select a target
+One source tree, one universal release ZIP, independent compatibility profiles.
+Android 15 / kernel 4.9 is experimental. Do not select a target
 based on the nearest SDK or kernel version.
 
 | Dimension | Android 15 / 4.9 | Android 17 |
@@ -13,7 +13,7 @@ based on the nearest SDK or kernel version.
 | Runtime kernel gate | 4.9 | Unchanged SDK 37 policy; tested on 4.19 |
 | RTB policy | Stock property context required | Vendor property patches |
 | HFR timestamp shim | ARM32, pinned CamX donor | Not enabled |
-| Root-manager update feed | update-android15.json | update.json |
+| Root-manager update feed | update.json | update.json |
 
 ## Directory layout
 
@@ -42,8 +42,7 @@ Both profiles use one signing configuration and one stock cache.
    Record exact input/output hashes and preserve the common DEX.
 3. Add a profile JSON with its explicit native policy, runtime gate, JNI and
    HFR decisions. Reuse an existing overlay only if its runtime checks match.
-   Keep the release flag false until validated and assign a distinct update feed,
-   name and version suffix.
+   Do not include the new profile in the universal installer until validated.
 4. Add installer and profile isolation tests; compare package payloads and
    verify on hardware (camera startup, app handoff, photo, portrait, night,
    panorama, video and HFR). Enable distribution only after validation.

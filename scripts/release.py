@@ -155,16 +155,7 @@ def write_update(path, data):
     path.write_text(json.dumps(data, indent=2)+"\n", encoding="utf8", newline="\n")
 
 
-def profile_update_data(meta, target):
-    from scripts import profiles
-    cfg = profiles.load(target)
-    data = update_data(meta)
-    data["version"] += cfg["version_suffix"]
-    data["zipUrl"] = data["zipUrl"].rsplit("/", 1)[0] + "/" + profiles.zip_name(meta["version"], target)
-    return data
-
-
-def make_assets(directory, include_android15=False):
+def make_assets(directory):
     meta = read_metadata()
     package = zip_name(meta["version"])
     with zipfile.ZipFile(directory / package) as archive:
@@ -175,19 +166,6 @@ def make_assets(directory, include_android15=False):
     text = changelog.decode("utf8")
     if UNRELEASED.search(text):
         raise ValueError("The module ZIP contains an Unreleased changelog section.")
-    if include_android15:
-        from scripts import profiles
-        target = "android-15-kernel49"
-        cfg = profiles.load(target)
-        with zipfile.ZipFile(directory / profiles.zip_name(meta["version"], target)) as archive:
-            actual = properties(archive.read("module.prop").decode("utf8"))
-        expected = dict(meta)
-        expected["version"] += cfg["version_suffix"]
-        expected["name"] += cfg["name_suffix"]
-        expected["updateJson"] = expected["updateJson"].rsplit("/", 1)[0] + "/" + cfg["update_feed"]
-        if actual != expected:
-            raise ValueError("Android 15 package metadata differs from its profile.")
-        write_update(directory / cfg["update_feed"], profile_update_data(meta, target))
     write_update(directory / "update.json", update_data(meta))
     (directory / "module.prop").write_bytes(module_prop)
     (directory / "CHANGELOG.md").write_bytes(changelog)
@@ -223,7 +201,6 @@ def main():
     prepare.add_argument("--version", default="")
     assets = commands.add_parser("assets")
     assets.add_argument("directory", type=Path)
-    assets.add_argument("--include-android15", action="store_true")
     feed = commands.add_parser("sync-feed")
     feed.add_argument("tag")
     verify = commands.add_parser("check-key")
@@ -239,7 +216,7 @@ def main():
                 output.write(values)
         print(values, end="")
     elif args.command == "assets":
-        make_assets(args.directory,args.include_android15)
+        make_assets(args.directory)
     elif args.command == "sync-feed":
         sync_feed(args.tag)
     else:

@@ -2,4 +2,4 @@
 
 Experimental profile: legacy GraphicBuffer and JNI packaging, stock RTB policy,
 idle session drain, HFR preview and recorder transitions, and native correction
-of batched 240/480 FPS result timestamps. Separate root-manager update feed; installation is manual.
+of batched 240/480 FPS result timestamps. Shared root-manager update feed; installation is manual.

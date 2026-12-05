@@ -25,7 +25,7 @@ OPTIONS = {
 }
 
 
-def command(profile, output, online=False, target=profiles.DEFAULT):
+def command(profile, output, online=False, target=profiles.UNIVERSAL):
     if not isinstance(profile, dict) or set(profile) - OPTIONS.keys():
         raise ValueError("Unknown local profile field; use file paths only")
     if any(not isinstance(value, str) or not value.strip() for value in profile.values()):
@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--target", choices=profiles.available(), default=profiles.DEFAULT)
+    parser.add_argument("--target", choices=[profiles.UNIVERSAL,*profiles.available()], default=profiles.UNIVERSAL)
     parser.add_argument("--online", action="store_true", help="Allow official OTA and tool downloads")
     args = parser.parse_args()
     try:

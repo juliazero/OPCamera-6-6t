@@ -104,7 +104,7 @@ def validate_apk_hash_bindings(staging,manifest):
                 "APK hash binding mismatch: "+name)
 
 
-def package(staging,output):
+def validate_staging(staging):
     items={p.relative_to(staging).as_posix():p for p in staging.rglob("*") if p.is_file()}
     manifest={n:tc.filehash(p) for n,p in items.items()}
     for line in (staging/"blob-allowed-hashes.txt").read_text(encoding="utf8").splitlines():
@@ -120,6 +120,15 @@ def package(staging,output):
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
     require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
     require("system/etc/permissions/opcamera-library.xml" not in items,"Unexpected extra framework registration")
+    return manifest
+
+
+def package(staging,output,universal=False):
+    if universal:
+        manifest={p.relative_to(staging).as_posix():tc.filehash(p)
+                  for p in staging.rglob("*") if p.is_file()}
+    else:
+        manifest=validate_staging(staging)
     write(staging/"SHA256SUMS.txt","".join(h+"  "+n+"\n" for n,h in sorted(manifest.items())).encode())
     output.parent.mkdir(parents=True,exist_ok=True)
     tmp=output.with_suffix(".partial")
@@ -218,6 +227,47 @@ def broker_entries(stock, tools, work):
         return {"classes2.dex":output.read_bytes(),"classes3.dex":src.read("classes5.dex"),"classes4.dex":src.read("classes26.dex")}
 
 
+def stage_profile(target,work,stock,tools,key,pw,args,cache):
+    cfg=profiles.load(target)
+    apks=profiles.resolve_apks(APKS,cfg)
+    native_rows=profiles.resolve_native(SPEC["files"],cfg)
+    staging = work/"module"
+    profiles.stage_module(staging,cfg,native_rows)
+    stage_files(stock,staging,native_rows)
+    if cfg["hfr_shim"]:hfr_native.stage(staging,args.hfr_ndk)
+    for dest,apk_cfg in apks.items():
+        previous = cache.get(dest)
+        if previous and previous[0] == apk_cfg:
+            (staging/dest).parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(previous[1],staging/dest)
+        else:
+            stock_apk(stock,staging/dest,apk_cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
+            cache[dest]=(apk_cfg,staging/dest)
+    if not release.read_metadata()["version"]:
+        prop=staging/"module.prop";prop.write_text(prop.read_text("utf8").replace("version=\n","version=dev\n").replace("versionCode=0\n","versionCode=1\n"),"utf8",newline="\n")
+    profiles.configure_metadata(staging,cfg)
+    if cfg["extract_jni"]:
+        # Legacy bundled-system-app scanning needs a real ARM64 library directory.
+        camera_dir=staging/"system/app/OnePlusCamera"
+        with zipfile.ZipFile(camera_dir/"OnePlusCamera.apk") as apk:
+            native_entries=sorted(n for n in apk.namelist()
+                                  if re.fullmatch(r"lib/arm64-v8a/lib[A-Za-z0-9_.-]+[.]so",n))
+            require(len(native_entries)==len(set(native_entries))==22,"Unexpected Camera APK ARM64 library set")
+            hashes=[]
+            for n in native_entries:
+                dest="lib/arm64/"+n.rsplit("/",1)[1]
+                data=apk.read(n)
+                write(camera_dir/dest,data)
+                hashes.append(sha(data)+"  "+dest+"\n")
+            write(staging/"app-native-hashes.txt","".join(hashes).encode("ascii"))
+    apkhash=tc.filehash(staging/"system/app/OnePlusCamera/OnePlusCamera.apk")
+    servicehash=tc.filehash(staging/"system/app/OnePlusCameraService/OnePlusCameraService.apk")
+    for name in ("boot-status.sh","identity-supervisor.sh"):
+        f=staging/name;f.write_text(f.read_text("utf8").replace("@APK_SHA256@",apkhash).replace("@SERVICE_APK_SHA256@",servicehash),"utf8",newline="\n")
+    validate_staging(staging)
+    return staging
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
@@ -227,7 +277,7 @@ def main():
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos1122",help="Cache for verified OTA operations")
     parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
     parser.add_argument("--hfr-ndk", type=Path, help="Android NDK r29 or its LLVM prebuilt directory")
-    parser.add_argument("--target", choices=profiles.available(), help="Compatibility profile (default: android-17)")
+    parser.add_argument("--target", choices=[profiles.UNIVERSAL,*profiles.available()], help="Compatibility profile (default: universal)")
     parser.add_argument("--android-sdk",type=int,help="Select the unique validated profile for this SDK")
     parser.add_argument("--output",type=Path,help="Override the ZIP path derived from module/module.prop")
     parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
@@ -238,9 +288,6 @@ def main():
     parser.add_argument("--signing-alias",default="opcamera",help="Alias for an existing local signing key")
     args = parser.parse_args()
     target = profiles.select(args.target,args.android_sdk)
-    cfg = profiles.load(target)
-    apks = profiles.resolve_apks(APKS,cfg)
-    native_rows = profiles.resolve_native(SPEC["files"],cfg)
     print("Compatibility target:",target,flush=True)
     require(sys.version_info >= (3,12),"Python 3.12+ required")
     if args.online_zip and args.offline:
@@ -280,34 +327,15 @@ def main():
     workroot.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="stock-build-",dir=workroot) as d:
         work = Path(d)
-        staging = work/"module"
-        profiles.stage_module(staging,cfg,native_rows)
-        stage_files(stock,staging,native_rows)
-        if cfg["hfr_shim"]:hfr_native.stage(staging,args.hfr_ndk)
-        for dest,apk_cfg in apks.items():
-            stock_apk(stock,staging/dest,apk_cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
-        if not release.read_metadata()["version"]:
-            prop=staging/"module.prop";prop.write_text(prop.read_text("utf8").replace("version=\n","version=dev\n").replace("versionCode=0\n","versionCode=1\n"),"utf8",newline="\n")
-        profiles.configure_metadata(staging,cfg)
-        if cfg["extract_jni"]:
-            # Legacy bundled-system-app scanning needs a real ARM64 library directory.
-            camera_dir=staging/"system/app/OnePlusCamera"
-            with zipfile.ZipFile(camera_dir/"OnePlusCamera.apk") as apk:
-                native_entries=sorted(n for n in apk.namelist()
-                                      if re.fullmatch(r"lib/arm64-v8a/lib[A-Za-z0-9_.-]+[.]so",n))
-                require(len(native_entries)==len(set(native_entries))==22,"Unexpected Camera APK ARM64 library set")
-                hashes=[]
-                for n in native_entries:
-                    dest="lib/arm64/"+n.rsplit("/",1)[1]
-                    data=apk.read(n)
-                    write(camera_dir/dest,data)
-                    hashes.append(sha(data)+"  "+dest+"\n")
-                write(staging/"app-native-hashes.txt","".join(hashes).encode("ascii"))
-        apkhash=tc.filehash(staging/"system/app/OnePlusCamera/OnePlusCamera.apk")
-        servicehash=tc.filehash(staging/"system/app/OnePlusCameraService/OnePlusCameraService.apk")
-        for name in ("boot-status.sh","identity-supervisor.sh"):
-            f=staging/name;f.write_text(f.read_text("utf8").replace("@APK_SHA256@",apkhash).replace("@SERVICE_APK_SHA256@",servicehash),"utf8",newline="\n")
-        package(staging,output.resolve())
+        cache={}
+        names=profiles.available() if target==profiles.UNIVERSAL else [target]
+        stages={name:stage_profile(name,work/name,stock,tools,key,pw,args,cache) for name in names}
+        if target==profiles.UNIVERSAL:
+            staging=work/"universal"
+            profiles.compose_universal(stages,staging)
+            package(staging,output.resolve(),universal=True)
+        else:
+            package(stages[target],output.resolve())
 
 
 if __name__ == "__main__":
