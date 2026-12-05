@@ -11,6 +11,8 @@
 
 ## Unreleased
 
+- Restore low-light Night mode suggestions when the original Qualcomm result tag is missing, using supported low-light metadata and debouncing. Preserve native detection when available.
+
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
 
 - Prefer OxygenOS Gallery when available; fall back to the system gallery review action and then the standard viewer. Preserve secure camera handling.

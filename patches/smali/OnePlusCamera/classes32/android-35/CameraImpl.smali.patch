@@ -9,7 +9,7 @@
  
  .field private m_IsWaitingBokehPictureBeforeStopPreview:Z
  
-@@ -10673,7 +10675,7 @@
+@@ -10681,7 +10683,7 @@
  
      iget-object v5, v0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -18,7 +18,7 @@
  
      move-result-object v5
  
-@@ -33591,7 +33593,7 @@
+@@ -33600,7 +33602,7 @@
      :try_start_d9
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -27,7 +27,7 @@
  
      move-result-object v8
  
-@@ -38123,13 +38125,14 @@
+@@ -38132,13 +38134,14 @@
  
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -43,7 +43,7 @@
  
      .line 8167
      .local v1, "requestList":Ljava/util/List;, "Ljava/util/List<Landroid/hardware/camera2/CaptureRequest;>;"
-@@ -39688,6 +39691,9 @@
+@@ -39697,6 +39700,9 @@
  
      .line 8698
      :cond_c9
@@ -53,7 +53,7 @@
      iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSessionCallback:Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
  
      iget-object v8, v7, Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;->syncLock:Ljava/lang/Object;
-@@ -44520,7 +44526,7 @@
+@@ -44525,7 +44531,7 @@
  
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -62,7 +62,7 @@
  
      move-result-object v3
  
-@@ -47656,7 +47662,9 @@
+@@ -47661,7 +47667,9 @@
  
      .line 8255
      :cond_6e
@@ -72,7 +72,7 @@
  
      .line 8266
      :try_start_71
-@@ -47940,6 +47948,7 @@
+@@ -47945,6 +47953,7 @@
  
      .line 8905
      :cond_1f
@@ -80,10 +80,11 @@
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      const-string v3, "stopVideoRecording() - MediaRecorder.stop [start]"
-@@ -48315,3 +48324,191 @@
+@@ -48319,6 +48328,194 @@
+     :current
      const/4 v0,0x0
      return v0
- .end method
++.end method
 +
 +.method private portLogHfrTargets(Ljava/util/List;)V
 +    .locals 7
@@ -271,4 +272,6 @@
 +    invoke-static {v0,v1},Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 +    :done
 +    return-void
-+.end method
+ .end method
+ 
+ 

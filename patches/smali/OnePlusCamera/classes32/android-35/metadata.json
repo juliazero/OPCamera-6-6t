@@ -1,12 +1,12 @@
 {
-  "input_sha256": "d165662f02de61b0150cf5b78bb861f55a2bc566a6400db7110b50690ce4f464",
-  "output_sha256": "2a8cd08646b6478f6afc8f26ae7b31d88bf8017e06e419391819df9617f1e652",
+  "input_sha256": "22a21e8fe050615d7412786fe29843f0fa6a8b2f5afe49916c66650462480f7e",
+  "output_sha256": "16e627bd92bfc8fa4fea3e5d30f2b0927edd4b748210103692af58534011e012",
   "files": [
     {
       "path": "com/oneplus/camera/CameraImpl.smali",
       "patch": "patches/smali/OnePlusCamera/classes32/android-35/CameraImpl.smali.patch",
-      "input_sha256": "1685ec2161226a75e269507afb8fab948903bfa2e5d85f722616e7ae6dc90a5a",
-      "output_sha256": "1f3a70c1900e3c707e1d4df98a73134cc284a3d732e97c77b6c2326e57fab010",
+      "input_sha256": "4504f320033f71699d6e86250dd1c578265227d5c15ef95bd6f61e1b45a36d62",
+      "output_sha256": "bdbfe2755a24508783393e64dd35acf88b9b39bd6b59a2c1c3a464c604b0c704",
       "new": false,
       "remove": false
     }
