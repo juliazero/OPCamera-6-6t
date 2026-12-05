@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recover stale OEM camera identity after other camera apps release CameraService.
+
 - Complete Polish translations for QR, barcode and document detection hints.
 
 - Fix corrupted Polish characters in the camera startup failure message and GitHub issue link.

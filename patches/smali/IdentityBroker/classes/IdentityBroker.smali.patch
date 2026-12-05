@@ -1,6 +1,6 @@
 --- a/IdentityBroker.smali
 +++ b/IdentityBroker.smali
-@@ -0,0 +1,338 @@
+@@ -0,0 +1,401 @@
 +.class public final LIdentityBroker;
 +.super Ljava/lang/Object;
 +.field private static uid:I
@@ -162,8 +162,14 @@
 +    move-result-object v1
 +    const-string v2,"0"
 +    invoke-virtual {v2,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+    move-result v1
-+    if-eqz v1,:close
++    move-result v2
++    if-nez v2,:available
++    invoke-static {}, LIdentityBroker;->cameraServiceIdle()Z
++    move-result v2
++    if-eqz v2,:close
++    const-string v2,"FajitaIdentityBroker"
++    invoke-static {v2,v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :available
 +    sget-object v1,LIdentityBroker;->marker:Ljava/io/File;
 +    invoke-virtual {v1}, Ljava/io/File;->createNewFile()Z
 +    move-result v1
@@ -338,4 +344,61 @@
 +    const-string v1,"Unsupported camera UID for socket context"
 +    invoke-direct {v0,v1},Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 +    throw v0
++.end method
++
++# Only recover stale provider identity when CameraService reports no clients.
++# Consume the entire dump: closing a partial dump pipe can crash legacy HALs.
++.method private static cameraServiceIdle()Z
++    .locals 8
++    const/4 v0,0x0
++    :try_start
++    invoke-static {},Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
++    move-result-object v1
++    const-string v2,"/system/bin/dumpsys -t 2 media.camera"
++    invoke-virtual {v1,v2},Ljava/lang/Runtime;->exec(Ljava/lang/String;)Ljava/lang/Process;
++    move-result-object v1
++    new-instance v2,Ljava/io/BufferedReader;
++    new-instance v3,Ljava/io/InputStreamReader;
++    invoke-virtual {v1},Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
++    move-result-object v4
++    invoke-direct {v3,v4},Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
++    invoke-direct {v2,v3},Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
++    const/4 v5,0x0
++    const/4 v6,0x0
++    :loop
++    invoke-virtual {v2},Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
++    move-result-object v3
++    if-eqz v3,:eof
++    if-eqz v5,:header
++    invoke-virtual {v3},Ljava/lang/String;->trim()Ljava/lang/String;
++    move-result-object v3
++    const-string v4,"[]"
++    invoke-virtual {v4,v3},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v6
++    const/4 v5,0x0
++    goto :loop
++    :header
++    const-string v4,"Active Camera Clients:"
++    invoke-virtual {v3},Ljava/lang/String;->trim()Ljava/lang/String;
++    move-result-object v3
++    invoke-virtual {v4,v3},Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v5
++    goto :loop
++    :eof
++    invoke-virtual {v2},Ljava/io/BufferedReader;->close()V
++    invoke-virtual {v1},Ljava/lang/Process;->waitFor()I
++    move-result v7
++    if-nez v7,:done
++    if-eqz v6,:done
++    const/4 v0,0x1
++    :done
++    return v0
++    :try_end
++    .catch Ljava/lang/Exception; {:try_start .. :try_end} :failed
++    :failed
++    move-exception v1
++    const-string v2,"FajitaIdentityBroker"
++    const-string v3,"CameraService idle check failed"
++    invoke-static {v2,v3,v1},Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    return v0
 +.end method

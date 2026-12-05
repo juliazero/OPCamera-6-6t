@@ -59,6 +59,19 @@ class SystemAppTests(unittest.TestCase):
         self.assertTrue(all(n in service["entries"] for n in ("classes3.dex", "classes4.dex")))
         self.assertNotIn("broker.jar", (ROOT / "module/customize.sh").read_text("utf8"))
 
+    def test_stale_identity_requires_idle_camera_service(self):
+        patch = (ROOT / "patches/smali/IdentityBroker/classes/IdentityBroker.smali.patch").read_text("utf8")
+        acquire = patch[patch.index("+    :identity"):patch.index("+    :socket_close")]
+        self.assertIn("getPackageName()", acquire)
+        self.assertLess(acquire.index("cameraServiceIdle()Z"), acquire.index("createNewFile()Z"))
+        self.assertIn("if-eqz v2,:close", acquire)
+        idle = patch[patch.index("+.method private static cameraServiceIdle()Z"):]
+        self.assertIn("Active Camera Clients:", idle)
+        self.assertIn('const-string v4,"[]"', idle)
+        self.assertIn("goto :loop", idle)
+        self.assertIn("waitFor()I", idle)
+        self.assertIn("if-nez v7,:done", idle)
+
     def test_installer_does_not_remove_user_apps(self):
         install = (ROOT / "module/customize.sh").read_text("utf8")
         check = (ROOT / "module/check-camera-package.sh").read_text("utf8")
