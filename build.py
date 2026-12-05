@@ -86,6 +86,18 @@ def verify_apk(p,cfg,tools):
         for name,h in cfg["entries"].items():
             require(sha(z.read(name))==h,"APK entry differs from reference: "+name)
 
+def validate_apk_hash_bindings(staging,manifest):
+    # The boot validator and broker must refer to the exact packaged APKs.
+    camera=manifest["system/app/OnePlusCamera/OnePlusCamera.apk"]
+    service=manifest["system/app/OnePlusCameraService/OnePlusCameraService.apk"]
+    for name in ("boot-status.sh","identity-supervisor.sh"):
+        script=(staging/name).read_text("utf8")
+        require("@APK_SHA256@" not in script and "@SERVICE_APK_SHA256@" not in script,
+                "Unresolved APK hash placeholder: "+name)
+        require(camera in script and service in script,
+                "APK hash binding mismatch: "+name)
+
+
 def package(staging,output):
     items={p.relative_to(staging).as_posix():p for p in staging.rglob("*") if p.is_file()}
     manifest={n:tc.filehash(p) for n,p in items.items()}
@@ -97,6 +109,7 @@ def package(staging,output):
         for line in rom_required.read_text(encoding="utf8").splitlines():
             p,h=line.split()
             require(len(h)==64 and "system/"+p not in items,"Redundant or invalid ROM dependency: "+p)
+    validate_apk_hash_bindings(staging,manifest)
     require("broker.jar" not in items,"Legacy standalone broker payload")
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
     require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
