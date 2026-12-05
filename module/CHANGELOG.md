@@ -11,6 +11,10 @@
 
 ## Unreleased
 
+- Complete Polish translations for QR, barcode and document detection hints.
+
+- Fix corrupted Polish characters in the camera startup failure message and GitHub issue link.
+
 - Match the portrait processing ring to the current shutter geometry and newer OxygenOS style. Preserve the localized Camera app label instead of the ROM branding overlay.
 
 - Restore low-light Night mode suggestions when the original Qualcomm result tag is missing, using supported low-light metadata and debouncing. Preserve native detection when available.
