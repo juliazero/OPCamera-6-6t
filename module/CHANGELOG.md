@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Restore low-light Night mode suggestions when the original Qualcomm result tag is missing, using supported low-light metadata and debouncing. Preserve native detection when available.
+
 ## 1.0.3 — 2026-12-04
 
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
