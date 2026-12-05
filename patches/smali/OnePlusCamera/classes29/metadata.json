@@ -1,6 +1,6 @@
 {
   "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
-  "output_sha256": "71b098ea1c791bbb74e707656a95231320053e209e9a4d2158999098a0d73451",
+  "output_sha256": "cf2416b484df442d9b3bd36440793deaa1d1d129f6cf87f79608277abd4bc803",
   "files": [
     {
       "path": "com/oneplus/camera/OPPictureProcessService.smali",
@@ -320,6 +320,22 @@
       "input_sha256": "f9fe2271320c2ce3505ec6f8a80a52ae67e64c99c4636b9ced35b4669cb607e3",
       "output_sha256": "6c5570cacd0af9c2226eecf3827507a1c2f6b6d30932bb762741923b719bfde3",
       "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$11.smali",
+      "patch": "patches/smali/OnePlusCamera/classes29/com.oneplus.camera.ui.CaptureBar$11.smali.patch",
+      "input_sha256": "afa37b19fc59d761a8e36dfe33c92b60facd4fa32193e74e47b870a3c0b67fb7",
+      "output_sha256": "4181ac7794ad9cf902f9dd2de273d62b0dc2aa6eda65a5a259d3827cf75a0412",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/FajitaPortraitRingDrawable.smali",
+      "patch": "patches/smali/OnePlusCamera/classes29/com.oneplus.camera.drawable.FajitaPortraitRingDrawable.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "afb2fda874c4a701b2039f4d7edbb5e064e7ee757d5c46c6d0c9756b566a1482",
+      "new": true,
       "remove": false
     }
   ]

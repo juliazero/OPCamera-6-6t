@@ -1,0 +1,131 @@
+--- a/com/oneplus/camera/drawable/FajitaPortraitRingDrawable.smali
++++ b/com/oneplus/camera/drawable/FajitaPortraitRingDrawable.smali
+@@ -0,0 +1,128 @@
++.class public final Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;
++.super Landroid/graphics/drawable/Drawable;
++.field private final paint:Landroid/graphics/Paint;
++.field private final bounds:Landroid/graphics/RectF;
++.field private final start:F
++.field private final sweep:F
++.field private alpha:I
++
++.method public constructor <init>(FF)V
++    .locals 2
++    invoke-direct {p0},Landroid/graphics/drawable/Drawable;-><init>()V
++    iput p1,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->start:F
++    iput p2,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->sweep:F
++    const/16 v0,255
++    iput v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->alpha:I
++    new-instance v0,Landroid/graphics/Paint;
++    const/4 v1,1
++    invoke-direct {v0,v1},Landroid/graphics/Paint;-><init>(I)V
++    sget-object v1,Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
++    invoke-virtual {v0,v1},Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
++    iput-object v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->paint:Landroid/graphics/Paint;
++    new-instance v0,Landroid/graphics/RectF;
++    invoke-direct {v0},Landroid/graphics/RectF;-><init>()V
++    iput-object v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->bounds:Landroid/graphics/RectF;
++    return-void
++.end method
++
++.method public static create(Landroid/content/Context;)Landroid/graphics/drawable/AnimationDrawable;
++    .locals 7
++    new-instance v0,Landroid/graphics/drawable/AnimationDrawable;
++    invoke-direct {v0},Landroid/graphics/drawable/AnimationDrawable;-><init>()V
++    const/4 v1,0
++    invoke-virtual {v0,v1},Landroid/graphics/drawable/AnimationDrawable;->setOneShot(Z)V
++    :loop
++    const/16 v2,40
++    if-ge v1,v2,:done
++    int-to-float v2,v1
++    const/high16 v3,0x41100000
++    mul-float/2addr v2,v3
++    const/high16 v3,-0x3d4c0000
++    add-float/2addr v2,v3
++    int-to-double v3,v1
++    const-wide v5,0x3fc41b2f769cf0e0L
++    mul-double/2addr v3,v5
++    invoke-static {v3,v4},Ljava/lang/Math;->cos(D)D
++    move-result-wide v3
++    double-to-float v3,v3
++    const/high16 v4,0x42c80000
++    mul-float/2addr v3,v4
++    const/high16 v4,0x43020000
++    sub-float v3,v4,v3
++    new-instance v4,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;
++    invoke-direct {v4,v2,v3},Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;-><init>(FF)V
++    const/16 v2,16
++    invoke-virtual {v0,v4,v2},Landroid/graphics/drawable/AnimationDrawable;->addFrame(Landroid/graphics/drawable/Drawable;I)V
++    add-int/lit8 v1,v1,1
++    goto :loop
++    :done
++    return-object v0
++.end method
++
++.method public draw(Landroid/graphics/Canvas;)V
++    .locals 11
++    invoke-virtual {p0},Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
++    move-result-object v0
++    invoke-virtual {v0},Landroid/graphics/Rect;->exactCenterX()F
++    move-result v6
++    invoke-virtual {v0},Landroid/graphics/Rect;->exactCenterY()F
++    move-result v7
++    invoke-virtual {v0},Landroid/graphics/Rect;->width()I
++    move-result v1
++    invoke-virtual {v0},Landroid/graphics/Rect;->height()I
++    move-result v2
++    invoke-static {v1,v2},Ljava/lang/Math;->min(II)I
++    move-result v0
++    int-to-float v8,v0
++    iget-object v9,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->paint:Landroid/graphics/Paint;
++    const v0,0x3d23d70a
++    mul-float/2addr v0,v8
++    invoke-virtual {v9,v0},Landroid/graphics/Paint;->setStrokeWidth(F)V
++    const v0,0x3ef5c28f
++    mul-float v10,v8,v0
++    const v0,0x4dffffff
++    invoke-virtual {v9,v0},Landroid/graphics/Paint;->setColor(I)V
++    iget v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->alpha:I
++    mul-int/lit8 v0,v0,77
++    div-int/lit16 v0,v0,255
++    invoke-virtual {v9,v0},Landroid/graphics/Paint;->setAlpha(I)V
++    invoke-virtual {p1,v6,v7,v10,v9},Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
++    const/4 v0,-1
++    invoke-virtual {v9,v0},Landroid/graphics/Paint;->setColor(I)V
++    iget v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->alpha:I
++    invoke-virtual {v9,v0},Landroid/graphics/Paint;->setAlpha(I)V
++    iget-object v1,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->bounds:Landroid/graphics/RectF;
++    sub-float v2,v6,v10
++    sub-float v3,v7,v10
++    add-float v4,v6,v10
++    add-float v5,v7,v10
++    invoke-virtual {v1,v2,v3,v4,v5},Landroid/graphics/RectF;->set(FFFF)V
++    move-object v0,p1
++    iget v2,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->start:F
++    iget v3,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->sweep:F
++    const/4 v4,0
++    move-object v5,v9
++    invoke-virtual/range {v0 .. v5},Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
++    return-void
++.end method
++
++.method public getOpacity()I
++    .locals 1
++    const/4 v0,-3
++    return v0
++.end method
++
++.method public setAlpha(I)V
++    .locals 0
++    iput p1,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->alpha:I
++    invoke-virtual {p0},Landroid/graphics/drawable/Drawable;->invalidateSelf()V
++    return-void
++.end method
++
++.method public setColorFilter(Landroid/graphics/ColorFilter;)V
++    .locals 1
++    iget-object v0,p0,Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->paint:Landroid/graphics/Paint;
++    invoke-virtual {v0,p1},Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
++    invoke-virtual {p0},Landroid/graphics/drawable/Drawable;->invalidateSelf()V
++    return-void
++.end method
