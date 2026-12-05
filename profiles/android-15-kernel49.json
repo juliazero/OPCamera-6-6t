@@ -1,0 +1,20 @@
+{
+  "android_sdk": 35,
+  "kernel_family": "4.9",
+  "rtb_policy": "stock",
+  "release": false,
+  "module_overlay": "profiles/module-overlays/android-15-kernel49",
+  "version_suffix": "-Android15",
+  "name_suffix": " (Android 15 / kernel 4.9)",
+  "dex_layers": {
+    "system/app/OnePlusCamera/OnePlusCamera.apk": {
+      "classes32.dex": [
+        "patches/android/35/smali/OnePlusCamera/classes32/metadata.json"
+      ]
+    }
+  },
+  "native_patches": {},
+  "extract_jni": true,
+  "hfr_shim": true,
+  "update_feed": "update-android15.json"
+}

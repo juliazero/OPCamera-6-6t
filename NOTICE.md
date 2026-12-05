@@ -14,3 +14,7 @@ before downloading and building.
 A license for this repository's original patch and integration code has
 not yet been selected by its maintainer. This notice is not a grant of
 rights to proprietary software.
+
+The HFR shim includes AOSP camera HAL and metadata headers under the
+Apache License 2.0, with upstream copyright notices retained. See
+`native/hfr/README.md`.

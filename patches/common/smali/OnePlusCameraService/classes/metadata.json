@@ -1,0 +1,14 @@
+{
+  "input_sha256": "6ac878c49777081bb3c61f31427fd55607098f6b21c28e05cdb3b42085c9692f",
+  "output_sha256": "4e8384ddb9f8beb8e7cc00f07b52a00e30f930af68a3160b15cf6465983ea110",
+  "files": [
+    {
+      "path": "com/oneplus/camera/service/CameraService.smali",
+      "patch": "patches/common/smali/OnePlusCameraService/classes/service/camera-service-compat.patch",
+      "input_sha256": "5df04dc0a2d52b3f3796c928e72dc77c72b14477b673d1fbdfd4697367a52d0b",
+      "output_sha256": "92dec695d86af286aa29b2b419590397cb5201a95ce80a44a2d62f9aaa1fc20a",
+      "new": false,
+      "remove": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "input_sha256": "63bb90ce96b10191ed90f257c4dc56f754a141ab070bcaef2e426721eb7535b9",
+  "output_sha256": "d8b19ee28a3e767bb990bfe5091287af05ce6f6f7de5a8beea01a888b5725194",
+  "files": [
+    {
+      "path": "com/oneplus/base/BaseActivity.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes22/startup/com.oneplus.base.BaseActivity.smali.patch",
+      "input_sha256": "975786ceed7ac8cbd17f6cddfe0202fb0ce692aaa72d9743630ab0f66d42f59a",
+      "output_sha256": "ee8b062be59db6acc5ab53065d33da70466b380f1c9ee92449a4450cfe018d5c",
+      "new": false,
+      "remove": false
+    }
+  ]
+}

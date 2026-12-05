@@ -1,0 +1,342 @@
+{
+  "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
+  "output_sha256": "cf2416b484df442d9b3bd36440793deaa1d1d129f6cf87f79608277abd4bc803",
+  "files": [
+    {
+      "path": "com/oneplus/camera/OPPictureProcessService.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/capture/com.oneplus.camera.OPPictureProcessService.smali.patch",
+      "input_sha256": "2e310c47115656aa12488347520fedaab768b073534457c98cdbb09e245a3297",
+      "output_sha256": "46e9902df311a3beb11ddfa587101ef944f3d00bb1c0f9bfd08ce79a952ce663",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/CapturingButtonIconDrawable.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.drawable.CapturingButtonIconDrawable.smali.patch",
+      "input_sha256": "4c5e91962dc77998cf7ba3e1cd3ebfcbea992af4c45218ae6b8243a359f05f44",
+      "output_sha256": "cc3bdd10e31af5ea6adba461aec0743c9ef9e7286716408c7d81af8f06c0f61c",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/FajitaNightRingDrawable.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.drawable.FajitaNightRingDrawable.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "7f007718066894bfeeff467f24314b9ef46c89549da6684fb51416b346a027dd",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/RecordingButtonIconDrawable.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.drawable.RecordingButtonIconDrawable.smali.patch",
+      "input_sha256": "d49991bb8a026275f36621ea6ebfd3892f63423a598d267200a040a87135ab70",
+      "output_sha256": "75fa8eee3223151c55aaf6f3ef0d42772a5ac6a6d9b21742f1f3d8fbac714408",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/SwitchModeCaptureButtonDrawable.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.drawable.SwitchModeCaptureButtonDrawable.smali.patch",
+      "input_sha256": "46a62cdbd508750c7ec4d75c9a250ee20eeec985cce56d47fb1908135c5c7906",
+      "output_sha256": "c001ae85a124b0c88f33fc9795f2e58b6939bbd2c0c7becfd71c1624535d735f",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ColorTemperatureKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ColorTemperatureKnobView.smali.patch",
+      "input_sha256": "89d3e649a3fdf2709a76a73a98ccb3ba12dbe48d0ec6e1f417809abd565e987a",
+      "output_sha256": "8a4e951b779f892896da849dbafde7288e20406acdd57a43c0ea4e64fa05518e",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ControlItem.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ControlItem.smali.patch",
+      "input_sha256": "ad9470efec00d19c773d4934ba352b67d6b27e50af3cfaff00c4279b19b5da1c",
+      "output_sha256": "f40dbda3eb2333d8d0b1330975a9ea91a46237cb13cb4a20ef8c76a885b6cc27",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/EVKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.EVKnobView.smali.patch",
+      "input_sha256": "605cdd1ddfb5a1f5524694f2fd643c25436843bbd15811f57e8181e71da9e206",
+      "output_sha256": "a60adf0206cb927c870a45d81281335a9ca16ea714288c22dba7005de8f8ee04",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ExposureTimeKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ExposureTimeKnobView.smali.patch",
+      "input_sha256": "cbb53a51405dab1d952ebdb660ea0a3d7e1c1aa1481b88f525a41deb828ee232",
+      "output_sha256": "cae29c08dbf54348c07ad6e5047a8de8d349cea174d215834c201311d18ae83a",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/FajitaAutoLabel.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.FajitaAutoLabel.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "5a476c4bb9bef9e915d5f0e4c315d35deb63d7b2233a620088a6fe1fd7d0ca9a",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/FajitaHideChips.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.FajitaHideChips.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "09d62cc4d2677705024984e832b8e38ff49c2a1b13cc15a5a4e7e7abd7dd4aea",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/FocusKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.FocusKnobView.smali.patch",
+      "input_sha256": "cc0a54d6b87d2bcdf68fb50070ad4e2cde27066370c45cff247a8d61a971bf23",
+      "output_sha256": "dd399da39e4fa27212d46609d4e0c44df4793acaa28eca2cb77e5490cd97938d",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ISOKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ISOKnobView.smali.patch",
+      "input_sha256": "22efe3702226b747295c2c1df4f0625aa0576cdd0f1698d62343267b3fa3a081",
+      "output_sha256": "54f9ebb025918cfdf8e069115760ba68737e8b05adb08919f7aeeb45ceea3fad",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/KnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.KnobView.smali.patch",
+      "input_sha256": "631b5dfa6cc81739bd174ab5ec63ae43c82fa85c70d7b15976250f607a3ecf9e",
+      "output_sha256": "c5c5557ad09a8ee79eaa2fa1f6b2b1a59520c9a673863ed94f8b5001c9f69f93",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ManualModeUI$3.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ManualModeUI$3.smali.patch",
+      "input_sha256": "9471997ef6f2d0525c5b434f95086c30d33f0afff38987465988be499da8d64f",
+      "output_sha256": "02e027be722a2cf6f9e25cd6e1dc794a5608cc761a637d213b77b068d3591630",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ManualModeUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.ManualModeUI.smali.patch",
+      "input_sha256": "7e73949538287f146cade5fd494206e21d2c6e6568da7ae24cc1a4ca9a749b42",
+      "output_sha256": "a2dd78b3b006d15e0fa462171102f95024f2d0779881c7a1463fdf2ae20e7d2f",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/WhiteBalanceKnobView.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/com.oneplus.camera.manual.WhiteBalanceKnobView.smali.patch",
+      "input_sha256": "1ae13a5b251db0686a4bac08ee762a8e030317884cd91bd8cee0e0c9c5093fb6",
+      "output_sha256": "e92152aa6e110520f5cd0f1a489ab1a6d65391857f03ce5cce17287aa68fc745",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/night/NightUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.night.NightUI.smali.patch",
+      "input_sha256": "8219117f5a58d7e051dfe4c594dea5062b7f8348225912877e3b6d673e224e0e",
+      "output_sha256": "9ffd0d7a70d872a5120d0544b5edf5845d31cd0b29281b318a88a94d2c75ba27",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$30.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar$30.smali.patch",
+      "input_sha256": "8f4ee5015c9dd6331c98ee8e58a98a16a7b371f89661d4a978bbc2a9d2729a24",
+      "output_sha256": "5aa3d6e98dd4d00dc49ff1e0838c437925a4b700b5fd9d3471ddf793a3dd3db9",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$43.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar$43.smali.patch",
+      "input_sha256": "3b5a65c7d26fb59b3398e73ff99096158cc00318b9d16be4277c82c01a5a5bbf",
+      "output_sha256": "9cf1de32d8464fb32aa3514a2ecdcb31818637409f791d9d373c86b32f0cd975",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$56.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar$56.smali.patch",
+      "input_sha256": "ba57053b42768088b07ecbb50571dbba183463187b3e8e0859691d2289067441",
+      "output_sha256": "24c0bd3d3e83fd0129a10d154c1f940780cb1350478fec97cc2a396bdd5781a9",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$ButtonItem.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar$ButtonItem.smali.patch",
+      "input_sha256": "d68ee48c70051642c937db67e091c7993c68c44e9c322263e7d8aff025c58c9e",
+      "output_sha256": "95814c88b910bfeb00eb60964af6f097460389ea8133e1f162ec47a4c3ef3b0f",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar.smali.patch",
+      "input_sha256": "7c9639de564798c8ac0b7c1a97f9613d8ad9a709b728cd8c6d9022f05e8ecab7",
+      "output_sha256": "8878bce34970d18ac81aa0e25bf3600608c17002aecc4e825f2510234eb030ef",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureModeBottomSheet$CaptureModeItem.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureModeBottomSheet$CaptureModeItem.smali.patch",
+      "input_sha256": "9c4e7581c94f8a80cd62bd1844f61d4e5181db52ff3771d610911a4d99a0ba7e",
+      "output_sha256": "86685c654b374df6333190998fba85cef8845b2b8f3ba32baed16f002bb71c1d",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureModeBottomSheet.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureModeBottomSheet.smali.patch",
+      "input_sha256": "49d929cd5fd07c056881ff57befeb1ad44693df7c175e6ba6a4a5c618524e7ee",
+      "output_sha256": "ae7543d846f6eecdba69b419de1bd59f74f97f02ce219486b9885cfebe1825ed",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaActionGroup.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaActionGroup.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "21746bc90b5db6e231e5f1851078c21a9d787b8f837bca6ff42d7ff95bc1b66f",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaDialLayout.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaDialLayout.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "5e71dd6edb76df44bc57ee5a04cd674ce7ddd4a935b1ab42833e6605c370900f",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaLensCallback.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaLensCallback.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "0949fcc4f6dd71d8b52717d7d57d2b903615c39a8c9680dba8714c688c24bc2e",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaModeList.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaModeList.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "b9ad350bdc0d17eec461785da4ba8d4cbb7b516a8ec758252e8b2f40100b9069",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaSettingsClick.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaSettingsClick.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "bb0f34998aa8c5cc2ebe49f9be718b29803c3ff429a0d7f5b32ae3742e3c64ea",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaUiStyle.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaUiStyle.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "2e8efc50aaadd783d62b055c1e6fec17a1cc7e63c7ca4a4c08c6d53eaed6c960",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/FajitaZoomPreset.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.FajitaZoomPreset.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "9a0c8881d9021045635582402d429950acc3d1e08b1207b8a93da024423a90ff",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ThumbnailBarImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.ThumbnailBarImpl.smali.patch",
+      "input_sha256": "2981bdb119e1321f588d1e0f4635973f3194b0a76fc1d30a2398721763c51050",
+      "output_sha256": "fa1981068df1cbb5e241e2e968e37d5fa623efecdd54486b363a3ddeb6fb1f49",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/TouchFocusExposureUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.TouchFocusExposureUI.smali.patch",
+      "input_sha256": "ce738474087b491d7dfa17eb3eac17e36de678ada0fda2c0d2cc6d800d385403",
+      "output_sha256": "5306c2027e99698cbacade5698535a364991efd091e67d8d44052276dc6761d3",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ViewfinderImpl$1.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.ViewfinderImpl$1.smali.patch",
+      "input_sha256": "f17c223c249e16e94f1a39afba7817db481138ccab89191281f9bde32277fc58",
+      "output_sha256": "499daea533f0fe9ee804eb970db8c6248ebdcd4e40097fd1d51c07b5c1169218",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ViewfinderImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.ViewfinderImpl.smali.patch",
+      "input_sha256": "0a361aba35c58990a497566fa0040aca0147f5107b63fa2e171a3185dd84bc24",
+      "output_sha256": "a8a3f04f134954e9a015a5d2ae64d674660b91ed40f9ba2b1be523fddb227cbe",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ZoomBarImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.ZoomBarImpl.smali.patch",
+      "input_sha256": "22c4f54af09985c0190fc5db0db0ed002467bc1999cf8745adf15c9580995077",
+      "output_sha256": "a7cdc55b5172c2d23b91b337311ada42fdc69518267aaeeb55d24af56863e036",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/watermark/FajitaWatermarkClient.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/watermark/com.oneplus.camera.watermark.FajitaWatermarkClient.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "5e4c79cd2d5fc897edc29927e0095e39d8f8ea4180d4c6b50d629d1f102c327c",
+      "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/watermark/OnlineWatermarkControllerImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/watermark/com.oneplus.camera.watermark.OnlineWatermarkControllerImpl.smali.patch",
+      "input_sha256": "fc6f10b97fff74c7ddaae9c0128fa2534193876a45ebd92abe111a9c90fdb0dd",
+      "output_sha256": "e333119b32168fb576976a0b15f6f1d36b23c09182db6aa6584fa3608e569308",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/FlashControllerImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/camera/com.oneplus.camera.FlashControllerImpl.smali.patch",
+      "input_sha256": "f9fe2271320c2ce3505ec6f8a80a52ae67e64c99c4636b9ced35b4669cb607e3",
+      "output_sha256": "6c5570cacd0af9c2226eecf3827507a1c2f6b6d30932bb762741923b719bfde3",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$11.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.ui.CaptureBar$11.smali.patch",
+      "input_sha256": "afa37b19fc59d761a8e36dfe33c92b60facd4fa32193e74e47b870a3c0b67fb7",
+      "output_sha256": "4181ac7794ad9cf902f9dd2de273d62b0dc2aa6eda65a5a259d3827cf75a0412",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/drawable/FajitaPortraitRingDrawable.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/com.oneplus.camera.drawable.FajitaPortraitRingDrawable.smali.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "afb2fda874c4a701b2039f4d7edbb5e064e7ee757d5c46c6d0c9756b566a1482",
+      "new": true,
+      "remove": false
+    }
+  ]
+}

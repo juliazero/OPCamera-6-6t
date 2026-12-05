@@ -4,12 +4,13 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from scripts import hfr_native
+from scripts import hfr_native, profiles, stock_extract
 
 class HfrNativeTests(unittest.TestCase):
     def test_manifest_binds_verified_shim_and_donor(self):
         manifest = {}
-        for line in (hfr_native.ROOT / "module/blob-allowed-hashes.txt").read_text("ascii").splitlines():
+        cfg = profiles.load("android-15-kernel49")
+        for line in profiles.native_manifest(profiles.resolve_native(stock_extract.SPEC["files"], cfg), cfg).splitlines():
             path, digest, donor = line.split()
             manifest[path] = (digest, donor)
         self.assertEqual(len(manifest), 7)

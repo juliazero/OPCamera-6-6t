@@ -12,11 +12,11 @@
     "patches": {
       "classes.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCameraService/classes/metadata.json"
+        "path": "patches/common/smali/OnePlusCameraService/classes/metadata.json"
       },
       "AndroidManifest.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/service-manifest.json"
+        "path": "patches/common/oxygenos/resources/service-manifest.json"
       }
     },
     "entries": {
@@ -43,194 +43,191 @@
     "patches": {
       "resources.arsc": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/color-theme.json"
+        "path": "patches/common/oxygenos/resources/color-theme.json"
       },
       "classes20.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes20/metadata.json"
+        "path": "patches/common/smali/OnePlusCamera/classes20/metadata.json"
       },
       "classes22.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes22/metadata.json"
+        "path": "patches/common/smali/OnePlusCamera/classes22/metadata.json"
       },
       "classes29.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes29/metadata.json"
+        "path": "patches/common/smali/OnePlusCamera/classes29/metadata.json"
       },
       "classes32.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes32/metadata.json",
-        "android_layers": {
-          "35": "patches/smali/OnePlusCamera/classes32/android-35/metadata.json"
-        }
+        "path": "patches/common/smali/OnePlusCamera/classes32/metadata.json"
       },
       "classes6.dex": {
         "kind": "smali",
-        "path": "patches/smali/OnePlusCamera/classes6/metadata.json"
+        "path": "patches/common/smali/OnePlusCamera/classes6/metadata.json"
       },
       "res/drawable/capture_button_panorama.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_panorama.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_panorama.xml.json"
       },
       "res/drawable/capture_button_panorama_capturing.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_panorama_capturing.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_panorama_capturing.xml.json"
       },
       "res/drawable/capture_button_photo.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_photo.xml.json"
       },
       "res/drawable/capture_button_photo_pressed.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_pressed.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_photo_pressed.xml.json"
       },
       "res/drawable/capture_button_photo_small.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_small.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_photo_small.xml.json"
       },
       "res/drawable/capture_button_photo_small_pressed.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_photo_small_pressed.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_photo_small_pressed.xml.json"
       },
       "res/drawable/capture_button_pure_background.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_pure_background.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_pure_background.xml.json"
       },
       "res/drawable/capture_button_video.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_video.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_video.xml.json"
       },
       "res/drawable/capture_button_video_background.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_video_background.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_video_background.xml.json"
       },
       "res/drawable/capture_button_video_snapshot.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_button_video_snapshot.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_button_video_snapshot.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_bokeh.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_bokeh_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_bokeh_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_manual.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_manual_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_manual_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_night.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_night.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_night.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_night_mode_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_night_mode_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_night_mode_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_panorama.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_panorama_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_panorama_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_photo.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_photo_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_photo_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_slow_motion.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_slow_motion_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_slow_motion_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_timelapse.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_timelapse_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_timelapse_selected.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_video.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_video.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_video.xml.json"
       },
       "res/drawable/capture_mode_panel_icon_video_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_mode_panel_icon_video_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_video_selected.xml.json"
       },
       "res/drawable/capture_modes_panel_item_icon_background.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background.xml.json"
       },
       "res/drawable/capture_modes_panel_item_icon_background_unselected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background_unselected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_modes_panel_item_icon_background_unselected.xml.json"
       },
       "res/drawable/manual_icon_awb.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_awb.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_awb.xml.json"
       },
       "res/drawable/manual_icon_awb_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_awb_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_awb_selected.xml.json"
       },
       "res/drawable/manual_icon_ev.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_ev.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_ev.xml.json"
       },
       "res/drawable/manual_icon_ev_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_ev_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_ev_selected.xml.json"
       },
       "res/drawable/manual_icon_exposure.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_exposure.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_exposure.xml.json"
       },
       "res/drawable/manual_icon_exposure_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_exposure_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_exposure_selected.xml.json"
       },
       "res/drawable/manual_icon_focus.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_focus.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_focus.xml.json"
       },
       "res/drawable/manual_icon_focus_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_focus_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_focus_selected.xml.json"
       },
       "res/drawable/manual_icon_iso.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_iso.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_iso.xml.json"
       },
       "res/drawable/manual_icon_iso_selected.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_manual_icon_iso_selected.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_manual_icon_iso_selected.xml.json"
       },
       "res/drawable/zoom_value_icon_multiple.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_zoom_value_icon_multiple.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_zoom_value_icon_multiple.xml.json"
       },
       "res/drawable/zoom_value_icon_single.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_drawable_zoom_value_icon_single.xml.json"
+        "path": "patches/common/oxygenos/resources/res_drawable_zoom_value_icon_single.xml.json"
       },
       "res/layout/layout_capture_modes_bottom_sheet.xml": {
         "kind": "binary",
-        "path": "patches/oxygenos/resources/res_layout_layout_capture_modes_bottom_sheet.xml.json"
+        "path": "patches/common/oxygenos/resources/res_layout_layout_capture_modes_bottom_sheet.xml.json"
       }
     },
     "add": {},
@@ -1819,7 +1816,7 @@
       "classes3.dex": "a05a9d6e159b218ef82414574800b98ea511d44a608b54ae22a7fd36d82ef006",
       "classes30.dex": "4923c5cbdad32f85e4a113d272f3df7b829c0e34c5fc3105a514a64a2d33cde5",
       "classes31.dex": "83cb91413d276cbda0471adbc52b28ab7f0740d9c25c461d98a729fa5189eaf6",
-      "classes32.dex": "f4cb71e2b5a484e4d58cd3409e4fe228ed6d3b11f1e99e58b451c5ff3ab6f8d2",
+      "classes32.dex": "e163e43e156796744c8f9579eaa09395e9f7017afd256f0e96955a2faa1b749d",
       "classes33.dex": "06e9a2b10853e6c3edeaefc72340aabe374c76ecb066949686bba7a28fe9c2e1",
       "classes34.dex": "d435b9b9f74f4c9f25fe7b06ad48942b569ef2f3d72ba15919cdbe34d88e2c1f",
       "classes35.dex": "941260f768972aff62c182bd7b74688b6500fc5df08bfb379e800530f0515c1c",

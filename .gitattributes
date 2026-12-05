@@ -1,4 +1,4 @@
 * text eol=lf
 *.patch whitespace=-blank-at-eol,-blank-at-eof
 # Preserve byte-exact upstream permission configuration.
-patches/oxygenos/config/*.xml whitespace=-blank-at-eof
+patches/common/oxygenos/config/*.xml whitespace=-blank-at-eof

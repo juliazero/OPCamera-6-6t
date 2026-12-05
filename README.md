@@ -1,8 +1,6 @@
-> Experimental kernel 4.9 branch. Android 15 compatibility is under investigation; use main for supported releases.
-
 # OPCamera for OnePlus 6 / 6T
 
-A port of the original OxygenOS Camera 3.14.40 for Android 17 custom ROMs.
+A port of the original OxygenOS Camera 3.14.40 for supported Android custom ROMs.
 It runs as a systemless root module and retains the original camera interface
 and device-specific image processing.
 
@@ -14,8 +12,15 @@ and device-specific image processing.
 - OnePlus 6: supported by the installer, not yet tested on hardware.
 - Root: Magisk or APatch; KernelSU support is implemented but not yet verified on hardware.
 
-Android 17 (SDK 37) is required. Other ROMs may work, but compatibility depends on
-their camera stack.
+| Target | Status | Runtime requirements |
+| --- | --- | --- |
+| Android 17 (SDK 37) | Supported | Existing modern GraphicBuffer and vendor RTB profile |
+| Android 15 (SDK 35) | Experimental | Kernel 4.9, verified legacy ABI and stock RTB policy |
+| Android 16 (SDK 36) | Not enabled | Requires an independently validated profile |
+
+The two build targets share the same common camera patches and donor.
+Android 15 uses a separate package and its own root-manager update feed.
+Updates are installed manually through the manager; the two feeds never mix.
 
 APatch and KernelSU require an enabled mounting metamodule with vendor
 support. SELinux can remain Enforcing.
@@ -25,6 +30,12 @@ but compatibility is not guaranteed. The camera prefers it when available
 and otherwise opens a compatible gallery.
 
 ## Installation
+
+For KernelSU and KernelSU Next, disable **Umount modules** in the manager
+settings before rebooting. Otherwise Android may register the camera while
+its APK is hidden from the launcher and other app processes, causing a
+missing icon or app name and startup failures. Reboot after changing this
+setting. This global setting also affects other apps using default profiles.
 
 1. Download the module ZIP from [Releases](https://github.com/juliazero/OPCamera-6-6t/releases).
 2. If you have a user-installed OnePlus Camera APK or an app update, remove it first.
@@ -52,11 +63,19 @@ To build locally using the same method, install Python 3.12+ and Java 25 on Wind
 and run:
 
 ```sh
-python build.py --online-zip
+python build.py --online-zip --target android-17
 ```
 
-This experimental Android 15 build also requires Android NDK r29. Pass
-`--hfr-ndk PATH` (or set `ANDROID_NDK_HOME`) to build the ARM32 HFR shim.
+For the experimental Android 15 build, install Android NDK r29 and run:
+
+```sh
+python build.py --online-zip --target android-15-kernel49 --hfr-ndk PATH
+```
+
+Local signed builds use the same target names with
+`python -m scripts.build_local --target android-15-kernel49`.
+The default is Android 17; Android 16 is intentionally rejected until validated.
+See [compatibility profiles](docs/COMPATIBILITY-PROFILES.md) for the layout.
 
 The builder fetches the required files from the official OxygenOS 11.1.2.2 OTA.
 The resulting module ZIP is saved in `dist/`. Use the same signing key

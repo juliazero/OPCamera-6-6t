@@ -1,14 +1,14 @@
-EXPERIMENTAL OPCamera for OnePlus 6 / 6T
-Android 15 (SDK 35) / kernel 4.9 only.
-Requires the verified GraphicBuffer ABI and the existing stock RTB
-camera_prop context. No SELinux changes. Tested on crDroid 15, OnePlus
-6T. Other ROMs and OnePlus 6 require physical validation. Use the main
-branch for the existing Android 17 release. This test package does not
-subscribe to the Android 17 automatic update feed.
+OPCamera for OnePlus 6 / 6T
+OxygenOS Camera 3.14.40 on Android 17 (SDK 37), Snapdragon 845.
 
 Install through your root manager and reboot. APatch and KernelSU require
 an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;
 OnePlus 6, APatch and KernelSU require further hardware validation.
+For KernelSU / KernelSU Next, disable Umount modules in the manager
+settings and reboot. Otherwise the system APK may be hidden from app
+processes, causing missing icons, labels or startup failures. This global
+setting affects other apps using default profiles.
+
 The module status and status.log report compatibility. The camera is
 mounted under /system/app/OnePlusCamera and registered by Android at boot.
 OnePlusCameraService contains the identity broker; only the separate

@@ -9,7 +9,7 @@ reference=7d3fbd9dc64c6fb9e89c1b407e5eec7e6ec12c95264995932353a5fdc5d8f37d
 normalized=59c78621e51fb57b936217645204e41a899ee12dbd40f872e9a38cdb244e7f86
 valid_size() {
     case "$1" in ''|*[!0-9]*) return 1 ;; esac
-    [ "$1" -eq 160 ] || { [ "$1" -ge 1784 ] && [ "$1" -le 4096 ] && [ "$(($1 % 4))" -eq 0 ]; }
+    [ "$1" -ge 1784 ] && [ "$1" -le 4096 ] && [ "$(($1 % 4))" -eq 0 ]
 }
 hash() {
     h=$(sha256sum "$1") || return 1

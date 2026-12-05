@@ -1,18 +1,8 @@
 # Changelog
 
-## Android 15 / kernel 4.9 - 1.0.3 experimental
-
-- SDK 35 legacy GraphicBuffer and JNI compatibility, stock RTB policy required.
-- Improve idle session transitions and restore preview requests before HFR recorder stop.
-- Remove the obsolete one-second rear portrait delay.
-- Validate packaged APK hashes and improve mount diagnostics.
-- Preserve original OxygenOS auto-exposure and preview FPS behavior.
-- Disable the Android 17 automatic update feed in this package.
-
 ## Unreleased
 
 - Recover stale OEM camera identity after other camera apps release CameraService.
-- Correct batched 240/480 FPS result timestamps against real shutter timestamps in the legacy CamX HAL.
 
 - Complete Polish translations for QR, barcode and document detection hints.
 
@@ -21,6 +11,8 @@
 - Match the portrait processing ring to the current shutter geometry and newer OxygenOS style. Preserve the localized Camera app label instead of the ROM branding overlay.
 
 - Restore low-light Night mode suggestions when the original Qualcomm result tag is missing, using supported low-light metadata and debouncing. Preserve native detection when available.
+
+## 1.0.3 — 2026-12-04
 
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
 

@@ -1,0 +1,18 @@
+{
+  "input_sha256": "15324426607b0dffb5d017f7151c9df1ad774d451826a80922feada3cee1d9fa",
+  "output_sha256": "9c3dba1adaf2045c3c7891508af8bfafeec6b0718c99b43280ef5e62a2e706fe",
+  "edits": [
+    [
+      38590,
+      1,
+      "76"
+    ],
+    [
+      38592,
+      21,
+      "6e646f722e64656275672e63616d6572612e727462"
+    ]
+  ],
+  "path": "vendor/lib/hw/com.qti.chi.override.so",
+  "source": "rom"
+}

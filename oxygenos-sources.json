@@ -20,7 +20,7 @@
       "patches": [
         {
           "kind": "binary",
-          "path": "patches/native/lib_camera_components_com.oneplus.node.eis.so.json"
+          "path": "patches/common/native/lib_camera_components_com.oneplus.node.eis.so.json"
         }
       ],
       "source": "rom"
@@ -53,7 +53,7 @@
       "patches": [
         {
           "kind": "binary",
-          "path": "patches/native/lib_lib_oneplus_facebeauty.so.json"
+          "path": "patches/common/native/lib_lib_oneplus_facebeauty.so.json"
         }
       ],
       "source": "rom"
@@ -68,7 +68,7 @@
       "patches": [
         {
           "kind": "binary",
-          "path": "patches/native/lib_libhalide_hexagon_host.so.json"
+          "path": "patches/common/native/lib_libhalide_hexagon_host.so.json"
         }
       ],
       "source": "stock"
@@ -83,7 +83,7 @@
       "patches": [
         {
           "kind": "binary",
-          "path": "patches/native/lib_libswregistrationalgo.so.json"
+          "path": "patches/common/native/lib_libswregistrationalgo.so.json"
         }
       ],
       "source": "rom"

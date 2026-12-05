@@ -8,7 +8,7 @@ status() {
 }
 fail() { printf '%s\n' "FAIL: $*" >> "$LOG"; /system/bin/log -t OPCamera6 "ERROR: $*"; status '[X] Not working. Check status.log.'; exit 1; }
 status '[?] Checking...'
-. "$D/check-device.sh" || fail "Unsupported device or compatibility profile"
+. "$D/check-device.sh" || fail "Unsupported device or Android version"
 [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ] && [ ! -e "$D/skip_mount" ] || exit 0
 i=0
 while [ "$(getprop sys.boot_completed)" != 1 ]; do
@@ -18,9 +18,7 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
   sleep 2
 done
 
-printf '%s\n' "Compatibility: $compat_profile / RTB $rtb_profile" >> "$LOG"
 sh "$D/check-native.sh" output >> "$LOG" 2>&1 || fail 'Native compatibility check failed; check mount provider'
-sh "$D/check-app-native.sh" output >> "$LOG" 2>&1 || fail "Camera native library mount mismatch"
 profile="$D/system/vendor/etc/media_profiles_vendor.xml"
 if [ -f "$profile" ]; then
     cmp -s "$profile" /vendor/etc/media_profiles_vendor.xml || fail 'AAC profile mount mismatch'

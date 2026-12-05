@@ -1,0 +1,27 @@
+{
+  "android_sdk": 37,
+  "kernel_family": null,
+  "rtb_policy": "vendor",
+  "release": true,
+  "module_overlay": null,
+  "version_suffix": "",
+  "name_suffix": "",
+  "dex_layers": {},
+  "native_patches": {
+    "system/vendor/lib/hw/camera.qcom.so": [
+      {
+        "kind": "binary",
+        "path": "patches/rom/rtb-vendor/lib_hw_camera.qcom.so.json"
+      }
+    ],
+    "system/vendor/lib/hw/com.qti.chi.override.so": [
+      {
+        "kind": "binary",
+        "path": "patches/rom/rtb-vendor/lib_hw_com.qti.chi.override.so.json"
+      }
+    ]
+  },
+  "extract_jni": false,
+  "hfr_shim": false,
+  "update_feed": "update.json"
+}

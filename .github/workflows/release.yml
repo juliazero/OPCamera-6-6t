@@ -81,6 +81,19 @@ jobs:
         with:
           key: ${{ steps.signing.outputs.key }}
           password-file: ${{ steps.signing.outputs.password }}
+      - name: Build Android 15 compatibility package
+        shell: pwsh
+        env:
+          KEY_PATH: ${{ steps.signing.outputs.key }}
+          PASSWORD_PATH: ${{ steps.signing.outputs.password }}
+        run: |
+          $ndk = Join-Path $env:ANDROID_HOME 'ndk/29.0.14206865'
+          if (!(Test-Path $ndk)) {
+            & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'ndk;29.0.14206865'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python build.py --online-zip --target android-15-kernel49 --hfr-ndk $ndk --signing-key $env:KEY_PATH --signing-password-file $env:PASSWORD_PATH
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Remove temporary signing files
         if: always()
         shell: pwsh
@@ -91,7 +104,7 @@ jobs:
             if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
           }
       - name: Prepare release assets
-        run: python -m scripts.release assets dist
+        run: python -m scripts.release assets dist --include-android15
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: OPCamera-release-${{ steps.version.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -139,7 +152,8 @@ jobs:
           cp release-files/module.prop module/module.prop
           cp release-files/CHANGELOG.md module/CHANGELOG.md
           cp release-files/update.json module/update.json
-          git add -- module/module.prop module/CHANGELOG.md module/update.json
+          cp release-files/update-android15.json module/update-android15.json
+          git add -- module/module.prop module/CHANGELOG.md module/update.json module/update-android15.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Release OPCamera $VERSION"
           # Keep draft versions out of main until explicitly published.
@@ -149,7 +163,7 @@ jobs:
             notes=(--notes-file release-files/release-notes.md)
           fi
           gh release create "$tag" \
-            "release-files/$ZIP_NAME" release-files/CHANGELOG.md \
+            "release-files/$ZIP_NAME" "release-files/OPCamera-v$VERSION-6-6T-android-15-kernel49.zip" release-files/CHANGELOG.md \
             --draft --target "$(git rev-parse HEAD)" --title "OPCamera $VERSION" "${notes[@]}"
           if [[ "$RELEASE_ACTION" == publish ]]; then
             bash scripts/publish_release.sh "$tag"

@@ -10,7 +10,7 @@ def main():
         rel=Path(raw.decode("utf8"));p=ROOT/rel
         if rel.parts[0] in {"inputs",".tools",".work",".keys","dist","cache",".venv"}:
             raise ValueError("Generated/private path in Git: "+str(rel))
-        if p.suffix.lower() not in {".py",".patch",".json",".md",".txt",".sh",".awk",".xml",".prop",".rule",".yml",".yaml"} and p.name not in {".gitignore",".gitattributes",".dockerignore","Dockerfile"}:
+        if p.suffix.lower() not in {".py",".patch",".json",".md",".txt",".sh",".awk",".xml",".prop",".rule",".yml",".yaml",".c",".h"} and p.name not in {".gitignore",".gitattributes",".dockerignore","Dockerfile"}:
             raise ValueError("Unexpected file type: "+str(rel))
         b=p.read_bytes()
         if b"\0" in b or len(b)>2_000_000:raise ValueError("Non-text or oversized tracked file: "+str(rel))
