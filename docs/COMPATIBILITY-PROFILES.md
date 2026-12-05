@@ -8,7 +8,7 @@ not silently assigned to an adjacent profile.
 | Dimension | Android 15 / 4.9 experiment | Android 17 baseline |
 | --- | --- | --- |
 | Common camera DEX | shared, pinned OEM adaptation | shared |
-| Android overlay | classes32/android-35: HFR preview, idle session drain, portrait wait | none |
+| Android overlay | classes32/android-35: HFR preview, idle session drain | none |
 | JNI packaging | explicit 22 ARM64 libraries | existing main packaging |
 | GraphicBuffer | verified 160-byte legacy layout, exact EIS relocation | verified modern layouts |
 | Kernel | require 4.9 | existing main; tested 4.19 ROMs |
@@ -18,9 +18,9 @@ The SDK 35 overlay is applied after the common smali layer. The builder
 assembles and verifies the intermediate DEX and final DEX against their
 existing hashes. The property profile is a separate ROM-policy condition;
 neither a kernel version nor an Android version proves RTB permissions.
-The temporary one-second portrait wait is kept to preserve the tested APK;
-its independent benefit was not demonstrated.
+The temporary one-second portrait wait was removed after successful
+SDK35 device tests; see KERNEL-4.9.md.
 
 Future Android SDK 36/37 and kernel combinations require their own
 validated profile, fixture and device regression before enablement.
-No changes to main, no automatic publication.
+Shared fixes are ported to main separately; no automatic publication.

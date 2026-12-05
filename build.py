@@ -286,6 +286,14 @@ def main():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
         if not release.read_metadata()["version"]:
             prop=staging/"module.prop";prop.write_text(prop.read_text("utf8").replace("version=\n","version=dev\n").replace("versionCode=0\n","versionCode=1\n"),"utf8",newline="\n")
+        # This experimental profile must never follow the Android 17 update feed.
+        prop=staging/"module.prop"
+        lines=prop.read_text("utf8").splitlines()
+        lines=[line for line in lines if not line.startswith("updateJson=")]
+        lines=[line+" (Android 15 / kernel 4.9)" if line.startswith("name=")
+               else line+"-Android15" if line.startswith("version=") else line
+               for line in lines]
+        prop.write_text("\n".join(lines)+"\n","utf8",newline="\n")
         # Legacy bundled-system-app scanning needs a real ARM64 library directory.
         camera_dir=staging/"system/app/OnePlusCamera"
         with zipfile.ZipFile(camera_dir/"OnePlusCamera.apk") as apk:

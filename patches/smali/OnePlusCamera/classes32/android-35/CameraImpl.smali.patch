@@ -18,15 +18,7 @@
  
      move-result-object v5
  
-@@ -26135,6 +26137,7 @@
-     .line 5653
-     :cond_87
-     :goto_87
-+    invoke-direct {p0}, Lcom/oneplus/camera/CameraImpl;->portWaitForPortraitResources()V
-     iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
- 
-     new-instance v4, Ljava/lang/StringBuilder;
-@@ -33591,7 +33594,7 @@
+@@ -33591,7 +33593,7 @@
      :try_start_d9
      iget-object v0, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -35,7 +27,7 @@
  
      move-result-object v8
  
-@@ -38123,13 +38126,14 @@
+@@ -38123,13 +38125,14 @@
  
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -51,7 +43,7 @@
  
      .line 8167
      .local v1, "requestList":Ljava/util/List;, "Ljava/util/List<Landroid/hardware/camera2/CaptureRequest;>;"
-@@ -39688,6 +39692,9 @@
+@@ -39688,6 +39691,9 @@
  
      .line 8698
      :cond_c9
@@ -61,7 +53,7 @@
      iget-object v7, p0, Lcom/oneplus/camera/CameraImpl;->m_CaptureSessionCallback:Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;
  
      iget-object v8, v7, Lcom/oneplus/camera/CameraImpl$CaptureSessionCallback;->syncLock:Ljava/lang/Object;
-@@ -44520,7 +44527,7 @@
+@@ -44520,7 +44526,7 @@
  
      iget-object v3, p0, Lcom/oneplus/camera/CameraImpl;->m_PreviewRequestBuilder:Landroid/hardware/camera2/CaptureRequest$Builder;
  
@@ -70,7 +62,7 @@
  
      move-result-object v3
  
-@@ -47656,7 +47663,9 @@
+@@ -47656,7 +47662,9 @@
  
      .line 8255
      :cond_6e
@@ -80,7 +72,7 @@
  
      .line 8266
      :try_start_71
-@@ -47940,6 +47949,7 @@
+@@ -47940,6 +47948,7 @@
  
      .line 8905
      :cond_1f
@@ -88,29 +80,11 @@
      iget-object v2, p0, Lcom/oneplus/camera/CameraImpl;->TAG:Ljava/lang/String;
  
      const-string v3, "stopVideoRecording() - MediaRecorder.stop [start]"
-@@ -48315,3 +48325,209 @@
+@@ -48315,3 +48324,191 @@
      const/4 v0,0x0
      return v0
  .end method
 +
-+.method private portWaitForPortraitResources()V
-+    .locals 3
-+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-+    const/16 v1, 35
-+    if-ne v0, v1, :done
-+    const-string v0, "3"
-+    iget-object v1, p0, Lcom/oneplus/camera/CameraImpl;->m_OpenCameraId:Ljava/lang/String;
-+    invoke-virtual {v0,v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+    move-result v0
-+    if-eqz v0, :done
-+    const-string v0, "FajitaPortrait"
-+    const-string v1, "Wait for prior camera resources"
-+    invoke-static {v0,v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+    const-wide/16 v0, 1000
-+    invoke-static {v0,v1}, Landroid/os/SystemClock;->sleep(J)V
-+    :done
-+    return-void
-+.end method
 +.method private portLogHfrTargets(Ljava/util/List;)V
 +    .locals 7
 +    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I

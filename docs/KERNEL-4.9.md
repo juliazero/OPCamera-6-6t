@@ -113,3 +113,18 @@ boot-status and identity-supervisor: 1.0.2-Android15-experimental and
 delayed-initialization-test. Do not distribute them. KSU report of
 System APK hash mismatch is consistent with the older artifact, but
 the specific tester ZIP and mount state have not been verified.
+
+### Remove obsolete portrait-open delay
+
+The SDK35 profile previously slept for 1000 ms before opening rear
+portrait camera 3. Historical logs show that the sleep did not prevent
+HAL resource acquisition failures. With the current lifecycle fixes,
+remove the fixed wait while keeping normal camera close and open order.
+
+On the SDK35/kernel 4.9 test phone, R1 photo-to-portrait first-frame
+latency was 2376 and 2249 ms. The candidate without the wait measured
+1266 and 1223 ms. The exact updated SDK35 profile, without the separate
+metadata cache experiment, measured 1264 and 1247 ms. Return to photo
+measured 1278 and 1279 ms. Each test completed; no camera start failure
+or app crash was observed in the measured windows. Portrait capture and
+extended stress testing of the updated system module remain pending.

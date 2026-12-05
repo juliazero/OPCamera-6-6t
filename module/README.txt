@@ -3,7 +3,8 @@ Android 15 (SDK 35) / kernel 4.9 only.
 Requires the verified GraphicBuffer ABI and the existing stock RTB
 camera_prop context. No SELinux changes. Tested on crDroid 15, OnePlus
 6T. Other ROMs and OnePlus 6 require physical validation. Use the main
-branch for the existing Android 17 release.
+branch for the existing Android 17 release. This test package does not
+subscribe to the Android 17 automatic update feed.
 
 Install through your root manager and reboot. APatch and KernelSU require
 an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;

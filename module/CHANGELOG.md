@@ -1,5 +1,14 @@
 # Changelog
 
+## Android 15 / kernel 4.9 - 1.0.3 experimental
+
+- SDK 35 legacy GraphicBuffer and JNI compatibility, stock RTB policy required.
+- Improve idle session transitions and restore preview requests before HFR recorder stop.
+- Remove the obsolete one-second rear portrait delay.
+- Validate packaged APK hashes and improve mount diagnostics.
+- Preserve original OxygenOS auto-exposure and preview FPS behavior.
+- Disable the Android 17 automatic update feed in this package.
+
 ## Unreleased
 
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.
