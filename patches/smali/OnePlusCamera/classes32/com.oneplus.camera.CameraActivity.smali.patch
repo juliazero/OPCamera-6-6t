@@ -208,7 +208,7 @@
 +    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    move-result v2
 +    if-eqz v2, :english
-+    const-string v2, "Inicjalizowanie aparatu…"
++    const-string v2, "Uruchamianie aparatu…"
 +    goto :message
 +    :english
 +    const-string v2, "Initializing camera…"
@@ -388,7 +388,7 @@
 +    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    move-result v2
 +    if-eqz v2, :english
-+    const-string v2, "Nie uda?o si? uruchomi? aparatu.\nSpr?buj ponownie. Zeskanuj kod, aby zg?osi? problem.\nOPC-01"
++    const-string v2, "Nie udało się uruchomić aparatu.\nSpróbuj ponownie. Zeskanuj kod QR, aby zgłosić problem.\nOPC-01"
 +    goto :message
 +    :english
 +    const-string v2, "Camera initialization failed.\nTry again. Scan to report the issue.\nOPC-01"
@@ -452,7 +452,7 @@
 +    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    move-result v1
 +    if-eqz v1, :english
-+    const-string v1, "Zg?o? problem na GitHubie"
++    const-string v1, "Zgłoś problem na GitHubie"
 +    goto :link
 +    :english
 +    const-string v1, "Report an issue on GitHub"
