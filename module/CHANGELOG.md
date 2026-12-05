@@ -11,6 +11,8 @@
 
 ## Unreleased
 
+- Match the portrait processing ring to the current shutter geometry and newer OxygenOS style. Preserve the localized Camera app label instead of the ROM branding overlay.
+
 - Restore low-light Night mode suggestions when the original Qualcomm result tag is missing, using supported low-light metadata and debouncing. Preserve native detection when available.
 
 - Confirm compatibility with DerpFest 17 on OnePlus 6T using APatch.

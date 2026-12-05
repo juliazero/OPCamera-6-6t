@@ -1,0 +1,17 @@
+--- a/com/oneplus/camera/ui/CaptureBar$11.smali
++++ b/com/oneplus/camera/ui/CaptureBar$11.smali
+@@ -48,13 +48,9 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x7f07006a
+-
+-    invoke-virtual {v1, v2}, Lcom/oneplus/camera/CameraActivity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v1}, Lcom/oneplus/camera/drawable/FajitaPortraitRingDrawable;->create(Landroid/content/Context;)Landroid/graphics/drawable/AnimationDrawable;
+ 
+     move-result-object v0
+-
+-    check-cast v0, Landroid/graphics/drawable/AnimationDrawable;
+ 
+     .line 474
+     .local v0, "bokehDrawable":Landroid/graphics/drawable/AnimationDrawable;
