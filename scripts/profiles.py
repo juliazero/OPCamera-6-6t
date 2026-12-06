@@ -7,7 +7,7 @@ import shutil
 from scripts import hfr_native
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = "android-17"
+DEFAULT = "android-17-kernel419"
 UNIVERSAL = "universal"
 
 def read(path):

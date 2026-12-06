@@ -14,7 +14,7 @@ and device-specific image processing.
 
 | Target | Status | Runtime requirements |
 | --- | --- | --- |
-| Android 17 (SDK 37) | Supported | Existing modern GraphicBuffer and vendor RTB profile |
+| Android 17 (SDK 37) / kernel 4.19 | Supported | Existing modern GraphicBuffer and vendor RTB profile |
 | Android 15 (SDK 35) | Experimental | Kernel 4.9, verified legacy ABI and stock RTB policy |
 | Android 16 (SDK 36) | Not enabled | Requires an independently validated profile |
 

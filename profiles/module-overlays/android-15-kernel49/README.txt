@@ -2,7 +2,7 @@ EXPERIMENTAL OPCamera for OnePlus 6 / 6T
 Android 15 (SDK 35) / kernel 4.9 only.
 Requires the verified GraphicBuffer ABI and the existing stock RTB
 camera_prop context. No SELinux changes. Tested on crDroid 15, OnePlus
-6T. Other ROMs and OnePlus 6 require physical validation. Use the Android 17 profile for the existing supported release. The universal package uses a shared root-manager update feed.
+6T. Other ROMs and OnePlus 6 require physical validation. Use the Android 17 / kernel 4.19 profile for the existing supported release. The universal package uses a shared root-manager update feed.
 
 Install through your root manager and reboot. APatch and KernelSU require
 an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;

@@ -1,5 +1,5 @@
 OPCamera for OnePlus 6 / 6T
-OxygenOS Camera 3.14.40 on Android 17 (SDK 37), Snapdragon 845.
+OxygenOS Camera 3.14.40 on Android 17 (SDK 37) / kernel 4.19, Snapdragon 845.
 
 Install through your root manager and reboot. APatch and KernelSU require
 an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;

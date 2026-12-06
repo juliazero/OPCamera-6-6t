@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.4 — 2026-12-06
+
+- Ship a single universal ZIP and root-manager update feed for Android 15 / kernel 4.9 (experimental) and Android 17 / kernel 4.19. Select the compatible payload during installation.
+
+- Add Android 15 legacy GraphicBuffer and JNI compatibility and correct HFR timestamp batches for 240/480 fps slow motion. Tested on crDroid 11.12 on OnePlus 6T.
 
 - Recover stale OEM camera identity after other camera apps release CameraService.
 

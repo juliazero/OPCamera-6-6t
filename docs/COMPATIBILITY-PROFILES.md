@@ -4,7 +4,7 @@ One source tree, one universal release ZIP, independent compatibility profiles.
 Android 15 / kernel 4.9 is experimental. Do not select a target
 based on the nearest SDK or kernel version.
 
-| Dimension | Android 15 / 4.9 | Android 17 |
+| Dimension | Android 15 / 4.9 | Android 17 / 4.19 |
 | --- | --- | --- |
 | Common camera and service | Same donor and patches | Same |
 | DEX overlay | API 35 (idle drain, HFR) | None |

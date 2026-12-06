@@ -51,7 +51,7 @@ ui_print() { echo "$*"; }
         return subprocess.run([SHELL,"-c",script,"test",out.as_posix(),str(sdk),kernel,rtb],capture_output=True,text=True,timeout=30)
 
     def test_select_each_profile_and_keep_one_feed(self):
-        for sdk,kernel,name in ((35,"4.9.337","android-15-kernel49"),(37,"4.19.325","android-17")):
+        for sdk,kernel,name in ((35,"4.9.337","android-15-kernel49"),(37,"4.19.325","android-17-kernel419")):
             with self.subTest(sdk=sdk), tempfile.TemporaryDirectory() as tmp:
                 out=self.make_package(Path(tmp))
                 self.assertEqual((out/"common.txt").read_text(),"common")
