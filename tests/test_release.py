@@ -41,6 +41,16 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 release.release_version(*args)
 
+    def test_native_header_tracks_release_version(self):
+        for mode, expected in (("current", "1.0.4"), ("patch", "1.0.5")):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                metadata = Path(tmp)/"module.prop"
+                metadata.write_text("id=opcamera_6_6t\nname=OPCamera v1.0.0\nversion=1.0.4\nversionCode=5\n", encoding="utf8")
+                with patch.object(release, "MODULE_PROP", metadata), patch.object(release, "read_metadata", side_effect=lambda: release.properties(metadata.read_text(encoding="utf8"))), patch.object(release, "latest_tag_version", return_value=None):
+                    version, _ = release.resolve(mode, "")
+                self.assertEqual(version, expected)
+                self.assertEqual(release.properties(metadata.read_text(encoding="utf8"))["name"], f"OPCamera v{expected}")
+
     def test_artifact_metadata(self):
         meta = {**release.read_metadata(), "version": "1.0.3", "versionCode": "113"}
         version = meta["version"]
@@ -56,7 +66,7 @@ class ReleaseTests(unittest.TestCase):
                 release.make_assets(folder)
             self.assertEqual(json.loads((folder / "update.json").read_text(encoding="utf8")), release.update_data(meta))
             self.assertEqual((folder / "CHANGELOG.md").read_text(encoding="utf8"), changelog)
-            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "- Current change")
+            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "## Changelog\n\n- Current change\n\n[Installation instructions](https://github.com/juliazero/OPCamera-6-6t/blob/main/README.md#installation)\n")
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)

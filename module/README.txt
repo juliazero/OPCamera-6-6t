@@ -1,21 +1,48 @@
 OPCamera for OnePlus 6 / 6T
-OxygenOS Camera 3.14.40 on Android 17 (SDK 37) / kernel 4.19, Snapdragon 845.
+OxygenOS Camera 3.14.40
+Android 17 (SDK 37) / kernel 4.19, Snapdragon 845.
 
-Install through your root manager and reboot. APatch and KernelSU require
-an enabled vendor-capable mounting metamodule. Magisk is tested on 6T;
-OnePlus 6, APatch and KernelSU require further hardware validation.
-For KernelSU / KernelSU Next, disable Umount modules in the manager
-settings and reboot. Otherwise the system APK may be hidden from app
-processes, causing missing icons, labels or startup failures. This global
-setting affects other apps using default profiles.
+Requirements
+------------
+APatch / KernelSU: enable a mounting metamodule with vendor support,
+such as Hybrid Mount, and reboot.
+Magisk: No separate metamodule is needed.
+KernelSU / KernelSU Next: disable Umount modules in the manager settings
+and reboot. This global setting also affects other apps using default profiles.
 
-The module status and status.log report compatibility. The camera is
-mounted under /system/app/OnePlusCamera and registered by Android at boot.
+Installation
+------------
+1. Download the latest module ZIP.
+2. Remove any user-installed OnePlus Camera APK or app update, if present.
+3. Install the ZIP in your root manager (not in recovery).
+4. Reboot.
+5. Check the module status, then open Camera.
+
+For updates, install the new ZIP over the existing module and reboot.
+When upgrading from version 1.0.0 or a test user APK, uninstall the old app once. This resets camera settings but does not delete photos or videos. Reinstall the module after a ROM update that changes the graphics ABI.
+
+Module status
+-------------
+[?] Checking... - startup checks in progress.
+[✓] Working - startup readiness checks passed and the identity broker is listening.
+[✗] Not working - check status.log in the module directory.
+
+Checks include live camera services, native files, labels and process
+mount views. The checks do not open the camera or take a picture.
+
+Compatibility
+-------------
+OnePlus 6T has been tested. OnePlus 6 and KernelSU require hardware validation.
+The updated runtime checks still require device testing.
+
+ROM-bundled camera components are replaced systemlessly where supported.
+Disable the module and reboot to restore the ROM's original camera components.
+ROM signature conflicts may require manual resolution.
 OnePlusCameraService contains the identity broker; only the separate
-supervised worker runs as root.
-For migration from version 1.0.0 or a test user APK, uninstall the old app
-once before installing the module. App settings will reset. The installer
-never removes packages or clears app data. ROM-bundled camera and service
-APKs in supported directories are masked systemlessly. Disabling the
-module removes its mounts after reboot. ROM signature conflicts may
-require manual resolution. See CHANGELOG.md and SHA256SUMS.txt.
+supervised worker runs as root. The installer does not uninstall packages
+or clear app data. Reinstall after ROM updates that change the graphics ABI.
+
+Full instructions:
+https://github.com/juliazero/OPCamera-6-6t/blob/main/README.md#installation
+
+See CHANGELOG.md for changes and SHA256SUMS.txt for payload hashes.

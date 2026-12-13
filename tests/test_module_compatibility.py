@@ -148,10 +148,11 @@ class ModuleCompatibilityTests(unittest.TestCase):
                                (('true','true','31000'), 'kernelsu'),
                                (('false','false','31000'), 'magisk')]:
             with self.subTest(manager=manager):
-                result = self.run_shell(harness + block, *flags, self.module.as_posix())
+                result = self.run_shell(harness + block + '\nprintf "manager=%s\\n" "$manager"\n', *flags, self.module.as_posix())
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn('/ ' + manager, result.stdout)
-                self.assertEqual('mounting metamodule is required' in result.stdout, manager != 'magisk')
+                self.assertIn('manager=' + manager, result.stdout.splitlines())
+                self.assertEqual('! Metamodule required (APatch / KernelSU).' in result.stdout.splitlines(), manager != 'magisk')
+                self.assertNotIn('- OPCamera ', result.stdout)
         self.assertNotEqual(self.run_shell(harness + block, 'false','false','', self.module.as_posix()).returncode, 0)
 
     def test_app_native_library_integrity(self):

@@ -6,7 +6,7 @@ status() {
   tmp="$D/.module.prop.status.$$"
   sed "s|^description=.*|description=$1|" "$D/module.prop" > "$tmp" && chmod 0644 "$tmp" && mv -f "$tmp" "$D/module.prop"
 }
-fail() { printf '%s\n' "FAIL: $*" >> "$LOG"; /system/bin/log -t OPCamera6 "ERROR: $*"; status '[X] Not working. Check status.log.'; exit 1; }
+fail() { printf '%s\n' "FAIL: $*" >> "$LOG"; /system/bin/log -t OPCamera6 "ERROR: $*"; status '[✗] Not working. Check status.log.'; exit 1; }
 status '[?] Checking...'
 . "$D/check-device.sh" || fail "Unsupported device or Android version"
 [ ! -e "$D/disable" ] && [ ! -e "$D/remove" ] && [ ! -e "$D/skip_mount" ] || exit 0
@@ -68,5 +68,6 @@ while [ "$(service check media.camera 2>/dev/null)" != 'Service media.camera: fo
     i=$((i+1))
 done
 printf '%s\n' 'PASS: effective native payload, APK, SELinux, camera Binder service registered; starting broker; app verifies camera IDs' >> "$LOG"
-status '[?] Starting identity broker...'
+sh "$D/check-runtime.sh" >> "$LOG" 2>&1 || fail "Camera runtime readiness check failed"
+status '[?] Checking...'
 exec /system/bin/sh "$D/identity-supervisor.sh" >> "$LOG" 2>&1

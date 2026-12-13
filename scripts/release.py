@@ -105,12 +105,11 @@ def resolve(mode, custom):
         code=1
     else:
         version, code = release_version(meta["version"], version_code(meta["versionCode"]), mode, custom, previous)
-    if mode != "current":
-        lines = MODULE_PROP.read_text(encoding="utf8").splitlines()
-        values = {"version": version, "versionCode": str(code)}
-        for name, value in values.items():
-            lines = [f"{name}={value}" if line.startswith(f"{name}=") else line for line in lines]
-        MODULE_PROP.write_text("\n".join(lines)+"\n", encoding="utf8", newline="\n")
+    lines = MODULE_PROP.read_text(encoding="utf8").splitlines()
+    values = {"version": version, "versionCode": str(code), "name": f"OPCamera v{version}"}
+    for name, value in values.items():
+        lines = [f"{name}={value}" if line.startswith(f"{name}=") else line for line in lines]
+    MODULE_PROP.write_text("\n".join(lines)+"\n", encoding="utf8", newline="\n")
     return version, code
 
 
@@ -126,6 +125,12 @@ def release_notes(changelog, version):
     if heading is None:
         return ""
     return re.split(r"^## ", changelog[heading.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+
+
+def format_release_notes(changes):
+    instructions = "https://github.com/juliazero/OPCamera-6-6t/blob/main/README.md#installation"
+    body = changes or "See the attached changelog."
+    return f"## Changelog\n\n{body}\n\n[Installation instructions]({instructions})\n"
 
 
 def check_key(key, password):
@@ -169,7 +174,7 @@ def make_assets(directory):
     write_update(directory / "update.json", update_data(meta))
     (directory / "module.prop").write_bytes(module_prop)
     (directory / "CHANGELOG.md").write_bytes(changelog)
-    notes = release_notes(text, meta["version"])
+    notes = format_release_notes(release_notes(text, meta["version"]))
     (directory / "release-notes.md").write_text(notes, encoding="utf8", newline="\n")
 
 

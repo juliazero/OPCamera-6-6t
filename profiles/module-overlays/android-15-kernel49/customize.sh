@@ -10,13 +10,11 @@ elif [ -n "$MAGISK_VER_CODE" ]; then
 else
     abort "! Unsupported root manager."
 fi
-version=$(sed -n 's/^version=//p' "$MODPATH/module.prop")
-ui_print "- OPCamera $version / $device / $manager"
+ui_print " "
 ui_print "- Compatibility: Android SDK $android_sdk / kernel $kernel_family / RTB $rtb_profile"
 case "$manager" in
     apatch|kernelsu)
-        ui_print "! An enabled vendor-capable mounting metamodule is required."
-        ui_print "- Mount compatibility will be checked after reboot."
+        ui_print "! Metamodule required (APatch / KernelSU)."
         ;;
 esac
 [ "$device" != enchilada ] || ui_print "! OnePlus 6: physical testing pending."
@@ -45,7 +43,7 @@ fi
 printf '%s
 ' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh check-app-native.sh check-libui.sh eis-abi.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
+for f in service.sh boot-status.sh check-runtime.sh identity-supervisor.sh check-device.sh check-native.sh check-app-native.sh check-libui.sh eis-abi.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
     set_perm "$MODPATH/$f" 0 0 0755
 done
 set_perm_recursive "$MODPATH/system/app/OnePlusCamera" 0 0 0755 0644 u:object_r:system_file:s0

@@ -11,6 +11,7 @@ for candidate in "$MODPATH"/variants/*; do
     fi
 done
 [ -n "$selected" ] || abort "! Unsupported Android, kernel, device or ROM policy."
+ui_print " "
 ui_print "- Compatibility profile: ${selected##*/}"
 # Only the selected payload may enter the mounted system tree.
 cp -R "$selected/files/." "$MODPATH/" || abort "! Could not stage compatibility profile."

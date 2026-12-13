@@ -1,7 +1,8 @@
 # Preparing a release
 
-**Build OPCamera** uploads a ZIP to Actions for pushes to `main`, pull
-requests and manual builds. These CI ZIPs use a temporary test certificate.
+**Build OPCamera** uploads a ZIP to Actions for pull requests and manual
+builds. Pushes do not trigger a module build. These CI ZIPs use a temporary
+test certificate. Source validation continues to run on pushes and pull requests.
 
 To prepare an official release, open **Actions -> Prepare OPCamera release ->
 Run workflow** on `main`. Choose `patch` (suggested), `minor`, `major`, or

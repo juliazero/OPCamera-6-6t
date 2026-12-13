@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Improved camera startup checks, including HAL responsiveness, process mount views and identity broker readiness.
+- Improved module status reporting.
+- Simplified installer output and clarified installation instructions.
+
 ## 1.0.4 — 2026-12-06
 
 - Ship a single universal ZIP and root-manager update feed for Android 15 / kernel 4.9 (experimental) and Android 17 / kernel 4.19. Select the compatible payload during installation.
