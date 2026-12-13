@@ -53,3 +53,18 @@ mismatch=$1; global_context=$2; process_context=$3
             self.assertIn("check-runtime.sh", (base/"customize.sh").read_text("utf8"))
         self.assertNotIn("am start", SCRIPT.read_text("utf8"))
         self.assertNotIn("dumpsys", SCRIPT.read_text("utf8"))
+
+
+    def test_exact_process_discovery(self):
+        source=SCRIPT.read_text("utf8")
+        start=source.index("find_process() {")
+        end=source.index("\ni=0",start)
+        block=source[start:end].replace("/system/bin/ps","ps")
+        for rows, expected in (
+            ("PID NAME\n1043 zygote64\n1044 zygote\n2515 webview_zygote", "1043"),
+            ("PID NAME\n1044 zygote\n2515 webview_zygote", ""),
+            ("PID NAME\n1043 zygote64\n1234 zygote64", ""),
+        ):
+            r=self.shell('rows="$1"\nps() { printf "%s\\n" "$rows"; }\n'+block+'\nfind_process zygote64',rows)
+            self.assertEqual(r.stdout.strip(),expected)
+            self.assertEqual(r.returncode==0,bool(expected))

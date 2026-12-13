@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix boot-time process discovery failures that prevented the camera from starting.
 - Improved camera startup checks, including HAL responsiveness, process mount views and identity broker readiness.
 - Improved module status reporting.
 - Simplified installer output and clarified installation instructions.

@@ -13,10 +13,20 @@ done
 uid_state="$(timeout 10 cmd media.camera get-uid-state com.oneplus.camera --user 0 2>/dev/null)"
 case "$uid_state" in active|idle) ;; *) fail "CameraService did not answer UID state query" ;; esac
 printf '%s\n' "PASS: CameraService responsive; HIDL provider PID=$provider alive"
-zygote="$(pidof zygote64)"
-system_server="$(pidof system_server)"
-case "$zygote" in ""|*[!0-9]*) fail "Cannot identify 64-bit Zygote" ;; esac
-case "$system_server" in ""|*[!0-9]*) fail "Cannot identify system_server" ;; esac
+# Use Android's process list rather than a root-manager-specific pidof.
+# Accept only one exact process name and retry transient discovery failures.
+find_process() {
+    /system/bin/ps -A -o PID,NAME | awk -v name="$1" '$2==name && $1 ~ /^[0-9]+$/ {pid=$1; count++} END {if (count==1) print pid; else exit 1}'
+}
+i=0
+while :; do
+    zygote="$(find_process zygote64)"
+    system_server="$(find_process system_server)"
+    [ -n "$zygote" ] && [ -n "$system_server" ] && break
+    [ "$i" -lt 10 ] || fail "Cannot identify Zygote or system_server"
+    i=$((i+1))
+    sleep 2
+done
 check_view() {
     cmp -s "$2" "/proc/$1/root$2" || fail "Process $1 missing, unreadable or mismatched: $2"
     global_context="$(ls -Zd "$2" 2>/dev/null | awk '{print $1}')"
@@ -59,13 +69,13 @@ check_app_view() {
 check_app_view "$zygote"
 check_app_view "$system_server"
 for pkg in com.oneplus.camera com.oneplus.camera.service; do
-    for pid in $(pidof "$pkg"); do
+    for pid in $(/system/bin/pidof "$pkg"); do
         case "$pid" in *[!0-9]*) continue ;; esac
         [ -d "/proc/$pid" ] || continue
         check_app_view "$pid"
         printf '%s\n' "PASS: running $pkg process $pid mount view"
     done
 done
-[ "$(pidof zygote64)" = "$zygote" ] || fail "Zygote restarted during checks"
+[ "$(find_process zygote64)" = "$zygote" ] || fail "Zygote restarted during checks"
 [ -d "/proc/$provider" ] || fail "Camera HAL restarted during checks"
 printf '%s\n' "PASS: boot readiness (process views, live Binder/HIDL services); capture not exercised"
