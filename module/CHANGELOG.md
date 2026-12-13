@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.5 — 2026-12-13
 
 - Fix boot-time process discovery failures that prevented the camera from starting.
 - Improved camera startup checks, including HAL responsiveness, process mount views and identity broker readiness.
