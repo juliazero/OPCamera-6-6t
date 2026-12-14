@@ -21,4 +21,4 @@ to select an unused ZIP path. Never overwrite published assets.
 
 GitHub Actions uses Ubuntu 26.04 with Java 25 and the pinned Android NDK
 r29. Local Windows builds remain supported. Native output hashes are
-checked against the same reference on either host.
+checked against verified references for each host.

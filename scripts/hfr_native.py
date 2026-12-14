@@ -7,7 +7,20 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 DONOR_SHA = "96f97f4dc3f3bb3301a15c19f935936864fc973e9a4475d381b8928c8461af0e"
-SHIM_SHA = "ca1684f482a2527818cc7cf00fbff7dab93a9caffee03da17cd5e2e5e5a51cac"
+# NDK r29 produces identical loadable segments on these hosts. The ELF
+# compiler comment and section-table offset differ; pin both complete files.
+SHIM_SHA_BY_HOST = {
+    "Windows": "ca1684f482a2527818cc7cf00fbff7dab93a9caffee03da17cd5e2e5e5a51cac",
+    "Linux": "6388c7e5309355a7e33d019593cb1a84804cbe9a85fcf679c2e07729f4fe4453",
+}
+
+
+def shim_sha():
+    system = platform.system()
+    if system not in SHIM_SHA_BY_HOST:
+        raise ValueError(f"HFR output has not been verified on {system}")
+    return SHIM_SHA_BY_HOST[system]
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -47,8 +60,10 @@ def build(output, ndk=None):
                     "-Werror", "-I" + str(src / "include"), str(src / "shim.c"),
                     "-Wl,--no-undefined", "-Wl,-soname,libopcamera_hfrshim.so",
                     "-llog", "-ldl", "-o", str(output)], check=True)
-    if digest(output) != SHIM_SHA:
-        raise ValueError("HFR shim differs from the hardware-tested reference; verify NDK r29")
+    actual = digest(output)
+    expected = shim_sha()
+    if actual != expected:
+        raise ValueError(f"HFR shim checksum mismatch: expected {expected}, got {actual}; verify NDK r29")
 
 def stage(staging, ndk=None):
     folder = staging / "system/vendor/lib/hw"

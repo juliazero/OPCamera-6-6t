@@ -14,3 +14,9 @@ provided for declarations not used by the shim.
 
 Build with Android NDK r29, LLVM ARMv7 API 29. Generated shared objects and
 proprietary OxygenOS inputs are not committed.
+
+Windows and Linux NDK r29 builds have separately pinned whole-file hashes.
+The verified Linux ELF has the same program headers and loadable bytes as the
+hardware-tested Windows ELF, except the ELF section-table offset. The
+non-allocated compiler comment differs; no executable code or runtime data
+changes. The generated payload manifest uses the exact host-specific hash.

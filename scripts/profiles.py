@@ -83,7 +83,7 @@ def native_manifest(rows, cfg):
         name = "vendor/lib/hw/camera.qcom.so"
         if items[name] != hfr_native.DONOR_SHA:
             raise ValueError("HFR shim requires the original CamX donor")
-        items[name] = hfr_native.SHIM_SHA
+        items[name] = hfr_native.shim_sha()
         items["vendor/lib/hw/camera.qcom.stock.so"] = hfr_native.DONOR_SHA
     return "".join(f"{p} {digest}\n" for p, digest in sorted(items.items()))
 
