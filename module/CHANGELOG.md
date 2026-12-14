@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Restore camera startup compatibility on Android 15 and 17 by removing redundant runtime checks; retain payload integrity, mount verification and identity broker authentication. ([62442cb](https://github.com/juliazero/OPCamera-6-6t/commit/62442cbfe312659c516ef22751b30862764cf269))
+- Simplify payload checksum manifests and align version selection with the 8T / 9R project. ([62442cb](https://github.com/juliazero/OPCamera-6-6t/commit/62442cbfe312659c516ef22751b30862764cf269))
+- Migrate CI and release builds to Ubuntu 26.04, with cross-platform HFR compilation. ([003e9a9](https://github.com/juliazero/OPCamera-6-6t/commit/003e9a9bbb662efc1cf2115ba71242de645b9199))
+- Align module and release documentation. ([2ec3d9f](https://github.com/juliazero/OPCamera-6-6t/commit/2ec3d9fa05829a5733340041a721fa2a7feb6a1b))
+
 ## 1.0.5 — 2026-12-13
 
 - Fix boot-time process discovery failures that prevented the camera from starting.
