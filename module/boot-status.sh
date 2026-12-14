@@ -68,6 +68,5 @@ while [ "$(service check media.camera 2>/dev/null)" != 'Service media.camera: fo
     i=$((i+1))
 done
 printf '%s\n' 'PASS: effective native payload, APK, SELinux, camera Binder service registered; starting broker; app verifies camera IDs' >> "$LOG"
-sh "$D/check-runtime.sh" >> "$LOG" 2>&1 || fail "Camera runtime readiness check failed"
 status '[?] Checking...'
 exec /system/bin/sh "$D/identity-supervisor.sh" >> "$LOG" 2>&1

@@ -78,15 +78,15 @@ def resolve_native(base, cfg):
     return rows
 
 def native_manifest(rows, cfg):
-    items = {r["destination"].removeprefix("system/"): (r["output_sha256"], r["sha256"])
-             for r in rows}
+    items = {r["destination"].removeprefix("system/"): r["output_sha256"] for r in rows}
     if cfg["hfr_shim"]:
         name = "vendor/lib/hw/camera.qcom.so"
-        if items[name][0] != hfr_native.DONOR_SHA:
+        if items[name] != hfr_native.DONOR_SHA:
             raise ValueError("HFR shim requires the original CamX donor")
-        items[name] = (hfr_native.SHIM_SHA, hfr_native.DONOR_SHA)
-        items["vendor/lib/hw/camera.qcom.stock.so"] = (hfr_native.DONOR_SHA, hfr_native.DONOR_SHA)
-    return "".join(f"{p} {output} {donor}\n" for p, (output, donor) in sorted(items.items()))
+        items[name] = hfr_native.SHIM_SHA
+        items["vendor/lib/hw/camera.qcom.stock.so"] = hfr_native.DONOR_SHA
+    return "".join(f"{p} {digest}\n" for p, digest in sorted(items.items()))
+
 
 def stage_module(staging, cfg, rows):
     shutil.copytree(ROOT / "module", staging, ignore=shutil.ignore_patterns("update*.json"))
@@ -97,7 +97,7 @@ def stage_module(staging, cfg, rows):
         if not overlay.is_dir():
             raise ValueError("Missing module overlay")
         shutil.copytree(overlay, staging, dirs_exist_ok=True)
-    (staging / "blob-allowed-hashes.txt").write_text(native_manifest(rows, cfg), "ascii", newline="\n")
+    (staging / "payload-sha256.txt").write_text(native_manifest(rows, cfg), "ascii", newline="\n")
 
 def configure_metadata(staging, cfg):
     # All profiles use the same module.prop and update feed.

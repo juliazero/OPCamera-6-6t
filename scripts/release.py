@@ -62,7 +62,7 @@ def release_version(current, code, mode, custom, previous):
     elif mode == "current":
         version = current
     else:
-        major, minor, patch = parts
+        major, minor, patch = max(parts, version_parts(previous[0])) if previous else parts
         version = {
             "patch": f"{major}.{minor}.{patch + 1}",
             "minor": f"{major}.{minor + 1}.0",

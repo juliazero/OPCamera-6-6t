@@ -104,30 +104,30 @@ class ModuleCompatibilityTests(unittest.TestCase):
             check = stage / "check-native.sh"
             check.write_text(script, encoding="ascii", newline="\n")
             entries = []
-            for row in (self.module / "blob-allowed-hashes.txt").read_text("ascii").splitlines():
-                path, _, donor = row.split()
+            for row in (self.module / "payload-sha256.txt").read_text("ascii").splitlines():
+                path, _ = row.split()
                 data = ("bundled:" + path).encode()
                 target = stage / "system" / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
-                entries.append((path, data, hashlib.sha256(data).hexdigest(), donor))
-            (stage / "blob-allowed-hashes.txt").write_text(
-                "".join(f"{path} {h} {donor}\n" for path, data, h, donor in entries),
+                entries.append((path, data, hashlib.sha256(data).hexdigest()))
+            (stage / "payload-sha256.txt").write_text(
+                "".join(f"{path} {h}\n" for path, data, h in entries),
                 encoding="ascii", newline="\n")
             def invoke(mode):
                 return self.run_shell('sh "$1" "$2"', check.as_posix(), mode)
             # Even a completely missing ROM payload must not block installation.
             self.assertEqual(invoke("input").returncode, 0)
-            for path, data, _, _ in entries:
+            for path, data, _ in entries:
                 target = rom / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(b"foreign ROM binary")
             self.assertEqual(invoke("input").returncode, 0)
             self.assertNotEqual(invoke("output").returncode, 0)
-            for path, data, _, _ in entries:
+            for path, data, _ in entries:
                 (rom / path).write_bytes(data)
             self.assertEqual(invoke("output").returncode, 0)
-            for path, data, _, _ in entries:
+            for path, data, _ in entries:
                 target = stage / "system" / path
                 target.write_bytes(data + b"corruption")
                 self.assertNotEqual(invoke("input").returncode, 0)

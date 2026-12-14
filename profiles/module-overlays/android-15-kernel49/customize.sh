@@ -31,11 +31,11 @@ for path in vendor vendor/lib vendor/lib/camera vendor/lib/camera/components; do
     [ ! -d "$MODPATH/system/$path" ] || set_perm "$MODPATH/system/$path" 0 0 0755 u:object_r:vendor_file:s0
 done
 set_perm "$MODPATH/system/vendor/lib/hw" 0 0 0755 u:object_r:vendor_hal_file:s0
-while read -r path expected accepted; do
+while read -r path expected; do
     [ -n "$path" ] || continue
     case "$path" in vendor/lib/*) ;; *) abort "! Unexpected native payload path: $path" ;; esac
     set_perm "$MODPATH/system/$path" 0 0 0644 u:object_r:vendor_file:s0
-done < "$MODPATH/blob-allowed-hashes.txt"
+done < "$MODPATH/payload-sha256.txt"
 if [ -d "$MODPATH/system/vendor/etc" ]; then
     set_perm "$MODPATH/system/vendor/etc" 0 0 0755 u:object_r:vendor_configs_file:s0
     set_perm "$MODPATH/system/vendor/etc/media_profiles_vendor.xml" 0 0 0644 u:object_r:vendor_configs_file:s0
@@ -43,7 +43,7 @@ fi
 printf '%s
 ' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for f in service.sh boot-status.sh check-runtime.sh identity-supervisor.sh check-device.sh check-native.sh check-app-native.sh check-libui.sh eis-abi.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
+for f in service.sh boot-status.sh identity-supervisor.sh check-device.sh check-native.sh check-app-native.sh check-libui.sh eis-abi.sh check-camera-package.sh stage-aac-profiles.sh migrate-module-id.sh; do
     set_perm "$MODPATH/$f" 0 0 0755
 done
 set_perm_recursive "$MODPATH/system/app/OnePlusCamera" 0 0 0755 0644 u:object_r:system_file:s0

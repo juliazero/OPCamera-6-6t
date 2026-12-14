@@ -42,7 +42,7 @@ class ProfileTests(unittest.TestCase):
                 profiles.stage_module(dest, cfg, rows)
                 profiles.configure_metadata(dest, cfg)
                 prop = (dest / "module.prop").read_text("utf8")
-                manifest = (dest / "blob-allowed-hashes.txt").read_text("ascii")
+                manifest = (dest / "payload-sha256.txt").read_text("ascii")
                 self.assertIn("/module/update.json", prop)
                 self.assertFalse((dest / "update-android15.json").exists())
                 self.assertEqual("camera.qcom.stock.so" in manifest, cfg["hfr_shim"])

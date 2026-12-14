@@ -107,14 +107,9 @@ def validate_apk_hash_bindings(staging,manifest):
 def validate_staging(staging):
     items={p.relative_to(staging).as_posix():p for p in staging.rglob("*") if p.is_file()}
     manifest={n:tc.filehash(p) for n,p in items.items()}
-    for line in (staging/"blob-allowed-hashes.txt").read_text(encoding="utf8").splitlines():
-        p,h,*_=line.split()
-        require(manifest["system/"+p]==h,"Native payload allowlist mismatch: "+p)
-    rom_required = staging/"rom-required-hashes.txt"
-    if rom_required.exists():
-        for line in rom_required.read_text(encoding="utf8").splitlines():
-            p,h=line.split()
-            require(len(h)==64 and "system/"+p not in items,"Redundant or invalid ROM dependency: "+p)
+    for line in (staging/"payload-sha256.txt").read_text(encoding="utf8").splitlines():
+        p,h=line.split()
+        require(manifest["system/"+p]==h,"Native payload checksum mismatch: "+p)
     validate_apk_hash_bindings(staging,manifest)
     require("broker.jar" not in items,"Legacy standalone broker payload")
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")

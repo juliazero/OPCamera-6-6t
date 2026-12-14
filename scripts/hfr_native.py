@@ -1,6 +1,7 @@
 """Build the verified ARM32 HFR compatibility layer from source."""
 import hashlib
 import os
+import platform
 from pathlib import Path
 import subprocess
 
@@ -11,7 +12,18 @@ SHIM_SHA = "ca1684f482a2527818cc7cf00fbff7dab93a9caffee03da17cd5e2e5e5a51cac"
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def host_compiler():
+    system = platform.system()
+    hosts = {"Windows": ("windows-x86_64", "clang.exe"),
+             "Linux": ("linux-x86_64", "clang"),
+             "Darwin": ("darwin-x86_64", "clang")}
+    if system not in hosts:
+        raise ValueError(f"Unsupported NDK host: {system}")
+    return hosts[system]
+
+
 def locate_ndk(explicit=None):
+    host, compiler = host_compiler()
     candidates = [explicit, os.environ.get("ANDROID_NDK_HOME"),
                   os.environ.get("ANDROID_NDK_ROOT"), ROOT / ".tools/hfr-ndk-r29"]
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
@@ -21,15 +33,15 @@ def locate_ndk(explicit=None):
         if not candidate:
             continue
         ndk = Path(candidate).resolve()
-        for llvm in (ndk, ndk / "toolchains/llvm/prebuilt/windows-x86_64"):
-            if (llvm / "bin/clang.exe").is_file() and (llvm / "sysroot").is_dir():
+        for llvm in (ndk, ndk / "toolchains/llvm/prebuilt" / host):
+            if (llvm / "bin" / compiler).is_file() and (llvm / "sysroot").is_dir():
                 return llvm
     raise ValueError("Android NDK r29 required for A15; specify --hfr-ndk")
 
 def build(output, ndk=None):
     llvm = locate_ndk(ndk)
     src = ROOT / "native/hfr"
-    subprocess.run([str(llvm / "bin/clang.exe"), "--target=armv7a-linux-androideabi29",
+    subprocess.run([str(llvm / "bin" / host_compiler()[1]), "--target=armv7a-linux-androideabi29",
                     "--sysroot=" + str(llvm / "sysroot"), "-shared", "-fPIC",
                     "-O2", "-fvisibility=hidden", "-std=c11", "-Wall", "-Wextra",
                     "-Werror", "-I" + str(src / "include"), str(src / "shim.c"),

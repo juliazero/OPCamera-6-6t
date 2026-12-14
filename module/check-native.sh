@@ -4,7 +4,7 @@
 D=${0%/*}
 mode=$1
 [ "$mode" = input ] || [ "$mode" = output ] || exit 1
-[ -s "$D/blob-allowed-hashes.txt" ] || exit 1
+[ -s "$D/payload-sha256.txt" ] || exit 1
 size=$(sh "$D/check-libui.sh" /system/lib/libui.so) || exit 1
 case "$size" in ''|*[!0-9]*) exit 1 ;; esac
 if [ -e /vendor/lib/libui.so ] || [ -L /vendor/lib/libui.so ]; then
@@ -15,7 +15,7 @@ echo "GraphicBuffer ABI: $size bytes, native buffer offset 8"
 eis=vendor/lib/camera/components/com.oneplus.node.eis.so
 count=0
 found_eis=0
-while read -r path expected donor; do
+while read -r path expected; do
     [ -n "$path" ] || continue
     case "$path" in vendor/lib/*) ;; *) exit 1;; esac
     staged="$D/system/$path"
@@ -35,7 +35,7 @@ while read -r path expected donor; do
         sum=$(sha256sum "/$path" 2>/dev/null) || { echo "Missing mounted $path"; exit 1; }
         [ "${sum%% *}" = "$expected" ] || { echo "Inactive patch: $path"; exit 1; }
     fi
-done < "$D/blob-allowed-hashes.txt"
+done < "$D/payload-sha256.txt"
 [ "$count" = 6 ] && [ "$found_eis" = 1 ] || { echo "Incomplete native payload manifest"; exit 1; }
 if [ "$mode" = input ]; then
     sh "$D/eis-abi.sh" stage "$D/system/$eis" "$size" || exit 1

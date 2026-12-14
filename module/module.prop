@@ -2,6 +2,6 @@ id=opcamera_6_6t
 name=OPCamera v1.0.5
 version=1.0.5
 versionCode=6
-author=juliazero for OnePlus 6 / 6T
+author=juliazero
 description=[?] Waiting for reboot
 updateJson=https://raw.githubusercontent.com/juliazero/OPCamera-6-6t/main/module/update.json
