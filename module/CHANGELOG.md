@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-14
 
 - Restore camera startup compatibility on Android 15 and 17 by removing redundant runtime checks; retain payload integrity, mount verification and identity broker authentication. ([62442cb](https://github.com/juliazero/OPCamera-6-6t/commit/62442cbfe312659c516ef22751b30862764cf269))
 - Simplify payload checksum manifests and align version selection with the 8T / 9R project. ([62442cb](https://github.com/juliazero/OPCamera-6-6t/commit/62442cbfe312659c516ef22751b30862764cf269))

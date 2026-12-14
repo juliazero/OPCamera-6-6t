@@ -1,7 +1,7 @@
 id=opcamera_6_6t
-name=OPCamera v1.0.5
-version=1.0.5
-versionCode=6
+name=OPCamera v1.1.0
+version=1.1.0
+versionCode=7
 author=juliazero
 description=[?] Waiting for reboot
 updateJson=https://raw.githubusercontent.com/juliazero/OPCamera-6-6t/main/module/update.json
