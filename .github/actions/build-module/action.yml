@@ -23,26 +23,25 @@ runs:
         path: |
           .tools
           .work/oxygenos-files
-        key: ${{ runner.os }}-opcamera-v1-${{ hashFiles('oxygenos-sources.json', 'oxygenos-apks.json', 'scripts/toolchain.py') }}
+        key: ${{ runner.os }}-opcamera-v2-${{ hashFiles('oxygenos-sources.json', 'oxygenos-apks.json', 'scripts/toolchain.py') }}
     - name: Validate and build
-      shell: pwsh
+      shell: bash
       env:
         KEY_PATH: ${{ inputs.key }}
         PASSWORD_PATH: ${{ inputs.password-file }}
       run: |
+        set -euo pipefail
         python -m unittest discover -s tests
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         python -m scripts.check_repo
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        $ndk = Join-Path $env:ANDROID_HOME 'ndk/29.0.14206865'
-        if (!(Test-Path $ndk)) {
-          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'ndk;29.0.14206865'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        }
-        $buildArgs = @('--online-zip', '--hfr-ndk', $ndk)
-        if ($env:KEY_PATH) {
-          python -m scripts.release check-key $env:KEY_PATH $env:PASSWORD_PATH
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $buildArgs += @('--signing-key', $env:KEY_PATH, '--signing-password-file', $env:PASSWORD_PATH)
-        }
-        python build.py @buildArgs
+        sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK is required}}"
+        ndk="$sdk/ndk/29.0.14206865"
+        if [[ ! -x "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" ]]; then
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" 'ndk;29.0.14206865'
+        fi
+        test -x "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+        build_args=(--online-zip --hfr-ndk "$ndk")
+        if [[ -n "$KEY_PATH" ]]; then
+          python -m scripts.release check-key "$KEY_PATH" "$PASSWORD_PATH"
+          build_args+=(--signing-key "$KEY_PATH" --signing-password-file "$PASSWORD_PATH")
+        fi
+        python build.py "${build_args[@]}"

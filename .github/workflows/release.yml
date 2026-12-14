@@ -18,6 +18,11 @@ on:
         description: Version such as 1.1.0 when custom is selected
         type: string
         required: false
+      replace_draft:
+        description: Replace an existing unpublished draft of this version
+        type: boolean
+        default: false
+        required: true
       action:
         description: Build only, prepare a draft, or publish immediately
         type: choice
@@ -38,7 +43,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: windows-latest
+    runs-on: ubuntu-26.04
     environment: release
     timeout-minutes: 30
     outputs:
@@ -54,42 +59,40 @@ jobs:
           python-version: '3.12'
       - name: Resolve release version
         id: version
-        shell: pwsh
+        shell: bash
         env:
           BUMP: ${{ inputs.bump }}
           CUSTOM_VERSION: ${{ inputs.version }}
         run: |
-          python -m scripts.release prepare --bump $env:BUMP "--version=$env:CUSTOM_VERSION"
+          python -m scripts.release prepare --bump "$BUMP" "--version=$CUSTOM_VERSION"
       - name: Prepare release signing files
         id: signing
-        shell: pwsh
+        shell: bash
         env:
           SIGNING_KEY: ${{ secrets.OPCAMERA_SIGNING_KEY }}
           SIGNING_PASSWORD: ${{ secrets.OPCAMERA_SIGNING_PASSWORD }}
         run: |
-          if (!$env:SIGNING_KEY -or !$env:SIGNING_PASSWORD) {
-            throw 'Configure the OPCamera signing secrets in the release environment.'
-          }
-          $folder = Join-Path $env:RUNNER_TEMP 'opcamera-release-signing'
-          New-Item -ItemType Directory -Path $folder | Out-Null
-          $key = Join-Path $folder 'opcamera.p12'
-          $password = Join-Path $folder 'password.txt'
-          [IO.File]::WriteAllBytes($key, [Convert]::FromBase64String($env:SIGNING_KEY))
-          [IO.File]::WriteAllText($password, $env:SIGNING_PASSWORD)
-          "key=$key`npassword=$password" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          set -euo pipefail
+          if [[ -z "$SIGNING_KEY" || -z "$SIGNING_PASSWORD" ]]; then
+            echo "::error::Configure the OPCamera signing secrets in the release environment."
+            exit 1
+          fi
+          umask 077
+          folder="$RUNNER_TEMP/opcamera-release-signing"
+          mkdir -p "$folder"
+          printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 --decode > "$folder/opcamera.p12"
+          printf '%s' "$SIGNING_PASSWORD" > "$folder/password.txt"
+          printf 'key=%s\npassword=%s\n' "$folder/opcamera.p12" "$folder/password.txt" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/build-module
         with:
           key: ${{ steps.signing.outputs.key }}
           password-file: ${{ steps.signing.outputs.password }}
       - name: Remove temporary signing files
         if: always()
-        shell: pwsh
+        shell: bash
         run: |
-          $folder = Join-Path $env:RUNNER_TEMP 'opcamera-release-signing'
-          foreach ($file in 'opcamera.p12', 'password.txt') {
-            $path = Join-Path $folder $file
-            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
-          }
+          rm -f -- "$RUNNER_TEMP/opcamera-release-signing/opcamera.p12" \
+            "$RUNNER_TEMP/opcamera-release-signing/password.txt"
       - name: Prepare release assets
         run: python -m scripts.release assets dist
       - uses: actions/upload-artifact@v7.0.2
@@ -102,7 +105,7 @@ jobs:
   release:
     if: inputs.action != 'artifact'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
@@ -123,6 +126,7 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
           ZIP_NAME: ${{ needs.build.outputs.zip_name }}
           RELEASE_ACTION: ${{ inputs.action }}
+          REPLACE_DRAFT: ${{ inputs.replace_draft }}
         run: |
           set -euo pipefail
           tag="v$VERSION"
@@ -131,9 +135,33 @@ jobs:
             echo "::error::main changed during the build. Run the workflow again."
             exit 1
           fi
-          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
-          if git show-ref --verify --quiet "refs/tags/$tag" || grep -Fxq "$tag" <<< "$releases"; then
-            echo "::error::A tag or release named $tag already exists."
+          branch_ref="refs/heads/release-prep/$tag"
+          old_branch="$(git ls-remote --heads origin "$branch_ref" | cut -f1)"
+          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | [.tag_name, .draft, .target_commitish, .id] | @tsv')"
+          existing="$(awk -F '\t' -v tag="$tag" '$1 == tag' <<< "$releases")"
+          old_release_id=""
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "::error::Published tag $tag already exists. Choose a higher version."
+            exit 1
+          fi
+          if [[ -n "$existing" ]]; then
+            IFS=$'\t' read -r existing_tag is_draft target old_release_id <<< "$existing"
+            if [[ "$is_draft" != true ]]; then
+              echo "::error::Published release $tag already exists. Choose a higher version."
+              exit 1
+            fi
+            if [[ "$REPLACE_DRAFT" != true ]]; then
+              echo "::error::An unpublished draft $tag already exists. Run again with Replace an existing unpublished draft enabled."
+              exit 1
+            fi
+            if [[ -z "$old_branch" || "$target" != "$old_branch" ]]; then
+              echo "::error::Existing draft does not match its preparation branch. Inspect it manually."
+              exit 1
+            fi
+            [[ "$old_release_id" =~ ^[0-9]+$ ]]
+          fi
+          if [[ -n "$old_branch" && "$REPLACE_DRAFT" != true ]]; then
+            echo "::error::Preparation branch $tag already exists. Enable draft replacement to retry."
             exit 1
           fi
           cp release-files/module.prop module/module.prop
@@ -142,8 +170,25 @@ jobs:
           git add -- module/module.prop module/CHANGELOG.md module/update.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Release OPCamera $VERSION"
-          # Keep draft versions out of main until explicitly published.
-          git push origin "HEAD:refs/heads/release-prep/$tag"
+          # Replace only a verified unpublished draft, with explicit opt-in.
+          # The published tag and main branch are never force-updated here.
+          if [[ -n "$old_release_id" ]]; then
+            current="$(gh api "repos/$GITHUB_REPOSITORY/releases/$old_release_id" --jq '[.tag_name, .draft, .target_commitish] | @tsv')"
+            if [[ "$current" != "$tag"$'\ttrue\t'"$old_branch" ]]; then
+              echo "::error::Draft changed while preparing the replacement."
+              exit 1
+            fi
+            if [[ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]]; then
+              echo "::error::Tag $tag appeared while preparing the replacement."
+              exit 1
+            fi
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/$old_release_id"
+          fi
+          if [[ -n "$old_branch" ]]; then
+            git push --force-with-lease="$branch_ref:$old_branch" origin "HEAD:$branch_ref"
+          else
+            git push origin "HEAD:$branch_ref"
+          fi
           notes=(--notes 'See the attached changelog.')
           if [[ -s release-files/release-notes.md ]]; then
             notes=(--notes-file release-files/release-notes.md)
