@@ -28,13 +28,14 @@ Module status
 [✓] Working - startup readiness checks passed and the identity broker is listening.
 [✗] Not working - check status.log in the module directory.
 
-Checks include live camera services, native files, labels and process
-mount views. The checks do not open the camera or take a picture.
+Checks cover the selected profile, native mounts, graphics ABI, system APKs,
+SELinux and camera Binder registration. The checks do not open the camera
+or take a picture.
 
 Compatibility
 -------------
 OnePlus 6T has been tested. OnePlus 6 and KernelSU require hardware validation.
-The updated runtime checks still require device testing.
+Mounting backends require further device testing.
 
 ROM-bundled camera components are replaced systemlessly where supported.
 Disable the module and reboot to restore the ROM's original camera components.

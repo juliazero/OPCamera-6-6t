@@ -39,7 +39,7 @@ and otherwise opens a compatible gallery.
 - **Magisk:** No separate metamodule is needed.
 - **KernelSU / KernelSU Next:** disable **Umount modules** in the manager settings and reboot. This global setting also affects other apps using default profiles.
 
-The updated runtime checks and mounting backends still require hardware validation on the OnePlus 6 / 6T.
+Magic Mount, OverlayFS and other mounting backends require validation on the OnePlus 6 / 6T.
 
 ### Steps
 
@@ -62,7 +62,7 @@ When upgrading from version 1.0.0 or a test user APK, uninstall the old app once
 | [✓] Working | Startup readiness checks passed and the identity broker is listening. |
 | [✗] Not working | An issue was detected. See `status.log`. |
 
-The checks do not open the camera or take a picture.
+The selected profile is verified during installation. Startup checks verify native payload mounts, the graphics ABI, system APKs, SELinux and camera Binder registration before starting the identity broker. They do not open the camera or take a picture.
 
 ## Troubleshooting
 
@@ -77,8 +77,8 @@ Disable the module and reboot to restore the ROM's original camera components.
 
 ## Building from source
 
-The GitHub Actions **Build OPCamera** workflow builds the module automatically.
-To build locally using the same method, install Python 3.12+ and Java 25 on Windows
+The GitHub Actions **Build OPCamera** workflow builds the module for pull requests and manual runs.
+To build locally using the same method, install Python 3.12+ and Java 25 on Linux or Windows
 and run:
 
 ```sh
@@ -100,4 +100,4 @@ The builder fetches the required files from the official OxygenOS 11.1.2.2 OTA.
 The resulting module ZIP is saved in `dist/`. Use the same signing key
 for updates; CI test builds are not signed with the release key.
 
-[Technical documentation](docs/OXYGENOS-MIGRATION.md) | [Release process](docs/RELEASING.md)
+[Technical documentation](docs/OXYGENOS-MIGRATION.md) | [Release process](docs/RELEASING.md) | [Local builds](docs/BUILDING.md) | [Module architecture](docs/MODULE.md)
