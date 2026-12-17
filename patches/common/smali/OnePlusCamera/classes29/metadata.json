@@ -1,6 +1,6 @@
 {
   "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
-  "output_sha256": "cf2416b484df442d9b3bd36440793deaa1d1d129f6cf87f79608277abd4bc803",
+  "output_sha256": "f9ee8585c343c9795265c996bb6fd0c72eb8e3dfbc4ccf6ff03e74aca517f6e0",
   "files": [
     {
       "path": "com/oneplus/camera/OPPictureProcessService.smali",
@@ -336,6 +336,30 @@
       "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_sha256": "afb2fda874c4a701b2039f4d7edbb5e064e7ee757d5c46c6d0c9756b566a1482",
       "new": true,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/google-lens-intent.patch",
+      "input_sha256": "8878bce34970d18ac81aa0e25bf3600608c17002aecc4e825f2510234eb030ef",
+      "output_sha256": "89fe358617ccbe95d2359f54ffa9ae5cb94ea6c78bdc5721d15fba9eccee6483",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ZoomBarImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/zoom-label-rotation.patch",
+      "input_sha256": "a7cdc55b5172c2d23b91b337311ada42fdc69518267aaeeb55d24af56863e036",
+      "output_sha256": "ded2790a00fdb1fb46b97773be9357a5b1b1da30c52e99de48a17c4194b2d994",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/TutorialUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/panorama-tutorial-alignment.patch",
+      "input_sha256": "3802c72c3d7be1bc32c5db59abf69889a9605b9a13eca346ae6b63eac53c0f74",
+      "output_sha256": "41147c102f022db10af4eb930eb3fa8a93fa760d277ea2f2eb19579ff88b19be",
+      "new": false,
       "remove": false
     }
   ]

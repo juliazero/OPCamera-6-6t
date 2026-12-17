@@ -1,0 +1,19 @@
+--- a/com/oneplus/camera/ui/ZoomBarImpl.smali
++++ b/com/oneplus/camera/ui/ZoomBarImpl.smali
+@@ -12211,6 +12211,16 @@
+ 
+     move-result-object v9
+ 
++    invoke-virtual {p0, v9}, Lcom/oneplus/camera/ui/ZoomBarImpl;->addAutoRotateView(Landroid/view/View;)V
++
++    iget-object v9, p0, Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueSwitcherContainer:Lcom/oneplus/camera/ui/ZoomSwitcher;
++    invoke-virtual {v9}, Lcom/oneplus/camera/ui/ZoomSwitcher;->getLeftTextContainer()Landroid/view/View;
++    move-result-object v9
++    invoke-virtual {p0, v9}, Lcom/oneplus/camera/ui/ZoomBarImpl;->addAutoRotateView(Landroid/view/View;)V
++
++    iget-object v9, p0, Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomValueSwitcherContainer:Lcom/oneplus/camera/ui/ZoomSwitcher;
++    invoke-virtual {v9}, Lcom/oneplus/camera/ui/ZoomSwitcher;->getRightTextContainer()Landroid/view/View;
++    move-result-object v9
+     invoke-virtual {p0, v9}, Lcom/oneplus/camera/ui/ZoomBarImpl;->addAutoRotateView(Landroid/view/View;)V
+ 
+     .line 818

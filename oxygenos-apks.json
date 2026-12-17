@@ -228,6 +228,18 @@
       "res/layout/layout_capture_modes_bottom_sheet.xml": {
         "kind": "binary",
         "path": "patches/common/oxygenos/resources/res_layout_layout_capture_modes_bottom_sheet.xml.json"
+      },
+      "res/drawable/capture_mode_panel_icon_google_lens.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/res_drawable_capture_mode_panel_icon_google_lens.xml.json"
+      },
+      "res/drawable/ic_google_lens.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/res_drawable_ic_google_lens.xml.json"
+      },
+      "res/drawable/ic_googlelens_white_24dp.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/res_drawable_ic_googlelens_white_24dp.xml.json"
       }
     },
     "add": {},
@@ -1812,7 +1824,7 @@
       "classes26.dex": "fa8c294ad4964c2a47c89bcf515d042554990903eeccc903eddf473227fbe307",
       "classes27.dex": "18884e64fe6aeed378db7817e3d5ca79b3c9aaf2627079ee9bf6de1637d71a76",
       "classes28.dex": "bf03b5315d636bd68c87b2334de9b009376ddcbb65b032b69fdace775e9fe2bc",
-      "classes29.dex": "cf2416b484df442d9b3bd36440793deaa1d1d129f6cf87f79608277abd4bc803",
+      "classes29.dex": "f9ee8585c343c9795265c996bb6fd0c72eb8e3dfbc4ccf6ff03e74aca517f6e0",
       "classes3.dex": "a05a9d6e159b218ef82414574800b98ea511d44a608b54ae22a7fd36d82ef006",
       "classes30.dex": "4923c5cbdad32f85e4a113d272f3df7b829c0e34c5fc3105a514a64a2d33cde5",
       "classes31.dex": "83cb91413d276cbda0471adbc52b28ab7f0740d9c25c461d98a729fa5189eaf6",
@@ -2928,7 +2940,7 @@
       "res/drawable/capture_button_video_snapshot.xml": "2d649319572916c91a78a9774e779a6cb464763d02eed248cdd9f6d72da8a1d0",
       "res/drawable/capture_mode_panel_icon_bokeh.xml": "7dbf8f7fdcb370a3c45169f6362ce8e5deda67739c9f9915b0d3a74b13e62328",
       "res/drawable/capture_mode_panel_icon_bokeh_selected.xml": "7dbf8f7fdcb370a3c45169f6362ce8e5deda67739c9f9915b0d3a74b13e62328",
-      "res/drawable/capture_mode_panel_icon_google_lens.xml": "f53e2b114eaddb2802abe90e838ca2ffce537a8aa4f855aecf9523f20bfcb6a9",
+      "res/drawable/capture_mode_panel_icon_google_lens.xml": "b55336e0cfd1a4dc7259d159770719dd4ce0914d564bc4595ed2a342971cad75",
       "res/drawable/capture_mode_panel_icon_manual.xml": "9a425764bc632cfdf2900543811e5c03047e1d41db76d0b9fcd9cd66691af75e",
       "res/drawable/capture_mode_panel_icon_manual_selected.xml": "9a425764bc632cfdf2900543811e5c03047e1d41db76d0b9fcd9cd66691af75e",
       "res/drawable/capture_mode_panel_icon_night.xml": "65a83889017ba7a063f8df561736d13a48152244174364052c0784fe95a3c209",
@@ -3014,8 +3026,8 @@
       "res/drawable/ic_close.xml": "88dba3ca5dbd471e90278c1bb70bc4efd5ed2d89dda09ed5df01e4fb1f4d953d",
       "res/drawable/ic_email.xml": "787df5579d707d5f987d59264b9e393c6c3c8df2c84a806a86376a8a0ba35eca",
       "res/drawable/ic_event_24dp.xml": "ad536693e6a9ea613e86b79e15ca98869440a42335848a319f4d178120e2b4e3",
-      "res/drawable/ic_google_lens.xml": "dbba021879233340548a752471a23f72b4867691bf08e7167e3f8f95f51b0aa1",
-      "res/drawable/ic_googlelens_white_24dp.xml": "3e9015401b89ef4204721c4b3f2b6ef7f4d128db04a7b5f85aa3634cd403bb4b",
+      "res/drawable/ic_google_lens.xml": "9dce5c3a0d5d995378ad2d7608aa336c0b694de5f6667493449cd869e459e31c",
+      "res/drawable/ic_googlelens_white_24dp.xml": "d0d638b9f966b9eeed86fbafce989c7fdf784bb7b5a54da0a1258a8ca3b442db",
       "res/drawable/ic_keyboard_arrow_up.xml": "194de00b9f66cbe73bd255cb31863f04179b7d47a257ebc5ccc566a158ff0a19",
       "res/drawable/ic_keyboard_down.xml": "5c120b19f3680d0e3ebae2f16ec67bbc0c51ea48cab4435372001639c24668dc",
       "res/drawable/ic_link_24dp.xml": "f3cd19aa28f67a4477164f272dfde3b9225bc15be2b2df8e58d719debfe56698",

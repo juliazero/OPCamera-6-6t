@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Restore Google Lens integration through the installed Lens app, with an updated monochrome icon, animated photo-mode visibility, and automatic hiding when the required Google apps are unavailable.
+- Align the panorama tutorial text with the preview and its focus circle with the shutter button.
+- Rotate the zoom preset labels with the camera orientation.
+
 ## 1.1.0 — 2026-12-14
 
 - Restore camera startup compatibility on Android 15 and 17 by removing redundant runtime checks; retain payload integrity, mount verification and identity broker authentication. ([62442cb](https://github.com/juliazero/OPCamera-6-6t/commit/62442cbfe312659c516ef22751b30862764cf269))
