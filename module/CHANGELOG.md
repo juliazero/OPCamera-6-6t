@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 — 2026-12-17
 
 - Restore Google Lens integration through the installed Lens app, with an updated monochrome icon, animated photo-mode visibility, and automatic hiding when the required Google apps are unavailable.
 - Align the panorama tutorial text with the preview and its focus circle with the shutter button.
