@@ -1,0 +1,12 @@
+--- a/com/oneplus/camera/ui/CaptureBar$42.smali
++++ b/com/oneplus/camera/ui/CaptureBar$42.smali
+@@ -79,6 +79,9 @@
+ 
+     move-result v0
+ 
++    iget-object v1,p0,Lcom/oneplus/camera/ui/CaptureBar$42;->this$0:Lcom/oneplus/camera/ui/CaptureBar;
++    invoke-virtual {v1},Lcom/oneplus/camera/ui/CaptureBar;->bridge$lambda$0$CaptureBar()V
++
+     if-nez v0, :cond_3f
+ 
+     .line 2679

@@ -1,0 +1,221 @@
+--- a/com/oneplus/camera/manual/ManualModeUI.smali
++++ b/com/oneplus/camera/manual/ManualModeUI.smali
+@@ -6859,6 +6859,7 @@
+ 
+     .line 2667
+     :goto_11
++    invoke-direct {p0},Lcom/oneplus/camera/manual/ManualModeUI;->portOrientProControls()V
+     return-void
+ 
+     .line 2593
+@@ -7922,7 +7923,8 @@
+ 
+     .line 2810
+     .local v0, "view":Lcom/oneplus/camera/manual/KnobView;
+-    sget-object v2,Lcom/oneplus/base/Rotation;->PORTRAIT:Lcom/oneplus/base/Rotation;
++    invoke-virtual {p0},Lcom/oneplus/camera/manual/ManualModeUI;->getRotation()Lcom/oneplus/base/Rotation;
++    move-result-object v2
+ 
+     invoke-virtual {v0, v2}, Lcom/oneplus/camera/manual/KnobView;->setKnobItemsRotation(Lcom/oneplus/base/Rotation;)V
+ 
+@@ -11628,6 +11630,7 @@
+     if-eqz v0, :cond_f
+ 
+     .line 1896
++    invoke-direct {p0},Lcom/oneplus/camera/manual/ManualModeUI;->portOrientProControls()V
+     invoke-direct {p0}, Lcom/oneplus/camera/manual/ManualModeUI;->updateKnobItemsSelfRotation()V
+ 
+     .line 1897
+@@ -13400,3 +13403,192 @@
+     :fallback
+     return-object p1
+ .end method
++
++.method private portOrientProControls()V
++    .locals 10
++    iget-object v0,p0,Lcom/oneplus/camera/manual/ManualModeUI;->m_ControlItems:Ljava/util/HashMap;
++    if-eqz v0,:done
++    invoke-virtual {p0},Lcom/oneplus/camera/manual/ManualModeUI;->getRotation()Lcom/oneplus/base/Rotation;
++    move-result-object v1
++    if-eqz v1,:done
++    invoke-virtual {v1},Lcom/oneplus/base/Rotation;->getDeviceOrientation()I
++    move-result v2
++    neg-int v2,v2
++    int-to-float v2,v2
++    invoke-virtual {v1},Lcom/oneplus/base/Rotation;->isLandscape()Z
++    move-result v1
++    iget-object v3,p0,Lcom/oneplus/camera/manual/ManualModeUI;->m_ControlsContainer:Landroid/widget/LinearLayout;
++    if-eqz v3,:iterate
++    invoke-virtual {v3},Landroid/view/View;->getParent()Landroid/view/ViewParent;
++    move-result-object v4
++    instance-of v5,v4,Landroid/view/ViewGroup;
++    if-eqz v5,:iterate
++    check-cast v4,Landroid/view/ViewGroup;
++    invoke-static {v4},Lcom/oneplus/camera/manual/ManualModeUI;->portAnimateLayout(Landroid/view/ViewGroup;)V
++    const/4 v4,0x0
++    invoke-virtual {v3,v4},Landroid/view/ViewGroup;->setClipChildren(Z)V
++    :iterate
++    invoke-virtual {v0},Ljava/util/HashMap;->values()Ljava/util/Collection;
++    move-result-object v0
++    invoke-interface {v0},Ljava/util/Collection;->iterator()Ljava/util/Iterator;
++    move-result-object v0
++    :loop
++    invoke-interface {v0},Ljava/util/Iterator;->hasNext()Z
++    move-result v3
++    if-eqz v3,:indicator
++    invoke-interface {v0},Ljava/util/Iterator;->next()Ljava/lang/Object;
++    move-result-object v3
++    check-cast v3,Lcom/oneplus/camera/manual/ControlItem;
++    invoke-virtual {v3},Lcom/oneplus/camera/manual/ControlItem;->getControlContainer()Landroid/view/View;
++    move-result-object v3
++    if-eqz v3,:loop
++    invoke-virtual {v3},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v4
++    instance-of v5,v4,Landroid/widget/RelativeLayout$LayoutParams;
++    if-eqz v5,:rotate
++    check-cast v4,Landroid/widget/RelativeLayout$LayoutParams;
++    const/16 v5,0xc
++    invoke-virtual {v4,v5},Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
++    const/16 v6,0xe
++    invoke-virtual {v4,v6},Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
++    const/16 v7,0xd
++    invoke-virtual {v4,v7},Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
++    if-eqz v1,:portrait
++    invoke-virtual {v4,v7},Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
++    const/4 v5,0x0
++    iput v5,v4,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    goto :layout
++    :portrait
++    invoke-virtual {v4,v5},Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
++    invoke-virtual {v4,v6},Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
++    invoke-virtual {v3},Landroid/view/View;->getResources()Landroid/content/res/Resources;
++    move-result-object v5
++    invoke-virtual {v5},Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v5
++    iget v5,v5,Landroid/util/DisplayMetrics;->widthPixels:I
++    mul-int/lit8 v5,v5,0x24
++    div-int/lit16 v5,v5,0x438
++    iput v5,v4,Landroid/widget/RelativeLayout$LayoutParams;->bottomMargin:I
++    :layout
++    invoke-virtual {v3,v4},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    :rotate
++    invoke-direct {p0,v3,v1},Lcom/oneplus/camera/manual/ManualModeUI;->portSpaceControl(Landroid/view/View;Z)V
++    invoke-static {v3,v2},Lcom/oneplus/camera/manual/ManualModeUI;->portAnimateRotation(Landroid/view/View;F)V
++    goto :loop
++    :indicator
++    iget-object v0,p0,Lcom/oneplus/camera/manual/ManualModeUI;->m_IndicatorTextView:Landroid/widget/TextView;
++    if-eqz v0,:done
++    invoke-static {v0,v2},Lcom/oneplus/camera/manual/ManualModeUI;->portAnimateRotation(Landroid/view/View;F)V
++    :done
++    return-void
++.end method
++
++.method private portSpaceControl(Landroid/view/View;Z)V
++    .locals 10
++    invoke-virtual {p1},Landroid/view/View;->getParent()Landroid/view/ViewParent;
++    move-result-object v0
++    instance-of v1,v0,Landroid/view/ViewGroup;
++    if-eqz v1,:done
++    check-cast v0,Landroid/view/ViewGroup;
++    invoke-virtual {v0},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v1
++    instance-of v2,v1,Landroid/widget/LinearLayout$LayoutParams;
++    if-eqz v2,:done
++    check-cast v1,Landroid/widget/LinearLayout$LayoutParams;
++    const/4 v2,0x0
++    invoke-virtual {v0,v2},Landroid/view/ViewGroup;->setClipChildren(Z)V
++    invoke-virtual {p0},Lcom/oneplus/camera/manual/ManualModeUI;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
++    move-result-object v3
++    const v4,0x7f030163
++    invoke-virtual {v3,v4,v2},Lcom/oneplus/camera/CameraActivity;->obtainStyledDimensionPixel(II)I
++    move-result v4
++    if-lez v4,:done
++    const v5,0x7f030162
++    invoke-virtual {v3,v5,v2},Lcom/oneplus/camera/CameraActivity;->obtainStyledDimensionPixel(II)I
++    move-result v5
++    const/4 v6,-0x1
++    if-eqz p2,:apply
++    invoke-virtual {p1},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v3
++    iget v3,v3,Landroid/view/ViewGroup$LayoutParams;->height:I
++    if-lez v3,:done
++    sub-int v7,v4,v3
++    div-int/lit8 v7,v7,0x2
++    sub-int/2addr v5,v7
++    move v6,v3
++    :apply
++    iput v4,v1,Landroid/view/ViewGroup$LayoutParams;->width:I
++    invoke-virtual {v1,v5},Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++    invoke-virtual {v1,v5},Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
++    invoke-virtual {v0,v1},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    # The first child is the transparent touch target. Do not let overlapping slots intercept adjacent controls.
++    invoke-virtual {v0,v2},Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
++    move-result-object v3
++    if-eqz v3,:done
++    invoke-virtual {v3},Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
++    move-result-object v4
++    instance-of v5,v4,Landroid/widget/RelativeLayout$LayoutParams;
++    if-eqz v5,:done
++    check-cast v4,Landroid/widget/RelativeLayout$LayoutParams;
++    iput v6,v4,Landroid/view/ViewGroup$LayoutParams;->width:I
++    const/16 v5,0xe
++    invoke-virtual {v4,v5},Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
++    invoke-virtual {v3,v4},Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++    :done
++    return-void
++.end method
++
++.method private static portAnimateRotation(Landroid/view/View;F)V
++    .locals 5
++    invoke-virtual {p0},Landroid/view/View;->getRotation()F
++    move-result v0
++    sub-float v1,p1,v0
++    const/high16 v2,0x43b40000
++    rem-float/2addr v1,v2
++    const/high16 v3,0x43340000
++    cmpl-float v4,v1,v3
++    if-lez v4,:negative
++    sub-float/2addr v1,v2
++    goto :target
++    :negative
++    neg-float v3,v3
++    cmpg-float v4,v1,v3
++    if-gez v4,:target
++    add-float/2addr v1,v2
++    :target
++    add-float/2addr v0,v1
++    invoke-virtual {p0},Landroid/view/View;->isLaidOut()Z
++    move-result v1
++    if-nez v1,:animate
++    invoke-virtual {p0,v0},Landroid/view/View;->setRotation(F)V
++    return-void
++    :animate
++    invoke-virtual {p0},Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
++    move-result-object v1
++    invoke-virtual {v1,v0},Landroid/view/ViewPropertyAnimator;->rotation(F)Landroid/view/ViewPropertyAnimator;
++    const-wide/16 v2,0x12c
++    invoke-virtual {v1,v2,v3},Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
++    new-instance v0,Landroid/view/animation/AccelerateDecelerateInterpolator;
++    invoke-direct {v0},Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
++    invoke-virtual {v1,v0},Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
++    invoke-virtual {v1},Landroid/view/ViewPropertyAnimator;->start()V
++    return-void
++.end method
++
++.method private static portAnimateLayout(Landroid/view/ViewGroup;)V
++    .locals 3
++    if-eqz p0,:done
++    invoke-virtual {p0},Landroid/view/ViewGroup;->isLaidOut()Z
++    move-result v0
++    if-eqz v0,:done
++    new-instance v0,Landroid/transition/ChangeBounds;
++    invoke-direct {v0},Landroid/transition/ChangeBounds;-><init>()V
++    const-wide/16 v1,0x12c
++    invoke-virtual {v0,v1,v2},Landroid/transition/Transition;->setDuration(J)Landroid/transition/Transition;
++    new-instance v1,Landroid/view/animation/AccelerateDecelerateInterpolator;
++    invoke-direct {v1},Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
++    invoke-virtual {v0,v1},Landroid/transition/Transition;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/transition/Transition;
++    invoke-static {p0,v0},Landroid/transition/TransitionManager;->beginDelayedTransition(Landroid/view/ViewGroup;Landroid/transition/Transition;)V
++    :done
++    return-void
++.end method

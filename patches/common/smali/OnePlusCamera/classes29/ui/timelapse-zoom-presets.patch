@@ -1,0 +1,11 @@
+--- a/com/oneplus/camera/ui/ZoomBarImpl.smali
++++ b/com/oneplus/camera/ui/ZoomBarImpl.smali
+@@ -13094,6 +13094,8 @@
+     instance-of v1,v0,Lcom/oneplus/camera/capturemode/PhotoCaptureMode;
+     if-nez v1,:mode_ok
+     instance-of v1,v0,Lcom/oneplus/camera/capturemode/VideoCaptureMode;
++    if-nez v1,:mode_ok
++    instance-of v1,v0,Lcom/oneplus/camera/timelapse/TimelapseCaptureMode;
+     if-eqz v1,:no
+     :mode_ok
+     iget-object v0,p0,Lcom/oneplus/camera/ui/ZoomBarImpl;->m_ZoomController:Lcom/oneplus/camera/ZoomController;

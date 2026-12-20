@@ -1,6 +1,6 @@
 {
   "input_sha256": "1d782da3cb8c133edba2cc35100fe4dc50753f11fd23e8f93ab124c2587ca4d6",
-  "output_sha256": "f9ee8585c343c9795265c996bb6fd0c72eb8e3dfbc4ccf6ff03e74aca517f6e0",
+  "output_sha256": "5181e9ed23c06ed2272a899daa28079ca0802a368c12ed50a50cce068e393f93",
   "files": [
     {
       "path": "com/oneplus/camera/OPPictureProcessService.smali",
@@ -359,6 +359,62 @@
       "patch": "patches/common/smali/OnePlusCamera/classes29/ui/panorama-tutorial-alignment.patch",
       "input_sha256": "3802c72c3d7be1bc32c5db59abf69889a9605b9a13eca346ae6b63eac53c0f74",
       "output_sha256": "41147c102f022db10af4eb930eb3fa8a93fa760d277ea2f2eb19579ff88b19be",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ZoomBarImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/timelapse-zoom-presets.patch",
+      "input_sha256": "ded2790a00fdb1fb46b97773be9357a5b1b1da30c52e99de48a17c4194b2d994",
+      "output_sha256": "83448f875fc61f6ec44b80b7e1a39d817115e9d557b6221869b0f0bc5d4c920d",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/ThumbnailBarImpl.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/pro-gallery-alignment.patch",
+      "input_sha256": "fa1981068df1cbb5e241e2e968e37d5fa623efecdd54486b363a3ddeb6fb1f49",
+      "output_sha256": "a35a4485b0df71382054c6f005ef01443a05881ee9caf4b4adfe221069df03e8",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/lens-hide-during-camera-switch.patch",
+      "input_sha256": "89fe358617ccbe95d2359f54ffa9ae5cb94ea6c78bdc5721d15fba9eccee6483",
+      "output_sha256": "62c671fc8016003995c09c77ff198791294d96681108f4981848ddf3b66ea2ef",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureBar$42.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/ui/lens-camera-switch-callback.patch",
+      "input_sha256": "f6979643f5501cee54a5798b77a41cb6b56c7d300b3e07d25bbda1c949c63945",
+      "output_sha256": "022b35180a2de0258bbf3a49f9cd21a0fe3b7f666a9841c7fa8950439ed43cb5",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/ui/LevelGaugeUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/level-gauge-preview-center.patch",
+      "input_sha256": "95bc618fba94782d4a1008f03473535dd4d7fd4f78baf7c13cb9e7b69d042868",
+      "output_sha256": "cb749c124767140417e5f3936945aa752fdd94638d38e741b98c92be608480a5",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ManualModeUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/histogram-preview-alignment.patch",
+      "input_sha256": "a2dd78b3b006d15e0fa462171102f95024f2d0779881c7a1463fdf2ae20e7d2f",
+      "output_sha256": "27b876d106b4d8ecc7cc1c276d30ba61e7ef66b2ca69a2dbef65f777cc5e3339",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/manual/ManualModeUI.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes29/pro/pro-adaptive-controls.patch",
+      "input_sha256": "27b876d106b4d8ecc7cc1c276d30ba61e7ef66b2ca69a2dbef65f777cc5e3339",
+      "output_sha256": "d134bbdcb349163838a7c01cf4face25851e46029d6fd75925b08e550f80ec0a",
       "new": false,
       "remove": false
     }
