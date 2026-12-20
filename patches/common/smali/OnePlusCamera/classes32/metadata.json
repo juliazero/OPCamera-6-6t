@@ -1,6 +1,6 @@
 {
   "input_sha256": "901e367d7bc5a98b9f4c7cb9c2672168266c1fbe9eaa1263ee9231f23c98ed9b",
-  "output_sha256": "e163e43e156796744c8f9579eaa09395e9f7017afd256f0e96955a2faa1b749d",
+  "output_sha256": "fbeaeebc205811438bfcc5cec1566b2619f7faeec7cca891c2a2bc5c7526c55b",
   "files": [
     {
       "path": "com/oneplus/camera/CameraActivity$48.smali",
@@ -127,6 +127,14 @@
       "patch": "patches/common/smali/OnePlusCamera/classes32/camera/com.oneplus.camera.scene.SceneManagerImpl.smali.patch",
       "input_sha256": "c739ee700d47fec30d1bec247cbb3a240c20cbea2faf242bb153f1ed330937ed",
       "output_sha256": "12ba02569844a31e751fce420a3abcaf82d547f50391b12eb6fcc00f0f743d35",
+      "new": false,
+      "remove": false
+    },
+    {
+      "path": "com/oneplus/camera/CameraThread.smali",
+      "patch": "patches/common/smali/OnePlusCamera/classes32/camera/preview-state-reconciliation.patch",
+      "input_sha256": "f25f102d2e5486f172362cf1b7b7efb63b4c1b0ed60fcf69bfd0edcdc411ccdd",
+      "output_sha256": "029fa72dfe523a5d658f9412c377c6046b57ae898bcd3eadfb1250509c913cd2",
       "new": false,
       "remove": false
     }

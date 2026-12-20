@@ -1,0 +1,64 @@
+--- a/com/oneplus/camera/CameraThread.smali
++++ b/com/oneplus/camera/CameraThread.smali
+@@ -9873,6 +9873,8 @@
+ 
+     invoke-virtual {p0, v1, p1}, Lcom/oneplus/camera/CameraThread;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
+ 
++    invoke-direct {p0,p1},Lcom/oneplus/camera/CameraThread;->portSyncStoppedPreview(Lcom/oneplus/camera/Camera;)V
++
+     .line 3197
+     iget-boolean v1, p0, Lcom/oneplus/camera/CameraThread;->m_IsHighComponentsCreated:Z
+ 
+@@ -14021,6 +14023,8 @@
+     const/4 v3, 0x0
+ 
+     invoke-interface {p1, v3}, Lcom/oneplus/camera/Camera;->stopPreview(I)V
++
++    invoke-direct {p0,p1},Lcom/oneplus/camera/CameraThread;->portSyncStoppedPreview(Lcom/oneplus/camera/Camera;)V
+ 
+     .line 4570
+     iget-object v3, p0, Lcom/oneplus/camera/CameraThread;->TAG:Ljava/lang/String;
+@@ -19072,3 +19076,43 @@
+ 
+     goto :goto_16
+ .end method
++
++# An explicit stop or a newly opened camera must not inherit STARTING
++# from an obsolete internal session whose callbacks were suppressed.
++.method private portSyncStoppedPreview(Lcom/oneplus/camera/Camera;)V
++    .locals 3
++    sget-object v0,Lcom/oneplus/camera/CameraThread;->PROP_CAMERA:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraThread;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    if-ne v0,p1,:done
++    sget-object v0,Lcom/oneplus/camera/Camera;->PROP_PREVIEW_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-interface {p1,v0},Lcom/oneplus/camera/Camera;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    sget-object v1,Lcom/oneplus/camera/OperationState;->STOPPED:Lcom/oneplus/camera/OperationState;
++    if-ne v0,v1,:done
++    sget-object v0,Lcom/oneplus/camera/CameraThread;->PROP_CAMERA_PREVIEW_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraThread;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v2
++    if-eq v2,v1,:done
++    invoke-virtual {p0,v0,v1},Lcom/oneplus/camera/CameraThread;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
++    const-string v0,"PortPreview"
++    const-string v1,"Reconciled stopped preview after explicit stop or camera open"
++    invoke-static {v0,v1},Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    sget-object v0,Lcom/oneplus/camera/CameraThread;->PROP_PHOTO_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraThread;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v1
++    sget-object v2,Lcom/oneplus/camera/PhotoCaptureState;->READY:Lcom/oneplus/camera/PhotoCaptureState;
++    if-ne v1,v2,:video
++    sget-object v1,Lcom/oneplus/camera/PhotoCaptureState;->PREPARING:Lcom/oneplus/camera/PhotoCaptureState;
++    invoke-virtual {p0,v0,v1},Lcom/oneplus/camera/CameraThread;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
++    :video
++    sget-object v0,Lcom/oneplus/camera/CameraThread;->PROP_VIDEO_CAPTURE_STATE:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {p0,v0},Lcom/oneplus/camera/CameraThread;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v1
++    sget-object v2,Lcom/oneplus/camera/VideoCaptureState;->READY:Lcom/oneplus/camera/VideoCaptureState;
++    if-ne v1,v2,:done
++    sget-object v1,Lcom/oneplus/camera/VideoCaptureState;->PREPARING:Lcom/oneplus/camera/VideoCaptureState;
++    invoke-virtual {p0,v0,v1},Lcom/oneplus/camera/CameraThread;->setReadOnly(Lcom/oneplus/base/PropertyKey;Ljava/lang/Object;)Z
++    :done
++    return-void
++.end method
