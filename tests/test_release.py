@@ -83,6 +83,43 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(changelog.read_text(encoding="utf8"), new)
             self.assertEqual(release.release_notes(new, "1.0.3"), "- Current change")
 
+    def test_changelog_adds_missing_commits_and_preserves_curated_notes(self):
+        old = "# Changelog\n\n## Unreleased\n\n- Curated note ([aaaaaaa](https://github.com/a/b/commit/aaaaaaa))\n\n## 1.2.0\n\n- Historical note\n"
+        commits = [("a" * 40, "Already documented"), ("b" * 40, "Missing change")]
+        with tempfile.TemporaryDirectory() as tmp:
+            changelog = Path(tmp) / "CHANGELOG.md"
+            changelog.write_text(old, encoding="utf8")
+            with patch.object(release, "CHANGELOG", changelog):
+                release.promote_changelog("1.2.1", date(2026, 12, 17))
+                release.complete_changelog("1.2.1", date(2026, 12, 17), commits, "a/b")
+                text = changelog.read_text(encoding="utf8")
+                release.complete_changelog("1.2.1", date(2026, 12, 17), commits, "a/b")
+                self.assertEqual(changelog.read_text(encoding="utf8"), text)
+                notes = release.release_notes(text, "1.2.1")
+                self.assertIn("Curated note", notes)
+                self.assertIn("Missing change. ([bbbbbbb](https://github.com/a/b/commit/" + "b" * 40 + "))", notes)
+                self.assertNotIn("Already documented", notes)
+                self.assertNotIn("Historical note", notes)
+
+    def test_changelog_creates_section_when_unreleased_is_absent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            changelog = Path(tmp) / "CHANGELOG.md"
+            changelog.write_text("# Changelog\n\n## 1.2.0\n\n- Historical note\n", encoding="utf8")
+            with patch.object(release, "CHANGELOG", changelog):
+                release.complete_changelog("1.2.1", date(2026, 12, 17), [("c" * 40, "New change")], "a/b")
+                text = changelog.read_text(encoding="utf8")
+                self.assertIn("New change", release.release_notes(text, "1.2.1"))
+                self.assertIn("Historical note", release.release_notes(text, "1.2.0"))
+
+    def test_release_commits_excludes_release_metadata(self):
+        with patch.object(release.subprocess, "check_output", return_value="a" * 40 + "\tCode change\n") as git:
+            self.assertEqual(release.release_commits("1.2.0"), [("a" * 40, "Code change")])
+            args = git.call_args.args[0]
+            self.assertIn("v1.2.0..HEAD", args)
+            self.assertIn(":(exclude)module/CHANGELOG.md", args)
+            self.assertIn(":(exclude)module/module.prop", args)
+            self.assertIn(":(exclude)module/update.json", args)
+
     def test_sync_feed_uses_the_tagged_version(self):
         meta = {**release.read_metadata(), "version": "1.0.3", "versionCode": "113"}
         previous = release.update_data({**meta, "version": "1.0.2", "versionCode": "112"})

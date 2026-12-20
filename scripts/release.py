@@ -120,6 +120,51 @@ def promote_changelog(version, release_date):
         CHANGELOG.write_text(updated, encoding="utf8", newline="\n")
 
 
+def release_commits(previous_version):
+    """Return commits that change something other than release metadata."""
+    revisions = f"v{previous_version}..HEAD" if previous_version else "HEAD"
+    output = subprocess.check_output(
+        [
+            "git", "log", "--reverse", "--full-history", "--format=%H%x09%s", revisions,
+            "--", ".", ":(exclude)module/CHANGELOG.md",
+            ":(exclude)module/module.prop", ":(exclude)module/update.json",
+        ],
+        cwd=ROOT, encoding="utf8",
+    )
+    return [tuple(line.split("\t", 1)) for line in output.splitlines() if line]
+
+
+def complete_changelog(version, release_date, commits, repository):
+    """Keep curated notes and add links to commits that were not documented."""
+    text = CHANGELOG.read_text(encoding="utf8")
+    pattern = rf"^## {re.escape(version)}(?:[ \t]+[^\r\n]*)?$"
+    heading = re.search(pattern, text, re.MULTILINE)
+    if heading is None:
+        top = re.search(r"^# Changelog[ \t]*$", text, re.MULTILINE)
+        if top is None:
+            raise ValueError("Changelog heading not found.")
+        text = (
+            text[:top.end()] + f"\n\n## {version} \u2014 {release_date.isoformat()}\n"
+            + text[top.end():]
+        )
+        heading = re.search(pattern, text, re.MULTILINE)
+    next_heading = re.search(r"^## ", text[heading.end():], re.MULTILINE)
+    end = heading.end() + next_heading.start() if next_heading else len(text)
+    section = text[heading.end():end].strip()
+    links = re.findall(r"/commit/([0-9a-f]{7,40})(?![0-9a-f])", section, re.IGNORECASE)
+    additions = [
+        f"- {subject.rstrip('.')}. ([{sha[:7]}](https://github.com/{repository}/commit/{sha}))"
+        for sha, subject in commits
+        if not any(sha.startswith(link.lower()) for link in links)
+    ]
+    if additions or not section:
+        body = "\n".join(filter(None, [section, *additions]))
+        if not body:
+            body = "- No code changes since the previous release."
+        text = text[:heading.end()] + "\n\n" + body + "\n\n" + text[end:]
+    CHANGELOG.write_text(text.rstrip() + "\n", encoding="utf8", newline="\n")
+
+
 def release_notes(changelog, version):
     heading = re.search(rf"^## {re.escape(version)}(?:[ \t]+[^\r\n]*)?$", changelog, re.MULTILINE)
     if heading is None:
@@ -215,6 +260,14 @@ def main():
     if args.command == "prepare":
         version, code = resolve(args.bump, args.version)
         promote_changelog(version, date.today())
+        previous = latest_tag_version()
+        repository = UPDATE_URL.fullmatch(read_metadata()["updateJson"])
+        if repository is None:
+            raise ValueError("Invalid update URL for changelog links.")
+        complete_changelog(
+            version, date.today(), release_commits(previous[0] if previous else None),
+            repository[1],
+        )
         values = f"version={version}\nversion_code={code}\nzip_name={zip_name(version)}\n"
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8", newline="\n") as output:
