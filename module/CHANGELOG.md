@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 — 2026-12-20
+
+- Generate release changelogs automatically from commits. ([6f6dd46](https://github.com/juliazero/OPCamera-6-6t/commit/6f6dd463be32c82d8400b005dd009f27152dfa17))
+- Polish Pro controls, histogram, timelapse zoom and Lens transitions. ([7c8c340](https://github.com/juliazero/OPCamera-6-6t/commit/7c8c3406b47a0a04b55d2573424fcd218e6899ba))
+- Reconcile preview state after camera switches and explicit stops. ([462f83e](https://github.com/juliazero/OPCamera-6-6t/commit/462f83e39f4b9e4a0a9de32adc3573c4bd2a8233))
+- Modernize camera shortcuts with adaptive Material You icons. ([d098f04](https://github.com/juliazero/OPCamera-6-6t/commit/d098f040a666bc11fbb3b1090b683075d28f245e))
+
 ## 1.1.1 — 2026-12-17
 
 - Restore Google Lens integration through the installed Lens app, with an updated monochrome icon, animated photo-mode visibility, and automatic hiding when the required Google apps are unavailable.
