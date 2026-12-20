@@ -240,6 +240,22 @@
       "res/drawable/ic_googlelens_white_24dp.xml": {
         "kind": "binary",
         "path": "patches/common/oxygenos/resources/res_drawable_ic_googlelens_white_24dp.xml.json"
+      },
+      "res/drawable/shortcut_selfie.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/shortcut_selfie.json"
+      },
+      "res/drawable/shortcut_bokeh.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/shortcut_bokeh.json"
+      },
+      "res/drawable/shortcut_pro.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/shortcut_pro.json"
+      },
+      "res/drawable/shortcut_video.xml": {
+        "kind": "binary",
+        "path": "patches/common/oxygenos/resources/shortcut_video.json"
       }
     },
     "add": {},
@@ -3299,10 +3315,10 @@
       "res/drawable/selftimer_stopping.xml": "4f6f9551726cb6105754a69ca962c5a7c455c3365926209cea757f2ff462a9a3",
       "res/drawable/send_message_action_button_48.xml": "35939b06d6a7eb6eb3b05a210ea3fc827354882059fc2ccefdb99e96c189b213",
       "res/drawable/shopping_action_button_48.xml": "c531a66f02e9c83bda9d5ab4bc72a1c02d5d79e11c8b31d2f0a4290757dcef31",
-      "res/drawable/shortcut_bokeh.xml": "f33c2839358ff88c7791fa18a7020bcf35887d094f8d787114ca80b5ce92e630",
-      "res/drawable/shortcut_pro.xml": "cd74f6754b50cd5df0357f9252a304063db7b81b9ceb7043f0fbaed4839ebf28",
-      "res/drawable/shortcut_selfie.xml": "e27bbcbd72566b3bcec719f9ddc2fd2d0ba871776e6b7c03147f0a82ffd1eace",
-      "res/drawable/shortcut_video.xml": "65845d209915d192a79e7c8051d2925782aa3dc77ee1a2155353426a949758ff",
+      "res/drawable/shortcut_bokeh.xml": "8323b8ef02c38f9fdddcc804546902158b6ea270af15a9e201e755b9dd68076e",
+      "res/drawable/shortcut_pro.xml": "71173b659482508a6162e1edc8863eb26020cd77396ed9a93f895dce05f54554",
+      "res/drawable/shortcut_selfie.xml": "575bec73a4134289c1c84c081c58344243e690db24896cf26dced368add46069",
+      "res/drawable/shortcut_video.xml": "918429b5655ee62211bcc9a3ce84fd3b613380a78faa03b70c525262755214bd",
       "res/drawable/smart_hint_ic_extra_wide.xml": "475874563501f836d76a3ed301d6b7b408e548b20306689f1830d54782f08f50",
       "res/drawable/smart_hint_toast_background.xml": "3c33fb3ba4d1886883126e554f84cba6149846675cf825f57ce6212bf05f5145",
       "res/drawable/switch_camera.xml": "7e4109adc2ee66094a1cdaa8787af2a00fe894a220729aa4620906d9d47f9d2d",
